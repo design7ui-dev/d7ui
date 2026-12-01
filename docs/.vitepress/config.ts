@@ -1,0 +1,70 @@
+import { defineConfig } from 'vitepress';
+
+export default defineConfig({
+  title: 'Design7 UI',
+  description:
+    'Zero-dependency, TypeScript-strict React Data Grid and accessible UI component suite.',
+  base: '/design7-ui-docs/',
+  cleanUrls: true,
+  lastUpdated: true,
+
+  themeConfig: {
+    siteTitle: 'Design7 UI',
+    search: {
+      provider: 'local',
+    },
+
+    nav: [
+      { text: 'Guide', link: '/guide/getting-started' },
+      { text: 'Data Grid', link: '/grid/overview' },
+      { text: 'Components', link: '/components/foundation' },
+      { text: 'API', link: '/api/core' },
+      { text: 'Changelog', link: '/changelog' },
+    ],
+
+    sidebar: [
+      {
+        text: 'Guide',
+        items: [
+          { text: 'Getting Started', link: '/guide/getting-started' },
+          { text: 'Packages Overview', link: '/guide/packages' },
+          { text: 'Theming & CSS Tokens', link: '/guide/theming' },
+          { text: 'Accessibility', link: '/guide/accessibility' },
+        ],
+      },
+      {
+        text: 'Data Grid',
+        items: [
+          { text: 'Grid & ColumnDef', link: '/grid/overview' },
+          { text: 'Features & Virtualization', link: '/grid/features' },
+        ],
+      },
+      {
+        text: 'Components',
+        items: [
+          { text: 'Foundation & Layout', link: '/components/foundation' },
+          { text: 'Form Inputs', link: '/components/inputs' },
+          { text: 'Dropdowns', link: '/components/dropdowns' },
+          { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
+        ],
+      },
+      {
+        text: 'Packages API',
+        items: [
+          { text: '@design7/core', link: '/api/core' },
+          { text: '@design7/excel-export', link: '/api/excel-export' },
+          { text: 'Changelog (v0.1.0)', link: '/changelog' },
+        ],
+      },
+    ],
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com/design7ui-dev/design7-ui-docs' },
+    ],
+
+    footer: {
+      message: 'Design7 UI v0.1.0 Documentation',
+      copyright: 'Report bugs or request components via GitHub Issues.',
+    },
+  },
+});

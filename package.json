@@ -1,0 +1,15 @@
+{
+  "name": "design7-ui-docs",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Public documentation, changelog, and issue tracker for Design7 UI.",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

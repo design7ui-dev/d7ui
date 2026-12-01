@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a bug or accessibility issue in a published @design7/* package
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@design7/react"
+        - "@design7/core"
+        - "@design7/themes"
+        - "@design7/excel-export"
+        - "Documentation site"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: React / Browser / OS versions
+      placeholder: "React 18.3, Chrome 131, macOS"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and expected behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Code snippet or link to a minimal reproduction.
+      render: tsx

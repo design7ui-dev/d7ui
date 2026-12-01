@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/themes`, `@design7/excel-export`) are documented here.
+
+## `0.1.0` — Initial Public Release
+
+### `@design7/core`
+- Framework-agnostic `ColumnDef<T>` and `GridState` models with strict TypeScript types.
+- Pure state reducers for sorting, filtering (`menu` operators and `set` values), global search, pagination, row/range selection, column resize/reorder/pin/visibility, grouping, inline editing, and master-detail expansion.
+- `GridStore` external store compatible with React's `useSyncExternalStore`.
+- Data pipeline (`processData`, `applySort`, `applyFilter`, `applyGlobalSearch`, `applyPagination`, `buildGroupedRows`, `computeAggregates`, `getUniqueValues`, `exportToCsv`).
+- JSON state serialization (`serializeState`, `deserializeState`) and range helpers (`normalizeRange`, `isCellInRange`).
+
+### `@design7/react`
+- **Data Grid:** `Grid`, `useGrid`, `FilterMenu`, `SetFilterMenu`, `FilterRow`, `GroupPanel`, `ColumnChooser`, `CellEditor`, `GridFooter`, `ContextMenu`.
+- **Grid features:** Multi-column sorting, menu & set filtering, global search, pagination, drag-to-group with aggregate footers, frozen left/right columns, column groups, row & column virtualization, cell/row inline editing with sync/async validation, cell range selection, TSV clipboard copy, fill handle (`onRangeFill`), row reordering, master-detail rows, and CSV export.
+- **Foundation & Layout:** `Button`, `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `Card`, `Badge`, `Separator`, `Stack`, `LayoutGrid`.
+- **Inputs:** `TextBox`, `TextArea`, `NumericTextBox`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`.
+- **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`.
+- **Overlays & Pickers:** `DatePicker`, `Dialog`, `Sheet`, `Tabs`.
+- **Icons:** 23 built-in SVG icon components (`IconProps`).
+- WCAG 2.2 AA accessibility support with WAI-ARIA roles and keyboard navigation.
+
+### `@design7/themes`
+- Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) with zero runtime JavaScript.
+- Tokenized typography, spacing, border radii, surface/row/header colors, and semantic status colors (`data-d7-theme="light"` / `data-d7-theme="dark"`).
+
+### `@design7/excel-export`
+- Zero-dependency pure TypeScript `.xlsx` OpenXML generator (`exportToXlsx`, `exportStateToXlsx`, `downloadXlsx`).

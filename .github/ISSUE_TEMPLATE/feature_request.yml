@@ -1,0 +1,30 @@
+name: Feature or Component Request
+description: Suggest a new component, prop, or enhancement for Design7 UI
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Area
+      options:
+        - "@design7/react (New Component)"
+        - "@design7/react (Existing Component / Grid)"
+        - "@design7/core"
+        - "@design7/themes"
+        - "@design7/excel-export"
+        - "Documentation"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case / problem
+      description: What are you trying to build and how would this help?
+    validations:
+      required: true
+  - type: textarea
+    id: api_ideas
+    attributes:
+      label: Proposed API or behaviour (optional)
+      render: tsx

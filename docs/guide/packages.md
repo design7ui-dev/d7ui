@@ -1,0 +1,53 @@
+# Packages Overview
+
+Design7 UI `0.1.0` is split into four focused, zero-dependency packages so you only install what your app uses.
+
+| Package | Purpose | Peer / Runtime Deps |
+| --- | --- | --- |
+| `@design7/core` | Headless grid state, pure reducers, data pipeline, persistence, CSV export | None |
+| `@design7/react` | `<Grid>`, inputs, dropdowns, overlays, layout primitives, SVG icons | `react >= 18`, `react-dom >= 18`, `@design7/core` |
+| `@design7/themes` | Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) | None (pure CSS) |
+| `@design7/excel-export` | Pure TypeScript OpenXML (`.xlsx`) workbook builder & browser downloader | `@design7/core` |
+
+## `@design7/core`
+
+Framework-agnostic TypeScript state management and data engine:
+
+- `ColumnDef<T>`, `GridState`, and typed slice interfaces
+- `createInitialState` & `GridStore` (`subscribe` / `getState` / `setState` compatible with `useSyncExternalStore`)
+- Pure reducers for sort, filter, global search, pagination, selection, columns, grouping, inline editing, and detail expansion
+- `processData`, `applySort`, `applyFilter`, `applyGlobalSearch`, `applyPagination`, `buildGroupedRows`, `computeAggregates`, `getUniqueValues`, and `exportToCsv`
+- `serializeState` / `deserializeState` for JSON persistence (e.g. `localStorage`)
+
+See the [`@design7/core` API Reference](/api/core).
+
+## `@design7/react`
+
+Accessible React components built on top of `@design7/core` and styled via `@design7/themes`:
+
+- **Data Grid:** `Grid`, `useGrid`, `FilterMenu`, `SetFilterMenu`, `FilterRow`, `GroupPanel`, `ColumnChooser`, `CellEditor`, `GridFooter`, `ContextMenu`
+- **Foundation & Layout:** `Button`, `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `Card`, `Badge`, `Separator`, `Stack`, `LayoutGrid`
+- **Form Inputs:** `TextBox`, `TextArea`, `NumericTextBox`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`
+- **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`
+- **Pickers & Overlays:** `DatePicker`, `Dialog`, `Sheet`, `Tabs`
+- **Icons:** 23 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, etc.)
+
+## `@design7/themes`
+
+Minified CSS stylesheets exposing three entry exports:
+
+- `@design7/themes/light.css` — Base component styles (`base.css`) + `:root` / `[data-d7-theme="light"]` tokens
+- `@design7/themes/dark.css` — `[data-d7-theme="dark"]` token overrides (layer on top of `light.css`)
+- `@design7/themes/base.css` — Structural component styles without token values (when providing a fully custom token stylesheet)
+
+See [Theming & CSS Tokens](/guide/theming).
+
+## `@design7/excel-export`
+
+Zero-dependency OpenXML `.xlsx` generator that works in browsers and server runtimes:
+
+- `exportToXlsx(rows, columns, options)` — Returns `.xlsx` bytes (`Uint8Array`)
+- `exportStateToXlsx(allRows, gridState, columns, options)` — Exports rows respecting the active `GridState` filter and sort
+- `downloadXlsx(rows, columns, options)` — Generates and triggers a browser file download
+
+See the [`@design7/excel-export` API Reference](/api/excel-export).
