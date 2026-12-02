@@ -7,7 +7,8 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "demo:build": "pnpm --filter @design7/demo-public build"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"

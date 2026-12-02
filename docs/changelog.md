@@ -17,9 +17,11 @@
 - **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`.
 - **Overlays & Pickers:** `DatePicker`, `Dialog`, `Sheet`, `Tabs`.
 - **Icons:** 23 built-in SVG icon components (`IconProps`).
+- WCAG 2.2 AA accessibility support with WAI-ARIA roles and keyboard navigation.
 
 ### `@design7/themes`
 - Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) with zero runtime JavaScript.
+- Tokenized typography, spacing, border radii, surface/row/header colors, and semantic status colors (`data-d7-theme="light"` / `data-d7-theme="dark"`).
 
 ### `@design7/excel-export`
 - Zero-dependency pure TypeScript `.xlsx` OpenXML generator (`exportToXlsx`, `exportStateToXlsx`, `downloadXlsx`).
