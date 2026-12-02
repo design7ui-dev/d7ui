@@ -79,6 +79,7 @@ export function Root() {
 }
 ```
 
+- **`Toast`:** Standalone notification card (`title?`, `message`, `severity?: AlertSeverity`, `onDismiss?`, `className?`) reused by `<ToastProvider>` and inline previews.
 - **`ToastProviderProps`:** `position` (`'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'`, default `'bottom-right'`), `maxToasts` (default `5`), `children`.
 - **`useToast()` returns:** `{ toasts, toast(options), dismiss(id), clear() }`.
 - **`ToastOptions`:** `{ title?, message, severity?: AlertSeverity, duration?: number }` (`duration: 0` disables auto-dismiss; default `4000` ms).
@@ -125,6 +126,70 @@ import { Card, LayoutGrid, Stack } from '@design7/react';
 
 ## Built-in SVG Icons
 
-23 icons are exported from `@design7/react`, each accepting `IconProps` (`size?`, `className?`, `aria-hidden?`):
+43 stroke SVG icons are exported from `@design7/react`, each accepting `IconProps` (`size?`, `className?`):
 
-`AlertTriangleIcon`, `ArrowDownIcon`, `ArrowUpIcon`, `CalendarIcon`, `CheckCircleIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronsLeftIcon`, `ChevronsRightIcon`, `CloseIcon`, `ColumnsIcon`, `FilterIcon`, `InfoIcon`, `MinusIcon`, `MoonIcon`, `PlusIcon`, `SearchIcon`, `SortAscIcon`, `SortDescIcon`, `SortNeutralIcon`, `SunIcon`.
+`AlertTriangleIcon`, `AlignCenterIcon`, `AlignLeftIcon`, `AlignRightIcon`, `ArrowDownIcon`, `ArrowUpIcon`, `BoldIcon`, `CalendarIcon`, `CheckCircleIcon`, `CheckIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronsLeftIcon`, `ChevronsRightIcon`, `ClearFormatIcon`, `ClockIcon`, `CloseIcon`, `CodeBlockIcon`, `CodeIcon`, `ColumnsIcon`, `CopyIcon`, `DividerIcon`, `DownloadIcon`, `FilterIcon`, `InfoIcon`, `ItalicIcon`, `LinkIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `MenuIcon`, `MinusIcon`, `MoonIcon`, `PlusIcon`, `QuoteIcon`, `SearchIcon`, `SortAscIcon`, `SortDescIcon`, `SortNeutralIcon`, `SparklesIcon`, `StrikethroughIcon`, `SunIcon`, `UnderlineIcon`.
+
+## `ListView<T>`
+
+Accessible data list supporting `'none' | 'single' | 'multiple'` selection, keyboard navigation (`ArrowUp`, `ArrowDown`, `Home`, `End`, `Enter`, `Space`), header, and empty state.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `readonly T[]` | **required** | Items to display |
+| `itemKey` | `(item: T, index: number) => string` | array index | Stable key extractor |
+| `renderItem` | `(item: T, state: { index: number; selected: boolean }) => ReactNode` | `String(item)` | Custom row renderer |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | Selection mode (`listbox` vs `list` semantics) |
+| `selectedKeys` / `defaultSelectedKeys` | `readonly string[]` | `[]` | Controlled / initial selected keys |
+| `onSelectionChange` | `(keys: string[], items: T[]) => void` | — | Selection callback |
+| `onItemClick` | `(item: T, index: number) => void` | — | Row click/activation callback |
+| `header` / `emptyText` | `ReactNode` | `—` / `'No items'` | Header and empty state content |
+| `bordered` / `compact` | `boolean` | `true` / `false` | Outer border and compact padding |
+
+## `Toolbar`, `ToolbarGroup` & `ToolbarSpacer`
+
+Accessible WAI-ARIA `role="toolbar"` action bar with Left/Right/Home/End keyboard focus movement across child controls.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `'default' \| 'elevated' \| 'transparent'` | `'default'` | Surface style |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Vertical padding scale |
+| `sticky` | `boolean` | `false` | Stick to top of scroll container |
+| `overflow` | `'wrap' \| 'scroll'` | `'wrap'` | Narrow-viewport layout |
+| `aria-label` | `string` | `'Toolbar'` | Accessible toolbar label |
+
+## `ButtonGroup`, `SplitButton` & `DropdownButton`
+
+- **`ButtonGroup`:** Joins child `<Button>` controls into an inline or vertical strip (`vertical?: boolean`, `'aria-label'?`).
+- **`DropdownButton`:** Button that triggers a `<Menu>` (`label`, `items`, `onSelect`, `variant`, `size`, `leftIcon`, `placement`, `disabled`).
+- **`SplitButton`:** Primary `<Button>` paired with a secondary `<Menu>` trigger (`label`, `onClick`, `items`, `onSelect`, `variant`, `size`, `loading`, `disabled`, `placement`).
+
+## `Chip` & `ChipList`
+
+- **`Chip`:** Compact pill (`label`, `variant?: 'neutral' | 'info' | 'success' | 'warning' | 'danger'`, `size?: 'sm' | 'md'`, `icon?`, `selected?`, `onClick?`, `onRemove?`, `disabled?`).
+- **`ChipList`:** Wrapping list (`items: ChipItem[]`, `selectedKeys?`, `onSelect?`, `onRemove?`, `size?`).
+
+## `Avatar`
+
+User or entity avatar (`src?`, `name?`, `alt?`, `initials?`, `fallback?`, `size?: 'sm' | 'md' | 'lg'`, `shape?: 'circle' | 'rounded'`, `status?: 'online' | 'offline' | 'busy' | 'away'`).
+
+## `Skeleton`
+
+Loading placeholder (`variant?: 'text' | 'circle' | 'rect'`, `width?`, `height?`, `lines?`, `animated?: boolean`).
+
+## `TreeView`
+
+Hierarchical tree (`nodes: TreeNode[]`, `expandedIds?`, `defaultExpandedIds?`, `onExpandChange?`, `selectedId?`, `defaultSelectedId?`, `onSelect?`).
+
+## `Accordion`
+
+Collapsible panel list (`items: AccordionItem[]`, `multiple?: boolean`, `expandedIds?`, `defaultExpandedIds?`, `onChange?`).
+
+## `Breadcrumb` & `Stepper`
+
+- **`Breadcrumb`:** `<nav>` trail (`items: BreadcrumbItem[]`, `separator?`).
+- **`Stepper`:** Progress indicator (`steps: StepItem[]`, `activeStep`, `onStepClick?`, `orientation?: 'horizontal' | 'vertical'`).
+
+## `Pager`
+
+Standalone pagination bar (`page`, `pageSize`, `total`, `onPageChange`, `onPageSizeChange?`, `pageSizeOptions?`, `showPageSizeSelector?`, `showPageJump?`).

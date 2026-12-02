@@ -26,11 +26,11 @@ See the [`@design7/core` API Reference](/api/core).
 Accessible React components built on top of `@design7/core` and styled via `@design7/themes`:
 
 - **Data Grid:** `Grid`, `useGrid`, `FilterMenu`, `SetFilterMenu`, `FilterRow`, `GroupPanel`, `ColumnChooser`, `CellEditor`, `GridFooter`, `ContextMenu`
-- **Foundation & Layout:** `Button`, `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `Card`, `Badge`, `Separator`, `Stack`, `LayoutGrid`
-- **Form Inputs:** `TextBox`, `TextArea`, `NumericTextBox`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`
-- **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`
-- **Pickers & Overlays:** `DatePicker`, `Dialog`, `Sheet`, `Tabs`
-- **Icons:** 23 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, etc.)
+- **Foundation & Layout:** `Button`, `ButtonGroup`, `SplitButton`, `DropdownButton`, `FloatingActionButton`, `Chip`, `ChipList`, `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `Card`, `Badge`, `Avatar`, `Skeleton`, `Separator`, `Stack`, `LayoutGrid`, `Splitter`, `DashboardLayout`, `Carousel`, `ListView`, `ListBox`, `TreeView`, `TreeGrid`, `PivotTable`, `Kanban`, `Gantt`, `Spreadsheet`, `Accordion`, `Pager`, `Breadcrumb`, `Stepper`, `Toolbar`, `ToolbarGroup`, `ToolbarSpacer`, `Chart`, `Sparkline`, `Gauge`
+- **Form Inputs:** `Form`, `useFormContext`, `TextBox`, `MaskedTextBox`, `TextArea`, `NumericTextBox`, `Rating`, `ColorPicker`, `OtpInput`, `RichTextEditor`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `FileUpload`
+- **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`
+- **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
+- **Icons:** 25 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, etc.)
 
 ## `@design7/themes`
 

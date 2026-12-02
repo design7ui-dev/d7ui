@@ -1,0 +1,29 @@
+# Design7 UI
+
+> Zero-dependency TypeScript & React enterprise DataGrid and UI component library with Light/Dark CSS custom properties, 100k+ row virtualization, WCAG 2.2 AA accessibility, and pure-TS `.xlsx` export.
+
+## Packages
+
+- `@design7/core`: Headless grid store (`GridStore`), sorting/filtering/grouping/aggregates pipeline (`processData`, `filterByGroup`, `testFilterGroup`), state persistence (`serializeState`, `deserializeState`), CSV export (`exportToCsv`).
+- `@design7/react`: Accessible `<Grid>` + full P0–P2 & enterprise UI component suite (includes `'use client'` directive for Next.js App Router / RSC compatibility and `useSyncExternalStore` SSR support).
+- `@design7/themes`: `@design7/themes/light.css`, `@design7/themes/dark.css`, `@design7/themes/base.css`.
+- `@design7/excel-export`: Zero-dependency OpenXML `.xlsx` generator (`exportToXlsx`, `exportStateToXlsx`, `downloadXlsx`).
+
+## Quick Start
+
+```tsx
+import '@design7/themes/light.css';
+import '@design7/themes/dark.css';
+import { Grid } from '@design7/react';
+```
+
+## Key Component Groups (`@design7/react`)
+
+- **Data Grid & Analytics:** `Grid`, `TreeGrid`, `PivotTable`, `QueryBuilder`, `FilterMenu`, `FilterRow`, `GroupPanel`, `ColumnChooser`, `GridFooter`
+- **Buttons & Actions:** `Button`, `ButtonGroup`, `SplitButton`, `DropdownButton`, `Chip`, `ChipList`, `FloatingActionButton`, `CopyButton`
+- **Form Inputs:** `TextBox`, `NumericTextBox`, `TextArea`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `MaskedTextBox`, `OtpInput`, `Rating`, `ColorPicker`, `FileUpload`, `Form`
+- **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`, `ListBox`
+- **Date & Time:** `Calendar`, `DatePicker`, `TimePicker`, `DateRangePicker`, `DateTimePicker`
+- **Navigation & Layout:** `Tabs`, `Menu`, `Sidebar`, `Toolbar`, `CommandPalette`, `Breadcrumb`, `Stepper`, `Pager`, `Accordion`, `Carousel`, `Splitter`, `DashboardLayout`, `Stack`, `LayoutGrid`, `Card`, `Separator`
+- **Data Display & Overlays:** `ListView`, `TreeView`, `Timeline`, `CodeBlock`, `EmptyState`, `Avatar`, `Badge`, `Skeleton`, `Tooltip`, `Popover`, `Dialog`, `ConfirmDialog`, `Sheet`, `Alert`, `ProgressBar`, `Spinner`, `ToastProvider`
+- **Charts & Rich Workspaces:** `Chart`, `Sparkline`, `Gauge`, `Scheduler`, `Kanban`, `Gantt`, `RichTextEditor`, `Spreadsheet`, `PdfViewer`

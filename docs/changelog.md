@@ -5,6 +5,12 @@
 ### All packages
 - **Licence:** switched to the Design7 Free Use Licence. The packages are free to use for any purpose, including commercial use. Only compiled, minified code is distributed and the source stays private. Version `0.1.0` remains under the MIT licence.
 
+### `@design7/react` & `@design7/themes`
+- Added extended component suite (`CommandPalette`, `QueryBuilder`, `EmptyState`, `Timeline`, `CodeBlock`, `CopyButton`, `Scheduler`, `Kanban`, `Gantt`, `Spreadsheet`, `RichTextEditor`, `PdfViewer`, `Chart`, `Sparkline`, `Gauge`, and more).
+- Enhanced `Kanban` with pointer drag-and-drop, column `wipLimit`, `defaultCards`, and card priority/assignee/due-date metadata.
+- Enhanced `RichTextEditor` with 18 formatting commands (SVG toolbar icons), `toolbarMode`, and live word/character counter; `PdfViewer` with page navigation controls; `Gantt` with phase groups, status tracks, `milestone`, and `todayMarker`; `Chart` with `'donut'` type, multi-series `series`/`categories`, gridlines, and hover readout; `Sparkline` with `'line' | 'area' | 'bar' | 'winloss'` variants; `Gauge` with `thresholds`, custom `unit`, and `formatValue`.
+- Enhanced `Tooltip` (`open`, `defaultOpen`, CSS directional arrows) and `Popover` (`placement`, `defaultOpen`, `inline`); added `inline` default-preview mode to `Dialog`, `ConfirmDialog`, and `Sheet`; exported standalone `Toast` card and 18 additional SVG icons (43 total, including `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`).
+
 ## `0.1.0` — Initial Public Release
 
 ### `@design7/core`

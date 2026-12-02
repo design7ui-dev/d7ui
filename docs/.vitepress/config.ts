@@ -52,6 +52,7 @@ export default defineConfig({
           { text: 'Form Inputs', link: '/components/inputs' },
           { text: 'Dropdowns', link: '/components/dropdowns' },
           { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
+          { text: 'Extended & Rich Suite', link: '/components/extended' },
         ],
       },
       {
