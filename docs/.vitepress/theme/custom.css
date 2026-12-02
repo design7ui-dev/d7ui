@@ -1,14 +1,14 @@
 /* Design7 UI brand color override — matches demo accent palette */
 :root {
-  --vp-c-brand-1: #1d4ed8;
-  --vp-c-brand-2: #1e40af;
-  --vp-c-brand-3: #1e3a8a;
-  --vp-c-brand-soft: #eff6ff;
+  --vp-c-brand-1: #4f46e5;
+  --vp-c-brand-2: #4338ca;
+  --vp-c-brand-3: #3730a3;
+  --vp-c-brand-soft: #eef2ff;
 }
 
 .dark {
-  --vp-c-brand-1: #93c5fd;
-  --vp-c-brand-2: #60a5fa;
-  --vp-c-brand-3: #3b82f6;
-  --vp-c-brand-soft: #172554;
+  --vp-c-brand-1: #818cf8;
+  --vp-c-brand-2: #6366f1;
+  --vp-c-brand-3: #4f46e5;
+  --vp-c-brand-soft: #1e1b4b;
 }
