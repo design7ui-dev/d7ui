@@ -8,6 +8,12 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
 
+  head: [
+    ['script', { async: '', src: 'https://www.googletagmanager.com/gtm.js?id=GTM-W8HDMM9M' }],
+    ['script', {}, `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`],
+    ['noscript', {}, `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W8HDMM9M" height="0" width="0" style="display:none;visibility:hidden"></iframe>`],
+  ],
+
   themeConfig: {
     siteTitle: 'Design7 UI',
     search: {
