@@ -2,7 +2,7 @@
 
 Public documentation, release changelog, and issue tracker for **Design7 UI** (`@design7/*` packages).
 
-- **Documentation site:** <https://design7ui-dev.github.io/d7ui/>
+- **Documentation site:** <https://d7ui.com>
 - **npm organization:** <https://www.npmjs.com/org/design7>
 
 ## Published Packages (`0.2.0`)

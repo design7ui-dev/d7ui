@@ -4,7 +4,7 @@ export default defineConfig({
   title: 'Design7 UI',
   description:
     'Zero-dependency, TypeScript-strict React Data Grid and accessible UI component suite.',
-  base: '/d7ui/',
+  base: '/',
   cleanUrls: true,
   lastUpdated: true,
 
