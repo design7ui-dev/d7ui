@@ -122,3 +122,7 @@ Non-working days are shaded, and Duration is shown and edited in **working days*
 - **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.
   Dragging near the left or right edge of the timeline scrolls it automatically.
 - **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width.
+
+## Accessibility
+
+The task list is exposed as an ARIA `grid` (`aria-label="Task list"`) with `row`, `columnheader` and `gridcell` roles, and the Gantt itself is a labelled region: pass `aria-label` to name it. It is keyboard operable (see Interactions), shows a visible focus ring, and meets WCAG 2.2 AA contrast in the Light and Dark themes.
