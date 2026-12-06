@@ -60,6 +60,7 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `todayMarker` | `number` | — | Timeline offset of the "today" line |
 | `rollups` | `boolean` | `false` | Draw a collapsed parent's sub-tasks as small bars and diamonds on its summary row |
 | `calendar` | `GanttCalendar` | — | Working calendar (date mode); see below |
+| `timeRanges` | `GanttTimeRange[]` | — | Shaded, optionally labelled date bands (date mode); see below |
 | `totalUnits`, `unitLabel` | `number`, `string` | — | Numeric-axis length and label |
 
 ## Callbacks
@@ -94,6 +95,20 @@ Each callback turns on its feature; leave it out and the feature is hidden.
 
 Non-working days are shaded, and Duration is shown and edited in **working days**: entering 5 starting on a Thursday ends the following Wednesday. Dragging or resizing a bar snaps it to the calendar: it starts on a working day and ends after one.
 
+## Time ranges
+
+```tsx
+<Gantt timeRanges={[{ name: 'Code freeze', startDate: '2026-04-13', endDate: '2026-04-18', color: '#d97706' }]} tasks={tasks} />
+```
+
+| `GanttTimeRange` field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Optional key |
+| `name` | `string` | Label shown at the top of the band |
+| `startDate` | `string` | ISO start date (inclusive) |
+| `endDate` | `string` | ISO end date (exclusive); defaults to one day |
+| `color` | `string` | Any CSS colour; defaults to the accent colour |
+
 ## Undo / redo
 
 `useUndoableState(initial, limit = 100)` is `useState` with history. It returns `{ value, set, undo, redo, canUndo, canRedo }`; pass those straight to the `Gantt` undo props, as in the example above.
@@ -101,6 +116,7 @@ Non-working days are shaded, and Duration is shown and edited in **working days*
 ## Interactions
 
 - **Hover** a bar for a tooltip with dates, duration, progress, assignee, predecessors and baseline variance.
+- **Keyboard:** focus the Gantt, then Up / Down / Home / End move the selected row, Left / Right collapse and expand a parent (Left on a child selects its parent), Enter or F2 edits the name (or opens the task editor when only `onTaskEdit` is set), and Delete calls `onTaskDelete`.
 - **Right-click** a row or bar for the context menu.
 - **Double-click** a bar for the task editor (General, Predecessors and Baseline tabs).
 - **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.
