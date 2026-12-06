@@ -1,6 +1,6 @@
 # Packages Overview
 
-Design7 UI `0.1.0` is split into four focused, zero-dependency packages so you only install what your app uses.
+Design7 UI `0.2.0` is split into four focused, zero-dependency packages so you only install what your app uses.
 
 | Package | Purpose | Peer / Runtime Deps |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Accessible React components built on top of `@design7/core` and styled via `@des
 - **Form Inputs:** `Form`, `useFormContext`, `TextBox`, `MaskedTextBox`, `TextArea`, `NumericTextBox`, `Rating`, `ColorPicker`, `OtpInput`, `RichTextEditor`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `FileUpload`
 - **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`
 - **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
-- **Icons:** 25 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, etc.)
+- **Icons:** 43 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
 
 ## `@design7/themes`
 

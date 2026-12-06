@@ -80,6 +80,35 @@ import { NumericTextBox } from '@design7/react';
 | `disabled` / `required` | `boolean` | `false` | Field flags |
 | `error` | `string` | — | Validation message |
 
+## `CheckboxGroup`
+
+Group of checkboxes sharing a label and error state.
+
+```tsx
+import { CheckboxGroup } from '@design7/react';
+
+<CheckboxGroup
+  label="Permissions"
+  options={[
+    { label: 'Read', value: 'read' },
+    { label: 'Write', value: 'write' },
+    { label: 'Admin', value: 'admin', disabled: true },
+  ]}
+  defaultValue={['read']}
+  onChange={(values) => console.log(values)}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `{ label: ReactNode; value: string; disabled?: boolean }[]` | **required** | Checkbox items |
+| `value` / `defaultValue` | `string[]` | `[]` | Controlled / initial selected values |
+| `onChange` | `(values: string[]) => void` | — | Change callback |
+| `label` | `string` | — | Group label |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction |
+| `disabled` | `boolean` | `false` | Disable all checkboxes |
+| `error` | `string` | — | Validation message |
+
 ## `RadioButton` & `RadioGroup`
 
 ```tsx
@@ -122,6 +151,60 @@ Supports both single-thumb (`number`) and dual-thumb range (`[number, number]`) 
 | `range` | `boolean` | `false` | Enable dual-thumb range mode |
 | `showValue` | `boolean` | `true` | Show numeric readout |
 | `label` | `string` | — | Field label |
+| `disabled` | `boolean` | `false` | Disable interaction |
+
+## `Rating`
+
+Accessible star (or custom icon) rating input.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `number` | — | Controlled / initial rating |
+| `onChange` | `(value: number) => void` | — | Change callback |
+| `max` | `number` | `5` | Number of rating items |
+| `allowClear` | `boolean` | `false` | Click the active value to clear |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Icon size scale |
+| `label` | `string` | — | Accessible field label |
+| `disabled` / `readOnly` | `boolean` | `false` | Interaction flags |
+
+## `ColorPicker`
+
+Hex color picker with optional swatch palette and inline text input.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` / `defaultValue` | `string` | — | Controlled / initial hex value (e.g. `'#4f46e5'`) |
+| `onChange` | `(value: string) => void` | — | Change callback |
+| `swatches` | `string[]` | — | Preset color swatches |
+| `showInput` | `boolean` | `true` | Show editable hex text input |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control height scale |
+| `label` | `string` | — | Field label |
+| `disabled` | `boolean` | `false` | Disable interaction |
+
+## `OtpInput`
+
+Multi-slot PIN / OTP input with auto-advance on digit entry and paste support.
+
+```tsx
+import { OtpInput } from '@design7/react';
+
+<OtpInput
+  label="Verification Code"
+  length={6}
+  onComplete={(code) => verify(code)}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `length` | `number` | `6` | Number of input slots |
+| `value` / `defaultValue` | `string` | `''` | Controlled / initial value |
+| `onChange` | `(value: string) => void` | — | Change callback (fires on each keystroke) |
+| `onComplete` | `(value: string) => void` | — | Fires when all slots are filled |
+| `mask` | `boolean` | `false` | Mask values like a password field |
+| `alphanumeric` | `boolean` | `false` | Allow letters in addition to digits |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Slot height scale |
+| `label` | `string` | — | Accessible field label |
 | `disabled` | `boolean` | `false` | Disable interaction |
 
 ## `Form` & `useFormContext()`

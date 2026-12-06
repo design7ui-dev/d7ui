@@ -2,10 +2,10 @@
 
 Public documentation, release changelog, and issue tracker for **Design7 UI** (`@design7/*` packages).
 
-- **Documentation site:** <https://design7ui-dev.github.io/design7-ui-docs/>
+- **Documentation site:** <https://design7ui-dev.github.io/d7ui/>
 - **npm organization:** <https://www.npmjs.com/org/design7>
 
-## Published Packages (`0.1.0`)
+## Published Packages (`0.2.0`)
 
 | Package | Description |
 | --- | --- |
@@ -32,4 +32,4 @@ pnpm docs:build   # Build static site into docs/.vitepress/dist
 
 ## Reporting Issues & Requests
 
-Use the [GitHub Issues](https://github.com/design7ui-dev/design7-ui-docs/issues) tab to report bugs, accessibility issues, or component requests.
+Use the [GitHub Issues](https://github.com/design7ui-dev/d7ui/issues) tab to report bugs, accessibility issues, or component requests.

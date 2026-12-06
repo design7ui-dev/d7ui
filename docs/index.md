@@ -27,7 +27,7 @@ features:
     details: WAI-ARIA roles, keyboard navigation, focus management in modals/sheets, and WCAG 2.2 AA contrast tokens across Light and Dark themes.
 ---
 
-## Quick Install (`v0.1.0`)
+## Quick Install (`v0.2.0`)
 
 ```sh
 pnpm add @design7/react @design7/core @design7/themes

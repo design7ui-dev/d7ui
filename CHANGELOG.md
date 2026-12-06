@@ -2,7 +2,7 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/themes`, `@design7/excel-export`) are documented here.
 
-## Unreleased (planned `0.2.0`)
+## `0.2.0` — 2026-12-06
 
 ### All packages
 - **Licence:** switched to the Design7 Free Use Licence. The packages are free to use for any purpose, including commercial use. Only compiled, minified code is distributed and the source stays private. Version `0.1.0` remains under the MIT licence.

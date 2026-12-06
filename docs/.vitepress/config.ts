@@ -4,7 +4,7 @@ export default defineConfig({
   title: 'Design7 UI',
   description:
     'Zero-dependency, TypeScript-strict React Data Grid and accessible UI component suite.',
-  base: '/design7-ui-docs/',
+  base: '/d7ui/',
   cleanUrls: true,
   lastUpdated: true,
 
@@ -60,17 +60,17 @@ export default defineConfig({
         items: [
           { text: '@design7/core', link: '/api/core' },
           { text: '@design7/excel-export', link: '/api/excel-export' },
-          { text: 'Changelog (v0.1.0)', link: '/changelog' },
+          { text: 'Changelog (v0.2.0)', link: '/changelog' },
         ],
       },
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/design7ui-dev/design7-ui-docs' },
+      { icon: 'github', link: 'https://github.com/design7ui-dev/d7ui' },
     ],
 
     footer: {
-      message: 'Design7 UI v0.1.0 Documentation',
+      message: 'Design7 UI v0.2.0 Documentation',
       copyright: 'Report bugs or request components via GitHub Issues.',
     },
   },
