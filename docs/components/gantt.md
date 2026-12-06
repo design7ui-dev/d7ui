@@ -92,7 +92,7 @@ Each callback turns on its feature; leave it out and the feature is hidden.
 | `workingDays` | `number[]` | `[1, 2, 3, 4, 5]` | Working weekdays, 0 = Sunday |
 | `holidays` | `string[]` | — | Non-working ISO dates |
 
-Non-working days are shaded, and Duration is shown and edited in **working days**: entering 5 starting on a Thursday ends the following Wednesday. Dragging and resizing bars still move in calendar days.
+Non-working days are shaded, and Duration is shown and edited in **working days**: entering 5 starting on a Thursday ends the following Wednesday. Dragging or resizing a bar snaps it to the calendar: it starts on a working day and ends after one.
 
 ## Undo / redo
 
@@ -104,3 +104,5 @@ Non-working days are shaded, and Duration is shown and edited in **working days*
 - **Right-click** a row or bar for the context menu.
 - **Double-click** a bar for the task editor (General, Predecessors and Baseline tabs).
 - **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.
+  Dragging near the left or right edge of the timeline scrolls it automatically.
+- **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width.
