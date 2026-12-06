@@ -1,0 +1,106 @@
+# Gantt
+
+A project-planning Gantt chart: a task grid on the left, a scrollable timeline on the right, with summary bars, dependencies, baselines, a working calendar, a task editor and undo/redo. `Gantt` is fully **controlled**: it never changes your data. It calls back with what the user did, and you update your own task list.
+
+```tsx
+import { Gantt, useUndoableState, type GanttTask } from '@design7/react';
+
+const history = useUndoableState<GanttTask[]>([
+  { id: 'p1', name: 'Discovery', start: 0, duration: 1, startDate: '2026-03-02' },
+  { id: 'a', parentId: 'p1', name: 'Interviews', start: 0, duration: 1, startDate: '2026-03-02', endDate: '2026-03-06', progress: 100 },
+  { id: 'b', parentId: 'p1', name: 'Sign-off', start: 0, duration: 1, startDate: '2026-03-06', endDate: '2026-03-11', dependencies: ['a'] },
+]);
+
+<Gantt
+  aria-label="Project plan"
+  tasks={history.value}
+  zoom="week"
+  height={460}
+  rollups
+  calendar={{ holidays: ['2026-04-03'] }}
+  onTaskEdit={(id, patch) => history.set(p => p.map(t => (t.id === id ? { ...t, ...patch } : t)))}
+  onDependencyAdd={(pred, succ) =>
+    history.set(p => p.map(t => (t.id === succ ? { ...t, dependencies: [...(t.dependencies ?? []), pred] } : t)))}
+  onDependencyRemove={(pred, succ) =>
+    history.set(p => p.map(t => (t.id === succ ? { ...t, dependencies: (t.dependencies ?? []).filter(d => d !== pred) } : t)))}
+  onUndo={history.undo}
+  onRedo={history.redo}
+  canUndo={history.canUndo}
+  canRedo={history.canRedo}
+/>
+```
+
+## Tasks
+
+Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real calendar axis, or numeric `start` / `duration` for a unit axis (`Day 1`, `Wk 3`…). Tasks are listed parent-first; set `parentId` to nest them. Parent (summary) tasks take their dates from their sub-tasks.
+
+| `GanttTask` field | Type | Description |
+| --- | --- | --- |
+| `id`, `name` | `string` | Required identity and label |
+| `start`, `duration` | `number` | Numeric schedule, in timeline units |
+| `startDate`, `endDate` | `string` | ISO dates; override `start` / `duration` |
+| `progress` | `number` | 0–100. Parents without one roll up a duration-weighted % from their sub-tasks |
+| `status` | `'planned' \| 'in-progress' \| 'completed' \| 'at-risk'` | Bar colour; derived from progress when omitted |
+| `parentId` | `string` | Nests the task under a parent |
+| `dependencies` | `string[]` | Predecessor ids (finish-to-start) |
+| `milestone` | `boolean` | Draws a diamond |
+| `criticalPath` | `boolean` | Highlights the bar |
+| `group`, `assignee` | `string` | Phase label and owner |
+| `baselineStartDate`, `baselineEndDate` (or `baselineStart`, `baselineDuration`) | | Draws the baseline bar behind the task |
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `tasks` | `GanttTask[]` | — | Task list |
+| `zoom` | `'day' \| 'week' \| 'month'` | `'month'` | Timeline zoom (also in the toolbar) |
+| `showGrid` | `boolean` | `true` | Show the left task grid |
+| `gridWidth` | `number` | `400` | Initial grid width in px (draggable divider) |
+| `height` | `number \| string` | `420` | Overall height |
+| `todayMarker` | `number` | — | Timeline offset of the "today" line |
+| `rollups` | `boolean` | `false` | Draw a collapsed parent's sub-tasks as small bars and diamonds on its summary row |
+| `calendar` | `GanttCalendar` | — | Working calendar (date mode); see below |
+| `totalUnits`, `unitLabel` | `number`, `string` | — | Numeric-axis length and label |
+
+## Callbacks
+
+Each callback turns on its feature; leave it out and the feature is hidden.
+
+| Prop | Signature | Enables |
+| --- | --- | --- |
+| `onTaskClick` | `(task) => void` | Click a bar |
+| `onTaskUpdate` | `(id, newStart, newDuration) => void` | Drag, resize and inline Start / Duration editing |
+| `onTaskNameChange` | `(id, name) => void` | Inline name editing |
+| `onTaskEdit` | `(id, patch: GanttTaskPatch) => void` | Task editor dialog (double-click a bar, or "Edit task…") |
+| `onTaskAdd` | `(refId, 'above' \| 'below' \| 'child') => void` | Context-menu "Add task" |
+| `onTaskDelete`, `onTaskIndent`, `onTaskOutdent` | | Context-menu actions |
+| `onDependencyAdd` | `(predecessorId, successorId) => void` | Drag the handle on a bar's right end onto another bar. Self-links, duplicates and cycles are blocked first |
+| `onDependencyRemove` | `(predecessorId, successorId) => void` | Click an arrow, then "Remove dependency" |
+| `onUndo`, `onRedo`, `canUndo`, `canRedo` | | Toolbar buttons and Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z (Ctrl+Y) |
+| `onCollapse` | `(id, collapsed) => void` | Reports expand / collapse |
+
+`GanttTaskPatch` holds any `GanttTask` field except `id`; merge it with `{ ...task, ...patch }`.
+
+## Working calendar
+
+```tsx
+<Gantt calendar={{ workingDays: [1, 2, 3, 4, 5], holidays: ['2026-12-25'] }} tasks={tasks} />
+```
+
+| `GanttCalendar` field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `workingDays` | `number[]` | `[1, 2, 3, 4, 5]` | Working weekdays, 0 = Sunday |
+| `holidays` | `string[]` | — | Non-working ISO dates |
+
+Non-working days are shaded, and Duration is shown and edited in **working days**: entering 5 starting on a Thursday ends the following Wednesday. Dragging and resizing bars still move in calendar days.
+
+## Undo / redo
+
+`useUndoableState(initial, limit = 100)` is `useState` with history. It returns `{ value, set, undo, redo, canUndo, canRedo }`; pass those straight to the `Gantt` undo props, as in the example above.
+
+## Interactions
+
+- **Hover** a bar for a tooltip with dates, duration, progress, assignee, predecessors and baseline variance.
+- **Right-click** a row or bar for the context menu.
+- **Double-click** a bar for the task editor (General, Predecessors and Baseline tabs).
+- **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.

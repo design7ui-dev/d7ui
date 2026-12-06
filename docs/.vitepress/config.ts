@@ -53,6 +53,7 @@ export default defineConfig({
           { text: 'Dropdowns', link: '/components/dropdowns' },
           { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
           { text: 'Extended & Rich Suite', link: '/components/extended' },
+          { text: 'Gantt', link: '/components/gantt' },
         ],
       },
       {

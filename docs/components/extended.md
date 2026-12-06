@@ -27,7 +27,7 @@ All components below are zero-dependency React components exported from `@design
   - **`KanbanProps`:** `columns: KanbanColumn[]`, `cards?` / `defaultCards?: KanbanCard[]`, `onCardMove?`, `onCardClick?`, `height?: number | string`, `density?: 'default' | 'compact'`, `onAddCard?: (columnId: string) => void`.
   - **`KanbanColumn`:** `id`, `title`, `wipLimit?`, `maxCardsPerColumn?`, `color?` (header accent dot).
   - **`KanbanCard`:** `id`, `columnId`, `title`, `priority?: 'critical' | 'high' | 'medium' | 'low'`, `assignee?: string`, `assignees?: string[]`, `dueDate?: string`, `dueState?: 'overdue' | 'soon'`, `labels?: string[]`, `checklist?: { total: number; done: number }`, `blocked?: boolean`, `cover?: string`, `subtitle?: string`, `progress?: number`, `commentCount?: number`, `attachmentCount?: number`.
-- **`Gantt`:** Grouped timeline progress chart (`tasks: GanttTask[]` with optional `group`, `assignee`, `status`, `milestone`, `totalUnits?`, `unitLabel?`, `todayMarker?`, `onTaskClick?`).
+- **`Gantt`:** Project-planning Gantt with task grid, summary bars, dependencies, working calendar, task editor and undo/redo. See the [Gantt guide](/components/gantt).
 - **`Spreadsheet`:** Formula-capable spreadsheet grid (`rows?`, `cols?`, `value?`, `defaultValue?`, `onChange?` — supports `=SUM`, `=AVERAGE`, `=MIN`, `=MAX`, `=COUNT`, and cell refs like `=A1`).
 - **`PdfViewer`:** Document viewer with page navigation & zoom controls (`src?`, `title?`, `totalPages?`, `initialPage?`, `height?`, `allowDownload?`).
 
