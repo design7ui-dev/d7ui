@@ -42,7 +42,9 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `progress` | `number` | 0–100. Parents without one roll up a duration-weighted % from their sub-tasks |
 | `status` | `'planned' \| 'in-progress' \| 'completed' \| 'at-risk'` | Bar colour; derived from progress when omitted |
 | `parentId` | `string` | Nests the task under a parent |
-| `dependencies` | `string[]` | Predecessor ids (finish-to-start) |
+| `dependencies` | `string[]` | Predecessor ids |
+| `dependencyOptions` | `Record<predId, { type?, lag? }>` | Link type (`'FS'` default, `'SS'`, `'FF'`, `'SF'`) and lag in days (negative = lead) per predecessor |
+| `constraintType`, `constraintDate` | `'SNET' \| 'MSO' \| 'FNLT'`, ISO date | Start no earlier than, must start on, finish no later than (date mode) |
 | `milestone` | `boolean` | Draws a diamond |
 | `criticalPath` | `boolean` | Highlights the bar |
 | `group`, `assignee` | `string` | Phase label and owner |
@@ -61,6 +63,9 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `rollups` | `boolean` | `false` | Draw a collapsed parent's sub-tasks as small bars and diamonds on its summary row |
 | `calendar` | `GanttCalendar` | — | Working calendar (date mode); see below |
 | `timeRanges` | `GanttTimeRange[]` | — | Shaded, optionally labelled date bands (date mode); see below |
+| `criticalPath` | `'manual' \| 'auto'` | `'manual'` | `'auto'` derives the critical path (zero-slack tasks) from the dependency network instead of the `criticalPath` flags |
+| `persistKey` | `string` | — | Saves column widths, visible columns and Fit zoom in `localStorage` under this key |
+| `exportable` | `boolean` | `true` | Shows the Export menu |
 | `totalUnits`, `unitLabel` | `number`, `string` | — | Numeric-axis length and label |
 
 ## Callbacks
@@ -79,6 +84,8 @@ Each callback turns on its feature; leave it out and the feature is hidden.
 | `onDependencyRemove` | `(predecessorId, successorId) => void` | Click an arrow, then "Remove dependency" |
 | `onUndo`, `onRedo`, `canUndo`, `canRedo` | | Toolbar buttons and Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z (Ctrl+Y) |
 | `onCollapse` | `(id, collapsed) => void` | Reports expand / collapse |
+| `onSelectionChange` | `(ids: string[]) => void` | Reports click, Ctrl/Cmd-click, Shift-click and Shift+arrow selection |
+| `onTaskMove` | `(id, refId, 'above' \| 'below' \| 'child') => void` | Drag a row's grip to reorder or re-parent it |
 
 `GanttTaskPatch` holds any `GanttTask` field except `id`; merge it with `{ ...task, ...patch }`.
 
@@ -108,6 +115,44 @@ Non-working days are shaded, and Duration is shown and edited in **working days*
 | `startDate` | `string` | ISO start date (inclusive) |
 | `endDate` | `string` | ISO end date (exclusive); defaults to one day |
 | `color` | `string` | Any CSS colour; defaults to the accent colour |
+
+## Scheduling
+
+Dependencies draw arrows and can drive dates. Four link types are supported, each with an optional lag: finish-to-start (`FS`), start-to-start (`SS`), finish-to-finish (`FF`) and start-to-finish (`SF`). Click an arrow to change its type or lag, or edit them in the task editor's Predecessors tab.
+
+Gantt does not change your data, so scheduling is a pure helper you call when tasks change:
+
+```tsx
+import { scheduleTasks, computeCriticalPath, findScheduleConflicts } from '@design7/react';
+
+const next = scheduleTasks(tasks, { calendar, asap: false });
+```
+
+| Helper | Returns |
+| --- | --- |
+| `scheduleTasks(tasks, { calendar?, asap? })` | A new task list with start/end dates moved so every link and constraint holds. Tasks are only pushed later unless `asap` is `true`. With a `calendar`, tasks keep their length in working days and start on working days |
+| `computeCriticalPath(tasks)` | `Set` of ids with zero total slack; parents are critical when a sub-task is |
+| `findScheduleConflicts(tasks)` | `Map` of task id to messages, such as a start before a predecessor allows or a missed constraint. Gantt outlines these bars and lists them in the tooltip |
+
+## Selection and reordering
+
+Click a row to select it, Ctrl/Cmd-click to toggle, Shift-click to select a range, and Shift+Up / Down to extend with the keyboard. Delete removes every selected task once (a selected parent covers its sub-tasks). Set `onTaskMove` to show a grip on each row for drag-to-reorder: drop above, below or onto a row to make the task its child.
+
+## Grid columns and zoom
+
+Drag a column header edge to resize it. The **Columns** menu shows or hides Start, End, Duration, % and Assignee. **Fit** scales the timeline so the whole schedule fits the width. Set `persistKey` to keep these choices between visits.
+
+## Resource view
+
+When tasks have an `assignee`, a **Tasks / Resources** switch appears. The resource view shows one row per assignee with their tasks laid out on the timeline. Overlapping tasks stack and are outlined in red, and the row shows how many are scheduled at once. Tasks with no assignee are grouped under "Unassigned".
+
+## Export
+
+The **Export** menu offers:
+
+- **CSV:** the task table (WBS, name, dates, duration, progress, status, assignee, predecessors).
+- **PNG image:** the task table and timeline, including bars, dependency arrows, time ranges and the today line.
+- **Print / PDF:** prints the chart; choose "Save as PDF" in the print dialog.
 
 ## Undo / redo
 
