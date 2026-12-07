@@ -9,6 +9,7 @@ export default defineConfig({
   lastUpdated: true,
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtm.js?id=GTM-5WDZ6SNZ' }],
     ['script', {}, `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`],
     ['noscript', {}, `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5WDZ6SNZ" height="0" width="0" style="display:none;visibility:hidden"></iframe>`],
