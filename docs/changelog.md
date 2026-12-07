@@ -1,6 +1,6 @@
 # Changelog
 
-## `0.2.0` — 2026-12-06
+## `0.3.0` — 2026-12-07
 
 ### All packages
 - **Licence:** switched to the Design7 Free Use Licence. The packages are free to use for any purpose, including commercial use. Only compiled, minified code is distributed and the source stays private. Version `0.1.0` remains under the MIT licence.
@@ -11,6 +11,7 @@
 - Enhanced `Kanban` with pointer drag-and-drop, column `wipLimit`, `defaultCards`, and card priority/assignee/due-date metadata.
 - Enhanced `RichTextEditor` with 18 formatting commands (SVG toolbar icons), `toolbarMode`, and live word/character counter; `PdfViewer` with page navigation controls; `Gantt` with phase groups, status tracks, `milestone`, and `todayMarker`; `Chart` with `'donut'` type, multi-series `series`/`categories`, gridlines, and hover readout; `Sparkline` with `'line' | 'area' | 'bar' | 'winloss'` variants; `Gauge` with `thresholds`, custom `unit`, and `formatValue`.
 - Enhanced `Tooltip` (`open`, `defaultOpen`, CSS directional arrows) and `Popover` (`placement`, `defaultOpen`, `inline`); added `inline` default-preview mode to `Dialog`, `ConfirmDialog`, and `Sheet`; exported standalone `Toast` card and 18 additional SVG icons (43 total, including `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`).
+- **Accessibility (WCAG 2.2 AA):** full keyboard navigation across all interactive components — `Accordion`, `Stepper`, `Sidebar`, `TreeGrid`, `Gantt`, `Scheduler`, `PdfViewer`, and `Charts`. Gantt bars and milestone markers converted to `<button>` elements with `aria-label`; Charts expose a hidden `<table>` via `aria-describedby` for screen reader enumeration. `:focus-visible` ring added to Gantt bars, TreeGrid rows, and Scheduler cells via `--d7-color-accent` (themes).
 
 ## `0.1.0` — Initial Public Release
 

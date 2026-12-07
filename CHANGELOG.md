@@ -2,7 +2,7 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/themes`, `@design7/excel-export`) are documented here.
 
-## `0.2.0` — 2026-12-06
+## `0.3.0` — 2026-12-07
 
 ### All packages
 - **Licence:** switched to the Design7 Free Use Licence. The packages are free to use for any purpose, including commercial use. Only compiled, minified code is distributed and the source stays private. Version `0.1.0` remains under the MIT licence.
@@ -14,6 +14,7 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 - Enhanced `RichTextEditor` with 18 formatting commands (SVG toolbar icons), `toolbarMode`, and live word/character counter; `PdfViewer` with page navigation controls; `Gantt` with phase groups, status tracks, `milestone`, and `todayMarker`; `Chart` with `'donut'` type, multi-series `series`/`categories`, gridlines, and hover readout; `Sparkline` with `'line' | 'area' | 'bar' | 'winloss'` variants; `Gauge` with `thresholds`, custom `unit`, and `formatValue`.
 - Enhanced `Kanban` for real boards: `height` fixes the board and each column scrolls on its own under a fixed header; `density="compact"` tightens cards and shows move buttons on keyboard focus only; `maxCardsPerColumn` with Show all; `onAddCard` per column; the whole card opens on click or Enter; cards can show several `assignees` (avatars), `labels`, `commentCount`, `attachmentCount`, `checklist` progress, `dueState` (overdue or soon) and a `blocked` flag; a dragged card now floats above the board instead of being clipped by a scrolling column. Cards now show colour-coded priority pills, icons for checklist, due date, attachments and comments, avatars at the foot, optional `cover`, `subtitle` and `progress`, and columns take a `color` dot with a header add button and a "See more" toggle. Added `CommentIcon`, `PaperclipIcon` and `ChecklistIcon`.
 - Enhanced `Tooltip` (`open`, `defaultOpen`, CSS directional arrows) and `Popover` (`placement`, `defaultOpen`, `inline`); added `inline` default-preview mode to `Dialog`, `ConfirmDialog`, and `Sheet`; exported standalone `Toast` card and 18 additional SVG icons (43 total, including `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`).
+- **Accessibility (WCAG 2.2 AA):** full keyboard navigation across all interactive components — `Accordion`, `Stepper`, `Sidebar`, `TreeGrid`, `Gantt`, `Scheduler`, `PdfViewer`, and `Charts`. Gantt bars and milestone markers converted to `<button>` elements with `aria-label`; Charts expose a hidden `<table>` via `aria-describedby` for screen reader enumeration. `:focus-visible` ring added to Gantt bars, TreeGrid rows, and Scheduler cells via `--d7-color-accent` (themes).
 
 ## `0.1.0` — Initial Public Release
 
