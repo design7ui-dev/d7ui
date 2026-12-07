@@ -61,17 +61,17 @@ export default defineConfig({
         items: [
           { text: '@design7/core', link: '/api/core' },
           { text: '@design7/excel-export', link: '/api/excel-export' },
-          { text: 'Changelog (v0.2.0)', link: '/changelog' },
+          { text: 'Changelog (v0.3.0)', link: '/changelog' },
         ],
       },
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/design7ui-dev/d7ui' },
+      { icon: 'github', link: 'https://github.com/design7ui-dev/d7ui/issues' },
     ],
 
     footer: {
-      message: 'Design7 UI v0.2.0 Documentation',
+      message: 'Design7 UI v0.3.0 Documentation',
       copyright: 'Report bugs or request components via GitHub Issues.',
     },
   },
