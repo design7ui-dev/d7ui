@@ -3,3 +3,4 @@ docs/.vitepress/cache
 docs/.vitepress/dist
 demo/node_modules
 .DS_Store
+.claude/
