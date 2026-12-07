@@ -55,6 +55,11 @@ export default defineConfig({
           { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
           { text: 'Extended & Rich Suite', link: '/components/extended' },
           { text: 'Gantt', link: '/components/gantt' },
+          { text: 'Scheduler', link: '/components/scheduler' },
+          { text: 'Calendar', link: '/components/calendar' },
+          { text: 'Kanban', link: '/components/kanban' },
+          { text: 'Chart', link: '/components/chart' },
+          { text: 'DashboardLayout', link: '/components/dashboard' },
         ],
       },
       {

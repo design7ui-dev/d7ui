@@ -81,5 +81,7 @@ const base = createInitialState(columns);
 const restored = deserializeState(base, JSON.parse(localStorage.getItem('grid-prefs') ?? 'null'));
 ```
 
+- `formatTsv(matrix)` / `parseTsv(text)` → read and write spreadsheet-compatible tab-separated text (cells with tabs, newlines or quotes are quoted)
+- `createBlockCache({ fetchBlock, blockSize?, maxBlocks?, debounceMs? })` → server-side block cache (`getRange`, `getTotalRows`, `isLoading`, `getError`, `retry`, `invalidate`, `subscribe`, `dispose`); `blockQueryKey(query)` builds a stable cache key
 - `normalizeRange(range)` → `{ startRow, endRow, startCol, endCol }`
 - `isCellInRange(rowIndex, colIndex, range)` → `boolean`

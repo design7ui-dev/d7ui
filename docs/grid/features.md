@@ -62,8 +62,42 @@ Set `editMode="cell"` or `editMode="row"` alongside `editable: true` on editable
 ## Cell Range Selection, TSV Copy & Fill Handle
 
 - Drag across cells (or hold `Shift` + Arrow keys) to select a rectangular `CellRange`.
-- Press `Ctrl+C` / `Cmd+C` to copy the selected range as tab-separated values (TSV).
+- Press `Ctrl+C` / `Cmd+C` to copy the selected range (or the focused cell) as tab-separated values (TSV) that paste correctly into Excel and Google Sheets; add `Shift` to include a header row. `Ctrl+A` selects every cell.
+- Provide `onRangePaste(startRowIndex, fields, values)` to receive pasted values (`Ctrl+V`), clipped to the visible rows and columns. A single value is repeated over a multi-cell selection. The grid never edits your data itself; apply the values in your own handler. Without the prop, paste does nothing.
 - Provide `onRangeFill` to let users drag the fill handle from the bottom-right corner of a selected range to populate adjacent cells.
+
+## Column Header Menu
+
+Right-click a header, or press `Shift+F10` / the Menu key on a focused header, to open a menu with Sort ascending, Sort descending, Clear sort, Pin left, Pin right, Unpin, Autosize this column, Autosize all columns and Hide column. Autosize fits the header and the widest of the first 300 rows. Turn the menu off with `showHeaderMenu={false}`.
+
+## Server-Side Row Model
+
+For data sets that live on a server, set `serverSide`, pass the current page as `data`, the server's matching row count as `totalRows`, and `loading` while a page is in flight. The grid then skips its own sorting, filtering and paging and only shows what you give it (`aria-busy` is set and the body dims while loading). Sorting, filtering, search and page changes arrive through `onStateChange`.
+
+`@design7/core` provides `createBlockCache` (a block-based LRU cache with in-flight de-duplication, debounce, abort and stale-response protection) and `@design7/react` provides `useBlockRows(cache, state)` to connect them:
+
+```tsx
+import { createBlockCache } from '@design7/core';
+import { Grid, useBlockRows } from '@design7/react';
+
+const cache = createBlockCache<Order>({
+  blockSize: 100,
+  fetchBlock: async ({ startRow, endRow, query }, signal) => {
+    const res = await fetch(`/api/orders?from=${startRow}&to=${endRow}&q=${encodeURIComponent(JSON.stringify(query))}`, { signal });
+    const { rows, total } = await res.json();
+    return { rows, totalRows: total };
+  },
+});
+
+function Orders() {
+  const [state, setState] = useState(() => createInitialState(columns));
+  const { rows, totalRows, loading } = useBlockRows(cache, state);
+  return (
+    <Grid serverSide data={rows} totalRows={totalRows} loading={loading}
+      columns={columns} state={state} onStateChange={setState} />
+  );
+}
+```
 
 ## Master-Detail, Row Reorder & Context Menu
 

@@ -51,3 +51,10 @@ const bytes = exportStateToXlsx(allEmployees, gridState, columns, {
 | --- | --- | --- | --- |
 | `sheetName` | `string` | `'Sheet1'` | Worksheet tab name (truncated to 31 characters per Excel limits) |
 | `fileName` | `string` | `'design7-grid-export.xlsx'` | Downloaded filename used by `downloadXlsx` |
+| `styled` | `boolean` | `true` | Bold shaded header, borders and alignment; `false` writes a plain sheet |
+| `columnFormats` | `Record<string, string>` | `{}` | Excel number format codes by field, for example `'#,##0.00'` |
+| `freezeHeader` | `boolean` | `true` | Freeze the header row |
+| `autoFilter` | `boolean` | `true` | Add a filter dropdown to every header |
+| `autoWidth` | `boolean` | `true` | Fit column widths to content when `ColumnDef.width` is not set |
+
+Columns with `type: 'date'` are written as real Excel dates (`yyyy-mm-dd`, or `yyyy-mm-dd hh:mm` when the value has a time).

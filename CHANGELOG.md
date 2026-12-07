@@ -2,6 +2,21 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/themes`, `@design7/excel-export`) are documented here.
 
+## Unreleased — 0.4.0 (in development)
+
+### `@design7/core`
+- Added `formatTsv` / `parseTsv` (spreadsheet-compatible TSV), and `createBlockCache` / `blockQueryKey` for server-side data (block LRU cache with de-duplication, debounce, abort and stale-response protection).
+
+### `@design7/react` & `@design7/themes`
+- **Grid:** `Ctrl/Cmd+C` copies the focused cell, `Ctrl/Cmd+Shift+C` adds a header row, `Ctrl/Cmd+A` selects all, and `onRangePaste` reports pasted values; a column header menu (`showHeaderMenu`: sort, pin, autosize, hide); a server-side row model (`serverSide`, `totalRows`, `loading`, `useBlockRows`).
+- **Keyboard navigation:** `Spreadsheet` (Home/End, Page Up/Down), `TreeGrid`, `TreeView` (roving tabindex), `TreeSelect`, `Scheduler` month view (roving tabindex, arrows, Page Up/Down), `Gantt` (Ctrl+Home/End, Page Up/Down), `Chart` (Home/End), `PdfViewer`. See each component page for the full list.
+- **Calendar semantics:** `Calendar` and the date pickers render an ARIA grid (`row` / `gridcell`). **Behaviour change:** day buttons are labelled with the full date ("Thursday, December 10, 2026") instead of the ISO string; select a day in tests with `data-iso`.
+- **Fixes:** `Kanban` board layout restored (columns side by side under the filter bar); `Chart` screen-reader table no longer widens the page at 360px; `Scheduler` day cells no longer nest buttons inside a button, event times and the "+N more" button meet contrast and target-size rules; rich components set their own text colour so they stay readable in the dark theme.
+- **React 19** is now tested in CI alongside React 18.
+
+### `@design7/excel-export`
+- Styled workbooks by default (bold shaded header, borders, alignment, frozen header, filters, auto column widths, real Excel dates). New options: `styled`, `columnFormats`, `freezeHeader`, `autoFilter`, `autoWidth`.
+
 ## `0.3.0` — 2026-12-07
 
 ### All packages

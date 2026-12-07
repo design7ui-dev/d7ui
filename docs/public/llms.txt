@@ -27,3 +27,12 @@ import { Grid } from '@design7/react';
 - **Navigation & Layout:** `Tabs`, `Menu`, `Sidebar`, `Toolbar`, `CommandPalette`, `Breadcrumb`, `Stepper`, `Pager`, `Accordion`, `Carousel`, `Splitter`, `DashboardLayout`, `Stack`, `LayoutGrid`, `Card`, `Separator`
 - **Data Display & Overlays:** `ListView`, `TreeView`, `Timeline`, `CodeBlock`, `EmptyState`, `Avatar`, `Badge`, `Skeleton`, `Tooltip`, `Popover`, `Dialog`, `ConfirmDialog`, `Sheet`, `Alert`, `ProgressBar`, `Spinner`, `ToastProvider`
 - **Charts & Rich Workspaces:** `Chart`, `Sparkline`, `Gauge`, `Scheduler`, `Kanban`, `Gantt`, `useUndoableState`, `RichTextEditor`, `Spreadsheet`, `PdfViewer`
+
+## Component Guides
+
+- Gantt: https://docs.d7ui.com/components/gantt
+- Scheduler: https://docs.d7ui.com/components/scheduler
+- Calendar: https://docs.d7ui.com/components/calendar
+- Kanban: https://docs.d7ui.com/components/kanban
+- Chart: https://docs.d7ui.com/components/chart
+- DashboardLayout: https://docs.d7ui.com/components/dashboard
