@@ -7,6 +7,9 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 ### `@design7/core`
 - Added `formatTsv` / `parseTsv` (spreadsheet-compatible TSV), and `createBlockCache` / `blockQueryKey` for server-side data (block LRU cache with de-duplication, debounce, abort and stale-response protection).
 
+### `@design7/tokens` (new)
+- New zero-dependency package with the canonical Light and Dark design tokens: `lightTokens`, `darkTokens`, `tokensToCssVariables` and `formatThemeCss`. `@design7/themes` now compiles `light.css` and `dark.css` from it; the generated CSS is unchanged.
+
 ### `@design7/react` & `@design7/themes`
 - **Grid:** `Ctrl/Cmd+C` copies the focused cell, `Ctrl/Cmd+Shift+C` adds a header row, `Ctrl/Cmd+A` selects all, and `onRangePaste` reports pasted values; a column header menu (`showHeaderMenu`: sort, pin, autosize, hide); a server-side row model (`serverSide`, `totalRows`, `loading`, `useBlockRows`).
 - **Keyboard navigation:** `Spreadsheet` (Home/End, Page Up/Down), `TreeGrid`, `TreeView` (roving tabindex), `TreeSelect`, `Scheduler` month view (roving tabindex, arrows, Page Up/Down), `Gantt` (Ctrl+Home/End, Page Up/Down), `Chart` (Home/End), `PdfViewer`. See each component page for the full list.

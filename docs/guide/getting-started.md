@@ -102,6 +102,6 @@ export function App() {
 
 ## Next Steps
 
-- Learn about the four packages in [Packages Overview](/guide/packages)
+- Learn about the five packages in [Packages Overview](/guide/packages)
 - Customize colors and typography in [Theming & CSS Tokens](/guide/theming)
 - Explore the `<Grid>` component in [Grid & ColumnDef](/grid/overview)

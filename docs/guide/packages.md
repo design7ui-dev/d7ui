@@ -1,6 +1,6 @@
 # Packages Overview
 
-Design7 UI `0.2.0` is split into four focused, zero-dependency packages so you only install what your app uses.
+Design7 UI is split into five focused, zero-dependency packages so you only install what your app uses.
 
 | Package | Purpose | Peer / Runtime Deps |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Design7 UI `0.2.0` is split into four focused, zero-dependency packages so you o
 | `@design7/react` | `<Grid>`, inputs, dropdowns, overlays, layout primitives, SVG icons | `react >= 18`, `react-dom >= 18`, `@design7/core` |
 | `@design7/themes` | Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) | None (pure CSS) |
 | `@design7/excel-export` | Pure TypeScript OpenXML (`.xlsx`) workbook builder & browser downloader | `@design7/core` |
+| `@design7/tokens` | Canonical Light and Dark design tokens (colour, typography, spacing, radius, elevation) as typed TypeScript objects (from `0.4.0`) | None |
 
 ## `@design7/core`
 
@@ -41,6 +42,15 @@ Minified CSS stylesheets exposing three entry exports:
 - `@design7/themes/base.css` — Structural component styles without token values (when providing a fully custom token stylesheet)
 
 See [Theming & CSS Tokens](/guide/theming).
+
+## `@design7/tokens`
+
+Added in `0.4.0`. The zero-dependency source of truth for the design tokens that `@design7/themes` compiles into `light.css` and `dark.css`:
+
+- `lightTokens` and `darkTokens`: typed token maps for colour, typography, spacing, radius and elevation
+- `tokensToCssVariables` and `formatThemeCss`: turn a token map into `--d7-*` CSS custom properties
+
+Most apps only need `@design7/themes`. Install `@design7/tokens` when you want the raw values in JavaScript or TypeScript, for example to feed a charting library or generate your own theme.
 
 ## `@design7/excel-export`
 
