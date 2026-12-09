@@ -4,6 +4,7 @@ Public documentation, release changelog, and issue tracker for **Design7 UI** (`
 
 - **Showcase & Interactive Playground:** <https://d7ui.com>
 - **Documentation site:** <https://docs.d7ui.com>
+- **Live demo:** <https://d7ui.com> (or run it locally: see [`demo/`](./demo/README.md))
 - **npm organization:** <https://www.npmjs.com/org/design7>
 
 ## Packages

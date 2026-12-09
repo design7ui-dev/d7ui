@@ -1,0 +1,9 @@
+# Single-page app: serve index.html for path routes such as /examples/analytics-query
+# and /playground/scheduler. Real files (assets, favicon) are served as they are.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ /index.html [L]
+</IfModule>
