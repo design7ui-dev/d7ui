@@ -11,6 +11,8 @@ Design7 UI is built to meet **WCAG 2.2 AA** across both Light and Dark themes.
   - `Alert` & `ToastProvider`: `role="alert"` for `warning`/`danger` and `role="status"` for `info`/`success`.
   - `ProgressBar` & `Spinner`: `role="progressbar"` (`aria-valuenow`, `aria-valuemin`, `aria-valuemax`) and `role="status"` (or `decorative` for spinners inside labeled buttons).
   - `Switch`: `role="switch"` with `aria-checked`.
+  - `Calendar` & Pickers: `role="grid"` named after the visible month with `row` / `gridcell` day buttons labelled with the full human-readable date (`Arrow` keys, `Home`/`End`, `PageUp`/`PageDown`, `Enter`/`Space`).
+  - `Chart`: `role="img"` with `aria-describedby` linked to a hidden data `<table>` plus keyboard navigation across interactive points.
   - `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`: `role="listbox"` / `role="option"` / `aria-expanded` / `aria-activedescendant` and keyboard selection.
   - `Separator`: `role="none"` when `decorative` (default), or `role="separator"` with `aria-orientation` when semantic.
 - **Form Labels & Validation Errors:**

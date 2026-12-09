@@ -85,3 +85,14 @@ const restored = deserializeState(base, JSON.parse(localStorage.getItem('grid-pr
 - `createBlockCache({ fetchBlock, blockSize?, maxBlocks?, debounceMs? })` → server-side block cache (`getRange`, `getTotalRows`, `isLoading`, `getError`, `retry`, `invalidate`, `subscribe`, `dispose`); `blockQueryKey(query)` builds a stable cache key
 - `normalizeRange(range)` → `{ startRow, endRow, startCol, endCol }`
 - `isCellInRange(rowIndex, colIndex, range)` → `boolean`
+
+## Headless Component Logic (`0.4.0`)
+
+All pure, DOM-free scheduling, calendar, geometry, board reducer, formula, and icon utilities are exported from `@design7/core` (and re-exported by `@design7/react` where applicable):
+
+- **Gantt scheduling, calendar & export models:** `scheduleTasks`, `computeCriticalPath`, `findScheduleConflicts`, `resolveCalendar`, `workingDaysBetween`, `addWorkingDays`, `toCsv`, plus `GanttTask`, `GanttCalendar`, `ScheduleOptions`, `CsvRow`, `PngBar`, `PngModel`.
+- **Calendar & Scheduler date math:** `parseIsoDate`, `toIsoDate`, `getTodayIso`, `generateCalendarMonthCells`, `generateSchedulerDays`, `stepSchedulerDate`, `enumerateIsoDateRange`, `expandSchedulerRecurrence`, `parseTimeToMinutes`, `minutesToTime`, `formatSchedulerHour`.
+- **Chart, Sparkline & Gauge SVG geometry:** `polarToCartesian`, `describeArcSlice`, `describeDonutSlice`, `computeChartPlotBounds`, `computeWaterfallExtent`, `computeRadarPolygonPoints`, `computeChartLinePoints`, `computeSparklineGeometry`, `computeGaugeGeometry`.
+- **Kanban column & WIP reducers:** `resolveOrderedKanbanColumns`, `reorderKanbanColumnKeys`, `filterKanbanCards`, `moveKanbanCard`, `computeKanbanCardReorderIndex`, `reorderKanbanCardsInColumn`, `isKanbanColumnOverWip`, `getKanbanColumnMetrics`.
+- **Spreadsheet formula engine:** `spreadsheetColumnName`, `parseSpreadsheetRef`, `expandSpreadsheetRange`, `evaluateSpreadsheetCell`, `formatSpreadsheetValue`.
+- **SVG icon descriptors:** `ICON_DESCRIPTORS`, `getIconDescriptor`, `IconDescriptor`, `IconElementDescriptor`, `IconName`.

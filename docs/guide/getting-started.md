@@ -71,8 +71,8 @@ const columns: ColumnDef<Task>[] = [
 export function App() {
   const [query, setQuery] = useState('');
   const [tasks] = useState<Task[]>([
-    { id: 1, title: 'Publish v0.1.0 packages', done: true },
-    { id: 2, title: 'Connect public docs', done: false },
+    { id: 1, title: 'Install @design7 packages', done: true },
+    { id: 2, title: 'Configure light and dark themes', done: false },
   ]);
 
   return (

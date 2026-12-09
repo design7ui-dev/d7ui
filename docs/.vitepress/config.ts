@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
+
+const pkg = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
+) as { version: string };
 
 export default defineConfig({
   title: 'Design7 UI',
@@ -7,6 +12,9 @@ export default defineConfig({
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: {
+    hostname: 'https://docs.d7ui.com',
+  },
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
@@ -27,6 +35,8 @@ export default defineConfig({
       { text: 'Components', link: '/components/foundation' },
       { text: 'API', link: '/api/core' },
       { text: 'Changelog', link: '/changelog' },
+      { text: 'Showcase', link: 'https://d7ui.com' },
+      { text: 'Playground', link: 'https://d7ui.com/playground' },
     ],
 
     sidebar: [
@@ -66,8 +76,9 @@ export default defineConfig({
         text: 'Packages API',
         items: [
           { text: '@design7/core', link: '/api/core' },
+          { text: '@design7/tokens', link: '/api/tokens' },
           { text: '@design7/excel-export', link: '/api/excel-export' },
-          { text: 'Changelog (v0.3.0)', link: '/changelog' },
+          { text: 'Changelog', link: '/changelog' },
         ],
       },
     ],
@@ -77,7 +88,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'Design7 UI v0.3.0 Documentation',
+      message: `Design7 UI v${pkg.version} Documentation`,
       copyright: 'Report bugs or request components via GitHub Issues.',
     },
   },

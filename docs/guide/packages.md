@@ -31,7 +31,7 @@ Accessible React components built on top of `@design7/core` and styled via `@des
 - **Form Inputs:** `Form`, `useFormContext`, `TextBox`, `MaskedTextBox`, `TextArea`, `NumericTextBox`, `Rating`, `ColorPicker`, `OtpInput`, `RichTextEditor`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `FileUpload`
 - **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`
 - **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
-- **Icons:** 43 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
+- **Icons:** 55 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
 
 ## `@design7/themes`
 
@@ -50,7 +50,7 @@ Added in `0.4.0`. The zero-dependency source of truth for the design tokens that
 - `lightTokens` and `darkTokens`: typed token maps for colour, typography, spacing, radius and elevation
 - `tokensToCssVariables` and `formatThemeCss`: turn a token map into `--d7-*` CSS custom properties
 
-Most apps only need `@design7/themes`. Install `@design7/tokens` when you want the raw values in JavaScript or TypeScript, for example to feed a charting library or generate your own theme.
+Most apps only need `@design7/themes`. Install `@design7/tokens` when you want the raw values in JavaScript or TypeScript, for example to feed a charting library or generate your own theme. See the [`@design7/tokens` API Reference](/api/tokens).
 
 ## `@design7/excel-export`
 

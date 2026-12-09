@@ -1,44 +1,83 @@
-name: Deploy Docs to GitHub Pages
+name: Deploy Docs to docs.d7ui.com
 
+# Builds the VitePress site and uploads it to docs.d7ui.com on Hostinger over SSH (rsync).
+# Runs on every push to main, or by hand from the Actions tab.
+# The `production` environment holds the SSH secrets and requires Vijay's approval:
+# approve it only after the matching npm release is published.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'List what would change without uploading'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy-docs
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
+    environment: production
     steps:
       - uses: actions/checkout@v4
+
       - uses: pnpm/action-setup@v4
         with:
           version: 10
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
+
       - run: pnpm install --frozen-lockfile
       - run: pnpm docs:build
-      - run: cp -r demo/dist docs/.vitepress/dist/demo
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Check the build before uploading
+        run: |
+          test -f docs/.vitepress/dist/index.html
+          test -f docs/.vitepress/dist/.htaccess
+          test -f docs/.vitepress/dist/components/gantt.html
+          ! find docs/.vitepress/dist -name '*.map' | grep -q .
+
+      - name: Prepare SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Upload docs
+        env:
+          HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_SSH_USER }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          FLAGS="-rltz --delete --itemize-changes"
+          if [ "$DRY_RUN" = "true" ]; then FLAGS="$FLAGS --dry-run"; fi
+          rsync $FLAGS \
+            --exclude='.well-known/' \
+            --exclude='cgi-bin/' \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
+            docs/.vitepress/dist/ \
+            "$USER_NAME@$HOST:domains/d7ui.com/public_html/docs.d7ui.com/"
+
+      - name: Smoke test the live site
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          for path in / /guide/packages /components/gantt /components/scheduler; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://docs.d7ui.com$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done

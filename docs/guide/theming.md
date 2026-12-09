@@ -48,6 +48,14 @@ Override any `--d7-*` variable in your own stylesheet after importing `@design7/
 }
 ```
 
+## Programmatic Design Tokens (`@design7/tokens`, `0.4.0`)
+
+Need token values in TypeScript or JavaScript (for example to style canvas/SVG charts or generate custom stylesheets)? Install [`@design7/tokens`](/api/tokens):
+
+```ts
+import { darkTokens, formatThemeCss, lightTokens, tokensToCssVariables } from '@design7/tokens';
+```
+
 ## CSS Custom Properties Reference
 
 ### Typography, Spacing & Radii
@@ -59,6 +67,7 @@ Override any `--d7-*` variable in your own stylesheet after importing `@design7/
 | `--d7-font-size-sm` | `0.875rem` | Body / input / cell text |
 | `--d7-font-size-md` | `1rem` | Headings / large controls |
 | `--d7-font-weight-normal` | `400` | Regular weight |
+| `--d7-font-weight-medium` | `500` | Medium weight |
 | `--d7-font-weight-semibold` | `600` | Headers / labels / active items |
 | `--d7-line-height` | `1.5` | Base line height |
 | `--d7-spacing-1` | `0.25rem` | `4px` spacing step |
@@ -66,36 +75,38 @@ Override any `--d7-*` variable in your own stylesheet after importing `@design7/
 | `--d7-spacing-3` | `0.75rem` | `12px` spacing step |
 | `--d7-spacing-4` | `1rem` | `16px` spacing step |
 | `--d7-spacing-8` | `2rem` | `32px` spacing step |
-| `--d7-radius-sm` | `4px` | Small corner radius (inputs, badges) |
-| `--d7-radius-md` | `6px` | Medium corner radius (cards, dialogs) |
+| `--d7-radius-sm` | `6px` | Small corner radius (inputs, badges) |
+| `--d7-radius-md` | `8px` | Medium corner radius (cards, dialogs) |
+| `--d7-radius-lg` | `12px` | Large corner radius (shells, grid wrappers) |
 
 ### Colors (Light & Dark Defaults)
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--d7-color-surface` | `#ffffff` | `#111827` |
-| `--d7-color-on-surface` | `#111827` | `#f9fafb` |
-| `--d7-color-muted` | `#6b7280` | `#9ca3af` |
-| `--d7-color-hover` | `#f3f4f6` | `#1f2937` |
-| `--d7-color-border` | `#e5e7eb` | `#374151` |
-| `--d7-color-border-subtle` | `#f3f4f6` | `#1f2937` |
-| `--d7-color-border-strong` | `#d1d5db` | `#4b5563` |
-| `--d7-color-header-bg` | `#f9fafb` | `#1f2937` |
-| `--d7-color-header-fg` | `#374151` | `#d1d5db` |
-| `--d7-color-header-hover` | `#f3f4f6` | `#374151` |
-| `--d7-color-row-hover` | `#f9fafb` | `#1f2937` |
-| `--d7-color-row-selected` | `#eff6ff` | `#1e3a5f` |
-| `--d7-color-row-selected-hover` | `#dbeafe` | `#1e40af` |
-| `--d7-color-accent` | `#1d4ed8` | `#2563eb` |
-| `--d7-color-accent-fg` | `#1d4ed8` | `#60a5fa` |
+| `--d7-color-surface` | `#ffffff` | `#0e1018` |
+| `--d7-color-on-surface` | `#0f1222` | `#eceef7` |
+| `--d7-color-muted` | `#575c73` | `#9aa0b8` |
+| `--d7-color-hover` | `#f3f4fa` | `#171a26` |
+| `--d7-color-border` | `#e3e5ee` | `#262a3b` |
+| `--d7-color-border-subtle` | `#eef0f6` | `#1c1f2d` |
+| `--d7-color-border-strong` | `#cdd1e0` | `#353a50` |
+| `--d7-color-thead-bg` | `#ffffff` | `#0e1018` |
+| `--d7-color-header-bg` | `#f8f9fd` | `#131522` |
+| `--d7-color-header-fg` | `#464b63` | `#b9bed4` |
+| `--d7-color-header-hover` | `#eff1f8` | `#1d2030` |
+| `--d7-color-row-hover` | `#f6f7fc` | `#151827` |
+| `--d7-color-row-selected` | `#eef0ff` | `#1c2050` |
+| `--d7-color-row-selected-hover` | `#e2e6ff` | `#262b6a` |
+| `--d7-color-accent` | `#4c3fd8` | `#5848ec` |
+| `--d7-color-accent-fg` | `#4c3fd8` | `#a8b4ff` |
 | `--d7-color-on-accent` | `#ffffff` | `#ffffff` |
-| `--d7-color-danger` | `#b91c1c` | `#f87171` |
-| `--d7-color-danger-solid` | `#b91c1c` | `#dc2626` |
-| `--d7-color-danger-bg` | `#fef2f2` | `#3b1219` |
-| `--d7-color-info` | `#1d4ed8` | `#93c5fd` |
-| `--d7-color-info-bg` | `#eff6ff` | `#172554` |
-| `--d7-color-success` | `#15803d` | `#4ade80` |
-| `--d7-color-success-bg` | `#f0fdf4` | `#052e16` |
-| `--d7-color-warning` | `#92400e` | `#fbbf24` |
-| `--d7-color-warning-bg` | `#fffbeb` | `#451a03` |
-| `--d7-color-dirty` | `#fef3c7` | `#451a03` |
+| `--d7-color-danger` | `#b8232d` | `#ff8a8f` |
+| `--d7-color-danger-solid` | `#b8232d` | `#d12a37` |
+| `--d7-color-danger-bg` | `#fdf1f2` | `#3a1418` |
+| `--d7-color-info` | `#0a64a8` | `#82c8ff` |
+| `--d7-color-info-bg` | `#eaf4fc` | `#0f2a44` |
+| `--d7-color-success` | `#157345` | `#62e0a3` |
+| `--d7-color-success-bg` | `#ecf8f1` | `#0c2e1f` |
+| `--d7-color-warning` | `#8a4a06` | `#f4c052` |
+| `--d7-color-warning-bg` | `#fff6e4` | `#3d2a08` |
+| `--d7-color-dirty` | `#fff1c7` | `#3d2a08` |

@@ -1,12 +1,17 @@
 # Design7 UI
 
-> Zero-dependency TypeScript & React enterprise DataGrid and UI component library with Light/Dark CSS custom properties, 100k+ row virtualization, WCAG 2.2 AA accessibility, and pure-TS `.xlsx` export.
+> Zero-dependency TypeScript & React enterprise DataGrid and UI component library with Light/Dark CSS custom properties, typed design tokens, 100k+ row virtualization, WCAG 2.2 AA accessibility, and pure-TS `.xlsx` export.
+
+- Showcase & Interactive Playground: https://d7ui.com
+- Live Component Playgrounds: https://d7ui.com/playground
+- Documentation: https://docs.d7ui.com
 
 ## Packages
 
-- `@design7/core`: Headless grid store (`GridStore`), sorting/filtering/grouping/aggregates pipeline (`processData`, `filterByGroup`, `testFilterGroup`), state persistence (`serializeState`, `deserializeState`), CSV export (`exportToCsv`).
-- `@design7/react`: Accessible `<Grid>` + full P0–P2 & enterprise UI component suite (includes `'use client'` directive for Next.js App Router / RSC compatibility and `useSyncExternalStore` SSR support).
+- `@design7/core`: Headless grid store (`GridStore`), sorting/filtering/grouping/aggregates pipeline (`processData`, `filterByGroup`, `testFilterGroup`), TSV clipboard helpers, server-side block cache (`createBlockCache`), Gantt scheduling/calendar/CSV logic, Calendar/Scheduler date math, Chart SVG geometry, Kanban reducers, Spreadsheet formula engine, and SVG icon descriptors.
+- `@design7/react`: Accessible `<Grid>` + full P0–P2 & enterprise UI component suite (`'use client'` compatible with Next.js App Router / RSC and React 18/19 SSR via `useSyncExternalStore`).
 - `@design7/themes`: `@design7/themes/light.css`, `@design7/themes/dark.css`, `@design7/themes/base.css`.
+- `@design7/tokens`: Zero-dependency canonical Light and Dark design tokens (`lightTokens`, `darkTokens`, `tokensToCssVariables`, `formatThemeCss`).
 - `@design7/excel-export`: Zero-dependency OpenXML `.xlsx` generator (`exportToXlsx`, `exportStateToXlsx`, `downloadXlsx`).
 
 ## Quick Start
@@ -28,11 +33,21 @@ import { Grid } from '@design7/react';
 - **Data Display & Overlays:** `ListView`, `TreeView`, `Timeline`, `CodeBlock`, `EmptyState`, `Avatar`, `Badge`, `Skeleton`, `Tooltip`, `Popover`, `Dialog`, `ConfirmDialog`, `Sheet`, `Alert`, `ProgressBar`, `Spinner`, `ToastProvider`
 - **Charts & Rich Workspaces:** `Chart`, `Sparkline`, `Gauge`, `Scheduler`, `Kanban`, `Gantt`, `useUndoableState`, `RichTextEditor`, `Spreadsheet`, `PdfViewer`
 
-## Component Guides
+## Documentation & Guides
 
+- Getting Started: https://docs.d7ui.com/guide/getting-started
+- Packages Overview: https://docs.d7ui.com/guide/packages
+- Theming & CSS Tokens: https://docs.d7ui.com/guide/theming
+- Accessibility: https://docs.d7ui.com/guide/accessibility
+- Data Grid & `ColumnDef<T>`: https://docs.d7ui.com/grid/overview
+- Grid Features & Virtualization: https://docs.d7ui.com/grid/features
+- `@design7/core` API: https://docs.d7ui.com/api/core
+- `@design7/tokens` API: https://docs.d7ui.com/api/tokens
+- `@design7/excel-export` API: https://docs.d7ui.com/api/excel-export
 - Gantt: https://docs.d7ui.com/components/gantt
 - Scheduler: https://docs.d7ui.com/components/scheduler
 - Calendar: https://docs.d7ui.com/components/calendar
 - Kanban: https://docs.d7ui.com/components/kanban
 - Chart: https://docs.d7ui.com/components/chart
 - DashboardLayout: https://docs.d7ui.com/components/dashboard
+- Extended & Rich Suite: https://docs.d7ui.com/components/extended
