@@ -163,9 +163,20 @@ When tasks have an `assignee`, a **Tasks / Resources** switch appears. The resou
 
 ### Workload histogram
 
+<div class="shot-light">
+
+![Resources view with a workload histogram under each person; one resource is over capacity and drawn in red (light theme)](/images/gantt-workload-light.png)
+
+</div>
+<div class="shot-dark">
+
+![The same Resources view in the dark theme](/images/gantt-workload-dark.png)
+
+</div>
+
 Under each resource's tasks the Resources view draws a workload histogram: one bar per day, week or month (following the zoom), as tall as the busiest day in it, drawn against a dashed capacity line. Bars turn red where the load is above the resource's capacity, and the row header reports the number of days over capacity (or the peak). The histogram is also exposed to assistive technology as an image with a text summary.
 
-- A task needs `allocation` of its assignee's time while it runs. The default is `1` (100%); use `0.5` for a task that takes half a person's day.
+- A task needs `allocation` of its assignee's time while it runs. The default is `1` (100%); use `0.5` for a task that takes half a person's day. The task editor has an **Allocation (%)** field next to Assignee; it is only stored when it differs from 100%.
 - Set `resourceCapacity` for part-time resources. Everyone else is full time.
 - Only working days carry load, so weekends, holidays and the working calendar are respected.
 - A task assigned to several people (`assignee: 'Ada, Grace'`) appears in each person's row and counts toward each person's load. Summary tasks and milestones carry no load.
