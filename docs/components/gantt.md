@@ -57,9 +57,10 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `tasks` | `GanttTask[]` | — | Task list |
 | `zoom` | `'day' \| 'week' \| 'month'` | `'month'` | Timeline zoom (also in the toolbar) |
 | `showGrid` | `boolean` | `true` | Show the left task grid |
-| `gridWidth` | `number` | `400` | Initial grid width in px (draggable divider) |
+| `gridWidth` | `number` | `400` | Maximum initial grid width in px. Until you drag the divider, the grid takes at most about 42% of the component |
 | `height` | `number \| string` | `420` | Overall height |
 | `todayMarker` | `number` | — | Timeline offset of the "today" line |
+| `todayDate` | `string` | current date | Status date (`YYYY-MM-DD`) for the today line in date mode. The line is hidden when the date is outside the timeline |
 | `rollups` | `boolean` | `false` | Draw a collapsed parent's sub-tasks as small bars and diamonds on its summary row |
 | `calendar` | `GanttCalendar` | — | Working calendar (date mode); see below |
 | `timeRanges` | `GanttTimeRange[]` | — | Shaded, optionally labelled date bands (date mode); see below |
@@ -140,6 +141,8 @@ Click a row to select it, Ctrl/Cmd-click to toggle, Shift-click to select a rang
 
 ## Grid columns and zoom
 
+The grid takes at most about 42% of the component until you drag the divider, and the Task column shrinks first so Start, Duration and % stay readable. The toolbar is grouped: history, navigation (Today, Expand / Collapse all), view (Tasks / Resources) and output (Export, Columns), with the zoom buttons on the right. Summary bars are drawn as a soft grey bracket, and the today line is a thin line with a flag on the timeline header.
+
 Drag a column header edge to resize it. The **Columns** menu shows or hides Start, End, Duration, % and Assignee. **Fit** scales the timeline so the whole schedule fits the width. Set `persistKey` to keep these choices between visits.
 
 ## Resource view
@@ -164,9 +167,11 @@ The **Export** menu offers:
 - **Keyboard:** focus the Gantt, then Up / Down / Home / End move the selected row, Left / Right collapse and expand a parent (Left on a child selects its parent), Enter or F2 edits the name (or opens the task editor when only `onTaskEdit` is set), and Delete calls `onTaskDelete`.
 - **Right-click** a row or bar for the context menu.
 - **Double-click** a bar for the task editor (General, Predecessors and Baseline tabs).
+- **Keyboard move and resize:** focus a bar, then Alt+Left / Right moves it by one unit and Alt+Shift+Left / Right changes its length. Changes go through `onTaskUpdate` and respect the working calendar.
 - **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.
   Dragging near the left or right edge of the timeline scrolls it automatically.
-- **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width.
+- **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width. The divider has a visible grip and is keyboard operable: focus it and press Left or Right.
+- **Drag feedback:** while you drag a bar, a badge above it shows its length and, without a working calendar, its start date.
 
 ## Accessibility
 

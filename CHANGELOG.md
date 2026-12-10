@@ -13,6 +13,11 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 - `@design7/angular` and `@design7/react`: Rich Apps visual refresh. Kanban swimlane boards share one sticky column header row with compact cards (priority accent, reference, points); Scheduler, Spreadsheet, PdfViewer, RichTextEditor and MarkdownViewer have refreshed layouts; `Spreadsheet` gains an optional `toolbar` (undo, redo, number formats) and an `onFormatChange` callback (`formatChange` in Angular).
 - `Chart`: Table and export actions move into a "Chart options" menu, range presets sit inline with the date range, the brush is a miniature of the data with first and last labels, single-series bars use one colour, and gauge needles appear only on segmented gauges. Angular line and area charts now label the x-axis with category names.
 
+### Gantt
+- `@design7/react` and `@design7/angular`: `Gantt` layout and look refresh. The task panel takes at most about 42% of the component until you drag the divider, the Task column shrinks first, and the divider has a visible grip and arrow-key support. The toolbar is grouped, summary bars are a lighter grey bracket, the today line is thinner, and rows highlight on hover.
+- `Gantt`: new `todayDate` prop (`todayDate` input in Angular) draws the today line from a status date, defaulting to the current date.
+- `Gantt`: focus a bar and press Alt+Left / Right to move it, or Alt+Shift+Left / Right to resize it, and a live badge shows the length and start date while you drag.
+
 ### Icons
 - `@design7/core`, `@design7/react` and `@design7/angular`: redrew the undo, redo, eye-off, at, quote, align, clear-format, table, image, filter, comment, paperclip, alert triangle, bold, bulleted-list, grip and drag-handle icons so they are centred, evenly weighted and stay inside the 16px grid. The grid row drag handle is now a borderless six-dot grip in both frameworks.
 
