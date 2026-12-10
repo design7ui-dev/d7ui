@@ -71,6 +71,7 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `gridWidth` | `number` | `400` | Maximum initial grid width in px. Until you drag the divider, the grid takes at most about 42% of the component |
 | `height` | `number \| string` | `420` | Overall height |
 | `todayMarker` | `number` | — | Timeline offset of the "today" line |
+| `resourceCapacity` | `Record<string, number>` | full time for everyone | Capacity per resource for the workload histogram, for example `{ Lena: 0.5 }` for half time |
 | `todayDate` | `string` | current date | Status date (`YYYY-MM-DD`) for the today line in date mode. The line is hidden when the date is outside the timeline |
 | `rollups` | `boolean` | `false` | Draw a collapsed parent's sub-tasks as small bars and diamonds on its summary row |
 | `calendar` | `GanttCalendar` | — | Working calendar (date mode); see below |
@@ -159,6 +160,26 @@ Drag a column header edge to resize it. The **Columns** menu shows or hides Star
 ## Resource view
 
 When tasks have an `assignee`, a **Tasks / Resources** switch appears. The resource view shows one row per assignee with their tasks laid out on the timeline. Overlapping tasks stack and are outlined in red, and the row shows how many are scheduled at once. Tasks with no assignee are grouped under "Unassigned".
+
+### Workload histogram
+
+Under each resource's tasks the Resources view draws a workload histogram: one bar per day, week or month (following the zoom), as tall as the busiest day in it, drawn against a dashed capacity line. Bars turn red where the load is above the resource's capacity, and the row header reports the number of days over capacity (or the peak). The histogram is also exposed to assistive technology as an image with a text summary.
+
+- A task needs `allocation` of its assignee's time while it runs. The default is `1` (100%); use `0.5` for a task that takes half a person's day.
+- Set `resourceCapacity` for part-time resources. Everyone else is full time.
+- Only working days carry load, so weekends, holidays and the working calendar are respected.
+- A task assigned to several people (`assignee: 'Ada, Grace'`) appears in each person's row and counts toward each person's load. Summary tasks and milestones carry no load.
+
+The same numbers are available without a UI from `@design7/core`:
+
+```ts
+import { computeProjectLoad } from '@design7/core';
+
+const loads = computeProjectLoad(tasks, { calendar, capacity: { Lena: 0.5 }, bucket: 7 });
+// [{ resource: 'Ada', capacity: 1, peak: 2, overallocatedUnits: 3, buckets: [{ start: 0, units: 7, load: 2 }, ...] }]
+```
+
+`computeResourceLoad(tasks, options)` does the same for tasks that already use timeline offsets.
 
 ## Export
 

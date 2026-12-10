@@ -16,6 +16,7 @@
 - `Gantt`: new `todayDate` prop (`todayDate` input in Angular) draws the today line from a status date, defaulting to the current date.
 - `@design7/core`, `@design7/react` and `@design7/angular`: shared project model. `createProjectModel()` holds a plan (task tree, dependencies, working calendar), reschedules after every change and keeps undo history. `useProjectModel()` (React) and `createProjectState()` (Angular) wire it to the Gantt, so a fully editable plan no longer needs a handler per interaction.
 - `@design7/core` and `@design7/react`: `parseProjectXml()` imports a plan exported in the MSPDI XML format (outline, dates, progress, milestones, links with type and lag, start constraints, baseline, assignees and the working calendar) and reports anything it could not represent. `ProjectModel.setTasks(tasks, calendar)` also replaces the calendar, as one undoable step.
+- `@design7/core`, `@design7/react` and `@design7/angular`: resource workload histogram in the Gantt Resources view (load per day, week or month against each resource's capacity, red above capacity). New `resourceCapacity` prop / input and task `allocation` field; tasks with several assignees appear in each assignee's row. `computeResourceLoad()` and `computeProjectLoad()` give the same numbers without a UI.
 - `Gantt`: focus a bar and press Alt+Left / Right to move it, or Alt+Shift+Left / Right to resize it, and a live badge shows the length and start date while you drag.
 
 ### Icons
