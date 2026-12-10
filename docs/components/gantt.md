@@ -193,7 +193,7 @@ protected readonly project = createProjectState({ tasks, calendar: { holidays: [
 
 ```html
 <d7-gantt
-  [tasks]="project.tasks()" [calendar]="project.calendar" [editable]="true"
+  [tasks]="project.tasks()" [calendar]="project.calendar()" [editable]="true"
   [showUndoRedo]="true" [canUndo]="project.canUndo()" [canRedo]="project.canRedo()"
   (undoClick)="project.undo()" (redoClick)="project.redo()"
   (taskUpdate)="project.taskUpdate($event)" (taskNameChange)="project.taskNameChange($event)"
@@ -203,7 +203,39 @@ protected readonly project = createProjectState({ tasks, calendar: { holidays: [
   (dependencyAdd)="project.dependencyAdd($event)" (dependencyRemove)="project.dependencyRemove($event)" />
 ```
 
-Both are thin wrappers over `createProjectModel` from `@design7/core`, which has no UI dependency, so the same plan logic can run outside a component (for example in a service or a test). Its options are `tasks`, `calendar`, `asap`, `defaultStart`, `defaultDuration` (days for a newly added dated task, default `3`) and `historyLimit` (default `100`). The model exposes `getState()` (`tasks`, `calendar`, `canUndo`, `canRedo`), `subscribe(listener)`, and the actions `rename`, `update`, `edit`, `add` (returns the new task id), `remove`, `move`, `indent`, `outdent`, `link`, `unlink`, `setTasks`, `undo` and `redo`. Removing a task also removes its sub-tasks and any dependency that pointed at them, and a task cannot be moved into its own sub-tree.
+Both are thin wrappers over `createProjectModel` from `@design7/core`, which has no UI dependency, so the same plan logic can run outside a component (for example in a service or a test). Its options are `tasks`, `calendar`, `asap`, `defaultStart`, `defaultDuration` (days for a newly added dated task, default `3`) and `historyLimit` (default `100`). The model exposes `getState()` (`tasks`, `calendar`, `canUndo`, `canRedo`), `subscribe(listener)`, and the actions `rename`, `update`, `edit`, `add` (returns the new task id), `remove`, `move`, `indent`, `outdent`, `link`, `unlink`, `setTasks(tasks, calendar?)` (replaces the plan and optionally its calendar as one undoable step), `undo` and `redo`. Removing a task also removes its sub-tasks and any dependency that pointed at them, and a task cannot be moved into its own sub-tree.
+
+## Importing a project plan
+
+`parseProjectXml(xml)` reads a plan exported in the MSPDI XML format (`.xml`) and returns `{ name, tasks, calendar, warnings }`. Pass the result to a project model with `setTasks`; the import is one undo step.
+
+```tsx
+import { parseProjectXml, useProjectModel } from '@design7/react';
+
+const project = useProjectModel({ tasks: [] });
+
+async function onFile(file: File) {
+  const { tasks, calendar, warnings } = parseProjectXml(await file.text());
+  project.model.setTasks(tasks, calendar);
+  if (warnings.length > 0) console.warn(warnings);
+}
+```
+
+It imports:
+
+| In the file | Becomes |
+| --- | --- |
+| Task outline (`OutlineLevel`) | `parentId` hierarchy |
+| Start, finish, duration | `startDate`, `endDate` (the last working day is converted to the model's exclusive end date) and `duration` in working days |
+| Percent complete | `progress` and `status` |
+| Milestones | `milestone: true` |
+| Predecessor links | `dependencies` and `dependencyOptions` (type `FS`, `SS`, `FF`, `SF` and lag in days) |
+| Constraints | `constraintType` and `constraintDate` for start-no-earlier-than, must-start-on and finish-no-later-than |
+| First baseline | `baselineStartDate`, `baselineEndDate` |
+| Resource assignments | `assignee` (several resources are joined with commas) |
+| Base calendar | `calendar` with `workingDays` and `holidays` |
+
+The project summary row and empty rows are skipped. Constraints the Gantt does not support, links to tasks that are not in the file, and over-long calendar exceptions are reported in `warnings` rather than failing the import. A file that is not a project XML export throws an `Error`. Binary `.mpp` files are not supported: export the plan as XML first.
 
 ## Undo / redo
 
