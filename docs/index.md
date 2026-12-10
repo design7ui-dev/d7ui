@@ -3,47 +3,59 @@ layout: home
 
 hero:
   name: Design7 UI
-  text: Zero-Dependency React Data Grid & UI Suite
-  tagline: Strict TypeScript, WCAG 2.2 AA accessible components, plain CSS variable themes, typed design tokens, and pure TypeScript Excel export.
+  text: Multi-Framework Enterprise DataGrid & UI Suite
+  tagline: Zero-dependency React and Angular components built over a strict TypeScript core with 17 SVG charts, WCAG 2.2 AA accessibility, Light/Dark CSS tokens, and OpenXML Excel export.
   actions:
     - theme: brand
       text: Get Started
       link: /guide/getting-started
     - theme: alt
-      text: Live Playground
-      link: https://d7ui.com
+      text: React Playground
+      link: https://d7ui.com/playground
     - theme: alt
-      text: Data Grid Docs
-      link: /grid/overview
+      text: Angular Playground
+      link: https://d7ui.com/angular/playground
     - theme: alt
-      text: Components
-      link: /components/foundation
+      text: Charts Guide
+      link: /components/chart
 
 features:
   - title: Enterprise Data Grid
-    details: Sorting, menu & set filters, grouping, aggregates, frozen columns, inline editing, range clipboard/fill, server-side blocks, virtualization, and CSV/XLSX export.
-  - title: Zero Runtime Dependencies
-    details: All five @design7/* packages ship minified tree-shakeable ESM builds with zero third-party runtime dependencies (React 18+ peer dependency for @design7/react).
-  - title: Light & Dark CSS Themes + Tokens
-    details: Plain CSS custom properties via @design7/themes (light.css, dark.css, base.css) compiled from typed @design7/tokens with zero CSS-in-JS runtime overhead.
+    details: Sorting, menu & set filters, grouping, aggregates, frozen columns, inline editing, range clipboard/fill, server-side blocks, 100k+ virtualization, and CSV/XLSX export.
+  - title: 17 Pure SVG Charts & KPIs
+    details: Smooth/step curves, stacked & dual-axis combo, funnel, heatmap, bubble, candlestick & OHLC with Volume/SMA/EMA, histogram, box plot, treemap, Sparkline, and radial/bullet Gauge.
+  - title: React & Angular Parity
+    details: Shared headless @design7/core engine and @design7/themes Light & Dark tokens across @design7/react and standalone signal-driven @design7/angular.
   - title: Accessible by Default
-    details: WAI-ARIA roles, keyboard navigation across grids and rich components, focus management in modals/sheets, and WCAG 2.2 AA contrast tokens across Light and Dark themes.
+    details: WAI-ARIA roles, keyboard navigation across grids, charts, and rich apps (Scheduler, Kanban, Gantt, MarkdownViewer), and WCAG 2.2 AA contrast tokens.
 ---
 
 ## Quick Install
 
-```sh
+::: code-group
+
+```sh [React]
 pnpm add @design7/react @design7/core @design7/themes
 ```
+
+```sh [Angular]
+pnpm add @design7/angular @design7/core @design7/themes
+```
+
+:::
 
 Optional packages:
 
 ```sh
 pnpm add @design7/excel-export   # Styled .xlsx workbook export
-pnpm add @design7/tokens         # Typed Light/Dark token objects for JS/TS (0.4.0)
+pnpm add @design7/tokens         # Typed Light/Dark token objects for JS/TS
 ```
 
-```tsx
+## DataGrid Quick Example
+
+::: code-group
+
+```tsx [React]
 import '@design7/themes/light.css';
 import { Grid } from '@design7/react';
 import type { ColumnDef } from '@design7/core';
@@ -80,3 +92,39 @@ export function App({ data }: { data: Employee[] }) {
   );
 }
 ```
+
+```ts [Angular]
+import { Component } from '@angular/core';
+import { D7GridComponent } from '@design7/angular';
+import type { ColumnDef } from '@design7/core';
+
+@Component({
+  selector: 'app-employees',
+  standalone: true,
+  imports: [D7GridComponent],
+  template: `
+    <d7-grid
+      [data]="data"
+      [columns]="columns"
+      [rowKey]="rowKey"
+      [showCheckbox]="true"
+      [showFilterRow]="true"
+      [showGroupPanel]="true"
+      [showExport]="true"
+      aria-label="Employees"
+    />
+  `,
+})
+export class EmployeesComponent {
+  rowKey = (r: { id: number }) => String(r.id);
+  columns: ColumnDef<{ id: number; name: string; department: string; salary: number }>[] = [
+    { field: 'id', header: 'ID', type: 'number', width: 70, frozen: 'left' },
+    { field: 'name', header: 'Name', type: 'text', editable: true },
+    { field: 'department', header: 'Department', type: 'text', filterType: 'set' },
+    { field: 'salary', header: 'Salary', type: 'number', aggregate: 'avg' },
+  ];
+  data = [];
+}
+```
+
+:::

@@ -27,12 +27,13 @@ All components below are zero-dependency React components exported from `@design
 - **`Gantt`:** Project-planning Gantt with task grid, summary bars, dependencies, working calendar, task editor and undo/redo. See the [Gantt guide](/components/gantt).
 - **`Spreadsheet`:** Formula-capable spreadsheet grid (`rows?`, `cols?`, `value?`, `defaultValue?`, `onChange?` — supports `=SUM`, `=AVERAGE`, `=MIN`, `=MAX`, `=COUNT`, and cell refs like `=A1`).
 - **`PdfViewer`:** Document viewer with page navigation & zoom controls (`src?`, `title?`, `totalPages?`, `initialPage?`, `height?`, `allowDownload?`).
+- **`MarkdownViewer`:** Zero-dependency CommonMark + GFM `.md` document viewer with safe AST rendering, interactive Table of Contents, Preview/Raw source toggle, word count badge, clipboard copy, and `.md` download (`content?`, `src?`, `title?`, `showToolbar?`, `showToc?`, `showRawToggle?`, `showCopy?`, `allowDownload?`, `height?`, `emptyText?`, `onLinkClick?`).
 
 ## Charts & Visualizations (Pure SVG)
 
-- **`Chart`:** Pure SVG chart (`type: 'line' | 'bar' | 'area' | 'pie' | 'donut' | 'scatter' | 'radar' | 'waterfall'`, `data?: ChartDatum[]`, `series?: ChartSeries[]`, `categories?: string[]`, `title?`, `showGrid?`, `showLegend?`, `stacked?`, `showDataLabels?`, `referenceLines?`, `valueFormatter?`, `xAxisTitle?`, `yAxisTitle?`, `width?`, `height?`). See the [Chart guide](/components/chart).
-- **`Sparkline`:** Inline micro-chart (`values: number[]`, `variant?: 'line' | 'area' | 'bar' | 'winloss'`, `width?`, `height?`, `color?`, `showEndpoint?`).
-- **`Gauge`:** Radial meter (`value`, `min?`, `max?`, `unit?`, `thresholds?: { warning?: number; danger?: number }`, `formatValue?`, `label?`, `subtitle?`, `size?`).
+- **`Chart`:** Pure SVG chart supporting 17 visualization types (`bar`, `line`, `area`, `pie`, `donut`, `scatter`, `radar`, `waterfall`, `combo`, `funnel`, `heatmap`, `bubble`, `candlestick`, `ohlc`, `histogram`, `boxplot`, `treemap`), smooth/step curves, LTTB downsampling, crosshair sync (`syncId`), brush navigator, and Data Table + CSV/SVG/PNG exports. See the [Charts Overview](/components/chart).
+- **`Sparkline`:** Inline micro-chart (`values`, `variant?: 'line' | 'area' | 'bar' | 'winloss'`, `curve?: 'linear' | 'smooth'`, `referenceValue?`, `showCrosshair?`, `showMinMax?`, `showEndpoint?`). See [Sparkline & Gauge](/components/charts/sparkline-gauge).
+- **`Gauge`:** Accessible `role="meter"` supporting `variant?: 'radial' | 'bullet' | 'linear'`, `segments?`, `target?`, `thresholds?`, `showScaleLabels?`, `label?`, and `formatValue?`. See [Sparkline & Gauge](/components/charts/sparkline-gauge).
 
 ## Command, Query & Workflow Primitives
 

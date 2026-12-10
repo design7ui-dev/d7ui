@@ -31,7 +31,7 @@ import { Grid } from '@design7/react';
 - **Date & Time:** `Calendar`, `DatePicker`, `TimePicker`, `DateRangePicker`, `DateTimePicker`
 - **Navigation & Layout:** `Tabs`, `Menu`, `Sidebar`, `Toolbar`, `CommandPalette`, `Breadcrumb`, `Stepper`, `Pager`, `Accordion`, `Carousel`, `Splitter`, `DashboardLayout`, `Stack`, `LayoutGrid`, `Card`, `Separator`
 - **Data Display & Overlays:** `ListView`, `TreeView`, `Timeline`, `CodeBlock`, `EmptyState`, `Avatar`, `Badge`, `Skeleton`, `Tooltip`, `Popover`, `Dialog`, `ConfirmDialog`, `Sheet`, `Alert`, `ProgressBar`, `Spinner`, `ToastProvider`
-- **Charts & Rich Workspaces:** `Chart`, `Sparkline`, `Gauge`, `Scheduler`, `Kanban`, `Gantt`, `useUndoableState`, `RichTextEditor`, `Spreadsheet`, `PdfViewer`
+- **Charts & Rich Workspaces:** `Chart`, `Sparkline`, `Gauge`, `Scheduler`, `Kanban`, `Gantt`, `useUndoableState`, `RichTextEditor`, `Spreadsheet`, `PdfViewer`, `MarkdownViewer`
 
 ## Documentation & Guides
 

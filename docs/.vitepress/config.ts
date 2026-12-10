@@ -1,14 +1,9 @@
-import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitepress';
-
-const pkg = JSON.parse(
-  readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
-) as { version: string };
 
 export default defineConfig({
   title: 'Design7 UI',
   description:
-    'Zero-dependency, TypeScript-strict React Data Grid and accessible UI component suite.',
+    'Zero-dependency, TypeScript-strict Data Grid and accessible UI component suite for React and Angular.',
   base: '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -18,12 +13,15 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
-    ['script', { async: '', src: 'https://www.googletagmanager.com/gtm.js?id=GTM-5WDZ6SNZ' }],
-    ['script', {}, `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());`],
-    ['noscript', {}, `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5WDZ6SNZ" height="0" width="0" style="display:none;visibility:hidden"></iframe>`],
+    [
+      'script',
+      {},
+      `(function(){var h=window.location.hostname;if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]'||h.endsWith('.localhost')||h.endsWith('.local'))return;window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5WDZ6SNZ';document.head.appendChild(s);})();`,
+    ],
   ],
 
   themeConfig: {
+    logo: '/favicon.svg',
     siteTitle: 'Design7 UI',
     search: {
       provider: 'local',
@@ -33,10 +31,18 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Data Grid', link: '/grid/overview' },
       { text: 'Components', link: '/components/foundation' },
+      { text: 'Charts', link: '/components/chart' },
+      { text: 'Angular', link: '/angular/getting-started' },
       { text: 'API', link: '/api/core' },
       { text: 'Changelog', link: '/changelog' },
-      { text: 'Showcase', link: 'https://d7ui.com' },
-      { text: 'Playground', link: 'https://d7ui.com/playground' },
+      {
+        text: 'Playground',
+        items: [
+          { text: 'Overview Showcase', link: 'https://d7ui.com' },
+          { text: 'React Playground', link: 'https://d7ui.com/playground' },
+          { text: 'Angular Playground', link: 'https://d7ui.com/angular/playground' },
+        ],
+      },
     ],
 
     sidebar: [
@@ -57,19 +63,42 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Charts',
+        items: [
+          { text: 'Charts Overview', link: '/components/chart' },
+          { text: 'Bar & Line', link: '/components/charts/bar-line' },
+          { text: 'Area & Combo', link: '/components/charts/area-combo' },
+          { text: 'Pie & Funnel', link: '/components/charts/pie-funnel' },
+          { text: 'Candlestick & OHLC', link: '/components/charts/financial' },
+          { text: 'Heatmap & Stats', link: '/components/charts/analytics' },
+          { text: 'Sparkline & Gauge', link: '/components/charts/sparkline-gauge' },
+        ],
+      },
+      {
+        text: 'Rich Apps',
+        items: [
+          { text: 'Gantt', link: '/components/gantt' },
+          { text: 'Scheduler', link: '/components/scheduler' },
+          { text: 'Kanban', link: '/components/kanban' },
+          { text: 'Calendar', link: '/components/calendar' },
+          { text: 'Extended & Rich Suite', link: '/components/extended' },
+        ],
+      },
+      {
         text: 'Components',
         items: [
           { text: 'Foundation & Layout', link: '/components/foundation' },
           { text: 'Form Inputs', link: '/components/inputs' },
           { text: 'Dropdowns', link: '/components/dropdowns' },
           { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
-          { text: 'Extended & Rich Suite', link: '/components/extended' },
-          { text: 'Gantt', link: '/components/gantt' },
-          { text: 'Scheduler', link: '/components/scheduler' },
-          { text: 'Calendar', link: '/components/calendar' },
-          { text: 'Kanban', link: '/components/kanban' },
-          { text: 'Chart', link: '/components/chart' },
           { text: 'DashboardLayout', link: '/components/dashboard' },
+        ],
+      },
+      {
+        text: 'Angular',
+        items: [
+          { text: 'Getting Started', link: '/angular/getting-started' },
+          { text: 'Components & Grid', link: '/angular/components' },
         ],
       },
       {
@@ -88,7 +117,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: `Design7 UI v${pkg.version} Documentation`,
+      message: 'Design7 UI Documentation',
       copyright: 'Report bugs or request components via GitHub Issues.',
     },
   },

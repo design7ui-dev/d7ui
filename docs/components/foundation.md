@@ -1,18 +1,28 @@
 # Foundation & Layout Components
 
-All components below are exported from `@design7/react`.
+All core design primitives share identical `.d7-*` classes and `--d7-*` tokens across `@design7/react` and `@design7/angular` (see the full Angular index in [Angular Components](/angular/components)).
 
 ## `Button`
 
 Accessible button supporting variants, sizes, icon slots, and inline loading spinner.
 
-```tsx
+::: code-group
+
+```tsx [React]
 import { Button, PlusIcon } from '@design7/react';
 
 <Button variant="primary" size="md" leftIcon={<PlusIcon size={16} />} onClick={handleAdd}>
   Add Employee
 </Button>
 ```
+
+```html [Angular]
+<d7-button variant="primary" size="md" leftIcon="plus" (click)="handleAdd()">
+  Add Employee
+</d7-button>
+```
+
+:::
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

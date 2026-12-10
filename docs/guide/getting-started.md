@@ -1,28 +1,33 @@
 # Getting Started
 
-Design7 UI is a strict TypeScript React component and Data Grid suite with zero third-party runtime dependencies.
+Design7 UI is a strict TypeScript Data Grid and accessible UI component suite with zero third-party runtime dependencies, supporting **React** (`@design7/react`), **Angular** (`@design7/angular`), and upcoming **React Native** (`@design7/react-native`).
 
 ## Requirements
 
 - **React:** `18.0.0` or higher (`react` and `react-dom` peer dependencies for `@design7/react`)
+- **Angular:** `17.1.0` or higher (supports both standalone components and `NgModule`, see [Angular Getting Started](/angular/getting-started))
 - **TypeScript:** `5.x` recommended (ships full `.d.ts` declarations)
 
 ## Installation
 
-Install the core engine, React components, and theme stylesheets:
+Install the core engine, framework UI package, and theme stylesheets:
 
 ::: code-group
 
-```sh [pnpm]
+```sh [React (pnpm)]
 pnpm add @design7/react @design7/core @design7/themes
 ```
 
-```sh [npm]
+```sh [Angular (pnpm)]
+pnpm add @design7/angular @design7/core @design7/themes
+```
+
+```sh [React (npm)]
 npm install @design7/react @design7/core @design7/themes
 ```
 
-```sh [yarn]
-yarn add @design7/react @design7/core @design7/themes
+```sh [Angular (npm)]
+npm install @design7/angular @design7/core @design7/themes
 ```
 
 :::

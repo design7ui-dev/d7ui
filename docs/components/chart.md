@@ -1,34 +1,81 @@
-# Chart
+# Charts Overview
 
-Dependency-free SVG charts: `bar` (grouped or stacked), `line`, `area`, `pie`, `donut`, `scatter`, `radar` and `waterfall`. Every chart ships a hidden data table (`aria-describedby`) so screen readers can read the values. `Sparkline` and `Gauge` are companion components for small trends and single readings.
+Zero-dependency SVG visualizations available for both **`@design7/react`** (`<Chart>`) and **`@design7/angular`** (`<d7-chart>`) with shared `@design7/core` math engines and `@design7/themes` tokens (`--d7-chart-1..8`).
 
-```tsx
+Every chart includes an interactive comparison crosshair (with optional cross-chart `syncId` synchronization), pin-on-click floating tooltip card, legend toggling, optional Data Table view (`CSV` / `SVG` / `PNG` downloads), draggable overview brush navigator with presets, and an accessible fallback `<table>` (`aria-describedby`).
+
+## Dedicated Chart Guides
+
+- **[Bar & Line](/components/charts/bar-line)** — Single, grouped & stacked bars, smooth spline & step line curves, annotations, and high-density LTTB downsampling.
+- **[Area & Combo](/components/charts/area-combo)** — Gradient area fills, 100% normalized stacking, dual-axis Bar + Line combo charts, and interactive brush range zoom.
+- **[Pie & Funnel](/components/charts/pie-funnel)** — Pop-out pie wedges, donut KPI centers, conversion stage funnels, and squarified hierarchical treemaps.
+- **[Candlestick & OHLC](/components/charts/financial)** — Bull/bear candlesticks, OHLC price ticks, volume sub-panes, and trailing SMA/EMA overlays.
+- **[Heatmap & Stats](/components/charts/analytics)** — Matrix heatmaps, bubble scatter plots, binned histograms, 5-number box plots, and synchronized crosshair telemetry.
+- **[Sparkline & Gauge](/components/charts/sparkline-gauge)** — Inline KPI micro-charts and accessible `role="meter"` gauges (`radial`, `bullet`, `linear`).
+
+## Quick Workbench Example
+
+::: code-group
+
+```tsx [React]
 import { Chart } from '@design7/react';
 
 <Chart
-  type="bar"
-  title="Revenue by quarter"
+  type="combo"
+  title="Revenue & Margin"
+  subtitle="Smooth splines, dual Y-axes & toolbar"
+  curve="smooth"
   categories={['Q1', 'Q2', 'Q3', 'Q4']}
-  series={[{ name: '2026', data: [168, 228, 308, 414] }]}
-  valueFormatter={v => `$${v}K`}
-  onPointClick={e => select(e)}
+  series={[
+    { name: 'Revenue ($K)', data: [168, 228, 308, 414], seriesType: 'bar', yAxis: 'left' },
+    { name: 'Margin (%)', data: [42, 46, 51, 55], seriesType: 'line', yAxis: 'right' },
+  ]}
+  rightYAxisTitle="Margin %"
+  valueFormatter={(v) => `$${v}K`}
+  rightValueFormatter={(v) => `${v}%`}
+  showToolbar
+  onPointClick={(e) => select(e)}
+/>;
+```
+
+```html [Angular]
+<d7-chart
+  type="combo"
+  title="Revenue & Margin"
+  subtitle="Smooth splines, dual Y-axes & toolbar"
+  curve="smooth"
+  [categories]="['Q1', 'Q2', 'Q3', 'Q4']"
+  [series]="comboSeries"
+  rightYAxisTitle="Margin %"
+  [valueFormatter]="dollarKFormatter"
+  [rightValueFormatter]="pctFormatter"
+  [showToolbar]="true"
+  [interactive]="true"
+  (pointClick)="select($event)"
 />
 ```
 
-## Props
+:::
 
-| Prop | Type | Description |
-| --- | --- | --- |
-| `type` | `ChartType` | Required: `'bar' \| 'line' \| 'area' \| 'pie' \| 'donut' \| 'scatter' \| 'radar' \| 'waterfall'` |
-| `data` | `ChartDatum[]` | Single series (`label`, `value`); used by pie and donut |
-| `series` / `categories` | `ChartSeries[]` / `string[]` | Multi-series data |
-| `title`, `width`, `height` | | Heading and size |
-| `showGrid`, `showLegend`, `showDataLabels`, `stacked` | `boolean` | Presentation |
-| `referenceLines` | `{ value, label?, color?, dashed? }[]` | Target lines |
-| `valueFormatter` | `(value) => string` | Axis, label and tooltip text |
-| `xAxisTitle` / `yAxisTitle` | `string` | Axis titles |
-| `onPointClick` | `(event) => void` | Makes points focusable and clickable |
+## Shared Chart Props
+
+| Prop / Input | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `ChartType` | `'bar'` | Required in Angular (`'bar' \| 'line' \| 'area' \| 'pie' \| 'donut' \| 'scatter' \| 'radar' \| 'waterfall' \| 'combo' \| 'funnel' \| 'heatmap' \| 'bubble' \| 'candlestick' \| 'ohlc' \| 'histogram' \| 'boxplot' \| 'treemap'`) |
+| `data` | `ChartDatum[]` | `[]` | Single series (`label`, `value`, plus optional `x`, `size`) |
+| `series` / `categories` | `ChartSeries[]` / `string[]` | `undefined` | Multi-series data with optional `seriesType`, `yAxis`, and `curve` |
+| `title`, `subtitle`, `summary` | `string` | `undefined` | Header title, subtitle, and KPI summary bar |
+| `curve` / `stackMode` | `'linear' \| 'smooth' \| 'step'` / `'normal' \| 'percent'` | `'linear'` / `'normal'` | Monotone cubic spline smoothing, step lines, and 100% normalized stacking |
+| `showGrid`, `showLegend`, `showDataLabels`, `stacked` | `boolean` | `true` / auto / `false` | Gridlines, legend visibility, data labels, and stacking |
+| `showToolbar`, `allowTableToggle`, `allowExport` | `boolean` | `false` / `true` | Interactive Data Table toggle plus CSV, SVG & PNG downloads |
+| `showNavigator`, `downsampleThreshold`, `syncId` | `boolean` / `number` / `string` | `undefined` | Draggable overview brush + presets, LTTB downsampling, and synced crosshair channel |
+| `referenceLines` / `annotations` | array | `undefined` | Horizontal threshold bands, reference lines, and vertical milestones |
+| `valueFormatter` / `rightValueFormatter` | `(value: number) => string` | `String` | Left and right Y-axis, tooltip, and table formatters |
+| `xAxisTitle` / `yAxisTitle` / `rightYAxisTitle` | `string` | `undefined` | Primary and secondary axis titles |
+| `onPointClick` / `(pointClick)` | callback / output | `—` | Point activation handler & pins tooltip on click |
 
 ## Keyboard
 
-With `onPointClick` set: `Tab` onto the chart, arrow keys move between points, `Home` / `End` jump to the first / last point, `Enter` or `Space` activates the point.
+With `onPointClick` (or `interactive`) enabled: `Tab` focuses chart points, arrow keys navigate between points, `Home` / `End` jump to the first / last point, `Enter` or `Space` activates the focused point, and `Escape` clears a pinned tooltip.
+
+Live demos: [React Charts Overview](https://d7ui.com/playground?doc=chart) · [Angular Charts Overview](https://d7ui.com/angular/playground/chart)

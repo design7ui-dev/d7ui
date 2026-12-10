@@ -6,6 +6,7 @@ Design7 UI is split into five focused, zero-dependency packages so you only inst
 | --- | --- | --- |
 | `@design7/core` | Headless grid state, pure reducers, data pipeline, persistence, CSV export | None |
 | `@design7/react` | `<Grid>`, inputs, dropdowns, overlays, layout primitives, SVG icons | `react >= 18`, `react-dom >= 18`, `@design7/core` |
+| `@design7/angular` | *(Alpha, from `0.1.0`)* Standalone Angular (`17.1+`) `<d7-grid>`, inputs, dropdown, calendar, picker, dialog | `@angular/core >= 17.1`, `@angular/common >= 17.1`, `@angular/forms >= 17.1`, `@design7/core` |
 | `@design7/themes` | Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) | None (pure CSS) |
 | `@design7/excel-export` | Pure TypeScript OpenXML (`.xlsx`) workbook builder & browser downloader | `@design7/core` |
 | `@design7/tokens` | Canonical Light and Dark design tokens (colour, typography, spacing, radius, elevation) as typed TypeScript objects (from `0.4.0`) | None |
@@ -30,7 +31,7 @@ Accessible React components built on top of `@design7/core` and styled via `@des
 - **Foundation & Layout:** `Button`, `ButtonGroup`, `SplitButton`, `DropdownButton`, `FloatingActionButton`, `Chip`, `ChipList`, `Alert`, `ToastProvider`, `useToast`, `ProgressBar`, `Spinner`, `Card`, `Badge`, `Avatar`, `Skeleton`, `Separator`, `Stack`, `LayoutGrid`, `Splitter`, `DashboardLayout`, `Carousel`, `ListView`, `ListBox`, `TreeView`, `TreeGrid`, `PivotTable`, `Kanban`, `Gantt`, `useUndoableState`, `Spreadsheet`, `Accordion`, `Pager`, `Breadcrumb`, `Stepper`, `Toolbar`, `ToolbarGroup`, `ToolbarSpacer`, `Chart`, `Sparkline`, `Gauge`
 - **Form Inputs:** `Form`, `useFormContext`, `TextBox`, `MaskedTextBox`, `TextArea`, `NumericTextBox`, `Rating`, `ColorPicker`, `OtpInput`, `RichTextEditor`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `FileUpload`
 - **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`
-- **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
+- **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `MarkdownViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
 - **Icons:** 55 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
 
 ## `@design7/themes`

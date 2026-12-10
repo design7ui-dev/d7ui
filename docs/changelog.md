@@ -1,6 +1,23 @@
 # Changelog
 
-## Unreleased — 0.4.0 (in development)
+## Unreleased — 0.5.0 (in development)
+
+### `@design7/angular` (`0.1.0`, alpha)
+- Initial `0.1.0` public alpha release of the zero-dependency Angular (`17.1+`) package with standalone components, signal `input()`s, `ControlValueAccessor` support, and `@design7/themes` styling:
+  - **Data Grid & Grid Family:** `<d7-grid>` (`D7GridComponent`) and `[d7GridCell]` (`D7GridCellDirective`) powered by `@design7/core` (`D7FilterRowComponent`, `D7FilterMenuComponent`, `D7SetFilterMenuComponent`, `D7GroupPanelComponent`, `D7ColumnChooserComponent`, `D7CellEditorComponent`, `D7GridFooterComponent`, `createBlockRows`), plus `D7TreeGridComponent`, `D7PivotTableComponent`, and `D7QueryBuilderComponent`.
+  - **Time, Flow & Charts:** `D7DashboardLayoutComponent`, `D7KanbanComponent`, `D7SchedulerComponent`, `D7GanttComponent` (`D7GanttResourceViewComponent` + `createUndoableState`), `D7ChartComponent`, `D7SparklineComponent`, `D7GaugeComponent`, `D7SpreadsheetComponent`, `D7RichTextEditorComponent`, `D7PdfViewerComponent`, and `D7MarkdownViewerComponent` — reaching full parity with `@design7/react`.
+  - **Foundation, Actions & Layout:** `D7ButtonComponent`, `D7ButtonGroupComponent`, `D7DropdownButtonComponent`, `D7SplitButtonComponent`, `D7FloatingActionButtonComponent`, `D7IconComponent`, `D7FieldWrapperComponent`, `D7CardComponent`, `D7StackComponent`, `D7LayoutGridComponent`, `D7SeparatorComponent`, `D7ResponsiveContainerComponent`, `D7SplitterComponent`.
+  - **Form Inputs & Forms:** `D7FormComponent`, `D7FormContext`, `D7TextBoxComponent`, `D7TextAreaComponent`, `D7NumericTextBoxComponent`, `D7MaskedTextBoxComponent`, `D7CheckboxComponent`, `D7CheckboxGroupComponent`, `D7RadioButtonComponent`, `D7RadioGroupComponent`, `D7SwitchComponent`, `D7SliderComponent`, `D7RatingComponent`, `D7ColorPickerComponent`, `D7OtpInputComponent`, `D7FileUploadComponent`.
+  - **Dropdowns, Pickers & Menus:** `D7DropdownListComponent`, `D7DropdownPopupComponent`, `D7ComboBoxComponent`, `D7MultiSelectComponent`, `D7AutoCompleteComponent`, `D7TreeSelectComponent`, `D7CalendarComponent` (ARIA `role="grid"`), `D7DatePickerComponent`, `D7DateRangePickerComponent`, `D7TimePickerComponent`, `D7DateTimePickerComponent`, `D7MenuComponent`, `D7ContextMenuComponent`.
+  - **Overlays, Navigation & Display:** `D7DialogComponent`, `D7ConfirmDialogComponent`, `D7SheetComponent`, `D7PopoverComponent`, `D7TooltipComponent`, `D7CommandPaletteComponent`, `D7AlertComponent`, `D7ToastComponent`, `D7ToastProviderComponent`, `D7ToastService`, `D7ProgressBarComponent`, `D7SpinnerComponent`, `D7TabsComponent`, `D7AccordionComponent`, `D7StepperComponent`, `D7SidebarComponent`, `D7BreadcrumbComponent`, `D7PagerComponent`, `D7ToolbarComponent`, `D7BadgeComponent`, `D7ChipComponent`, `D7ChipListComponent`, `D7AvatarComponent`, `D7AvatarGroupComponent`, `D7SkeletonComponent`, `D7EmptyStateComponent`, `D7CarouselComponent`, `D7TimelineComponent`, `D7TreeViewComponent`, `D7ListViewComponent`, `D7ListBoxComponent`, `D7CodeBlockComponent`, `D7CopyButtonComponent`.
+
+### `@design7/react`
+- Added `MarkdownViewer` (`<MarkdownViewer>`) — zero-dependency CommonMark + GFM `.md` document viewer with safe AST rendering, interactive TOC sidebar, Preview/Raw source toggle, word count, clipboard copy, and `.md` download.
+
+### `@design7/core`
+- Added `parseMarkdown` / `sanitizeMarkdownUrl` AST engine and exported framework-agnostic `DatePicker`, `Calendar`, `DropdownList`, column layout, and pagination helpers (`formatCalendarDayLabel`, `formatDisplayDate`, `clampIsoDate`, `isIsoDateDisabled`, `buildCalendarWeeks`, `stepCalendarNavigationDate`, `flattenGroupedOptions`, `stepDropdownHighlight`, `findFirstEnabledOptionIndex`, `findLastEnabledOptionIndex`, `getVisibleColumns`, `computeColumnLayout`, `formatDisplayValue`, `buildPageNumbers`).
+
+## `0.4.0` — 2026-12-09
 
 ### `@design7/core`
 - Added `formatTsv` / `parseTsv` (spreadsheet-compatible TSV), and `createBlockCache` / `blockQueryKey` for server-side data (block LRU cache with de-duplication, debounce, abort and stale-response protection).
