@@ -4,7 +4,23 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 
 ## Unreleased — 0.5.0 (in development)
 
+### Rich Apps
+- `@design7/core`: spreadsheet formulas now evaluate arithmetic such as `=B1-B2` and `=(B1+B2)*2/4`, and return `#DIV/0!`, `#REF!`, `#ERR!` or `#CYCLE!` instead of showing the raw formula. New `isSpreadsheetError()`.
+- `@design7/react` and `@design7/angular`: error cells are marked for assistive technology; `PdfViewer` always offers an open-in-new-tab link and shows a clear message when the preview cannot load; `RichTextEditor` rejects `javascript:` and other unsafe link or image URLs.
+- Rich Apps demos (Gantt, Scheduler, Kanban, Spreadsheet, RichTextEditor, PdfViewer, MarkdownViewer) now tell one story: a fictional SaaS ERP delivered as a Web app, a Sales mobile app and a Manager app, from lead capture to paid invoice.
+
+### Charts & Rich Apps design refresh
+- `@design7/angular` and `@design7/react`: Rich Apps visual refresh. Kanban swimlane boards share one sticky column header row with compact cards (priority accent, reference, points); Scheduler, Spreadsheet, PdfViewer, RichTextEditor and MarkdownViewer have refreshed layouts; `Spreadsheet` gains an optional `toolbar` (undo, redo, number formats) and an `onFormatChange` callback (`formatChange` in Angular).
+- `Chart`: Table and export actions move into a "Chart options" menu, range presets sit inline with the date range, the brush is a miniature of the data with first and last labels, single-series bars use one colour, and gauge needles appear only on segmented gauges. Angular line and area charts now label the x-axis with category names.
+
+### Icons
+- `@design7/core`, `@design7/react` and `@design7/angular`: redrew the undo, redo, eye-off, at, quote, align, clear-format, table, image, filter, comment, paperclip, alert triangle, bold, bulleted-list, grip and drag-handle icons so they are centred, evenly weighted and stay inside the 16px grid. The grid row drag handle is now a borderless six-dot grip in both frameworks.
+
+### Documentation
+- Component docs and the Angular component index now share one category order (Form Inputs, Dropdowns, Date & Time, Buttons & Actions, Navigation, Layout & Display, Overlays & Feedback). The former Pickers & Overlays page is split into Date & Time, Navigation and Overlays & Feedback.
+
 ### `@design7/angular` (`0.1.0`, alpha)
+- Fixed the same chart data table issues (candlestick, OHLC, box plot, funnel) in `<d7-chart>`.
 - Initial `0.1.0` public alpha release of the zero-dependency Angular (`17.1+`) UI package built with standalone components, signal inputs (`input()`), `ControlValueAccessor` on form controls, and `@design7/themes` CSS tokens:
   - **Data Grid & Grid Family:** `D7GridComponent` (`<d7-grid>`) and `D7GridCellDirective` (`[d7GridCell]`) powered by `@design7/core`, supporting sorting, `D7FilterRowComponent`, `D7FilterMenuComponent`, `D7SetFilterMenuComponent`, `D7GroupPanelComponent`, `D7ColumnChooserComponent`, `D7CellEditorComponent`, `D7GridFooterComponent`, `createBlockRows`, global quick search, pagination, row selection, column resize and pinning, sticky headers, keyboard navigation, CSV export, and row virtualization, plus `D7TreeGridComponent`, `D7PivotTableComponent`, and `D7QueryBuilderComponent`.
   - **Time, Flow & Charts:** `D7DashboardLayoutComponent`, `D7KanbanComponent`, `D7SchedulerComponent`, `D7GanttComponent` (`D7GanttResourceViewComponent` + `createUndoableState`), `D7ChartComponent`, `D7SparklineComponent`, `D7GaugeComponent`, `D7SpreadsheetComponent`, `D7RichTextEditorComponent`, `D7PdfViewerComponent`, and `D7MarkdownViewerComponent` — completing 100% component parity with `@design7/react`.
@@ -15,6 +31,9 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 - Verified for both standalone and `NgModule`-based Angular consumers, with Playwright + `axe-core` WCAG 2.2 AA Light/Dark checks.
 
 ### `@design7/react`
+- Fixed the chart data table showing `0` for every candlestick, OHLC and box plot value in the accessible fallback table; it now lists Open/High/Low/Close and Min/Q1/Median/Q3/Max.
+- Funnel charts now list **% of first stage** and **Step conversion** in their data table, matching the chart labels and tooltip.
+- Added a dedicated Radar & Waterfall chart demo page and chart-type preview cards on the Charts Overview.
 - Added `MarkdownViewer` (`<MarkdownViewer>`) — zero-dependency CommonMark + GFM `.md` document viewer supporting inline `content` or async `src` fetching, safe AST rendering, interactive TOC sidebar, Preview/Raw code toggle, word count, clipboard copy, and `.md` download.
 
 ### `@design7/core`

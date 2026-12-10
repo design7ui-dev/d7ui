@@ -30,7 +30,7 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'Data Grid', link: '/grid/overview' },
-      { text: 'Components', link: '/components/foundation' },
+      { text: 'Components', link: '/components/inputs' },
       { text: 'Charts', link: '/components/chart' },
       { text: 'Angular', link: '/angular/getting-started' },
       { text: 'API', link: '/api/core' },
@@ -71,6 +71,7 @@ export default defineConfig({
           { text: 'Pie & Funnel', link: '/components/charts/pie-funnel' },
           { text: 'Candlestick & OHLC', link: '/components/charts/financial' },
           { text: 'Heatmap & Stats', link: '/components/charts/analytics' },
+          { text: 'Radar & Waterfall', link: '/components/charts/radar-waterfall' },
           { text: 'Sparkline & Gauge', link: '/components/charts/sparkline-gauge' },
         ],
       },
@@ -87,10 +88,13 @@ export default defineConfig({
       {
         text: 'Components',
         items: [
-          { text: 'Foundation & Layout', link: '/components/foundation' },
           { text: 'Form Inputs', link: '/components/inputs' },
           { text: 'Dropdowns', link: '/components/dropdowns' },
-          { text: 'Pickers & Overlays', link: '/components/overlays-pickers' },
+          { text: 'Date & Time', link: '/components/date-time' },
+          { text: 'Buttons & Actions', link: '/components/actions' },
+          { text: 'Navigation', link: '/components/navigation' },
+          { text: 'Layout & Display', link: '/components/foundation' },
+          { text: 'Overlays & Feedback', link: '/components/overlays' },
           { text: 'DashboardLayout', link: '/components/dashboard' },
         ],
       },

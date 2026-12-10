@@ -38,12 +38,23 @@ const [cards, setCards] = useState<KanbanCard[]>([
 | `onCardClick` / `onCardOpen` | callbacks | Card clicked or opened |
 | `onAddCard` | `(columnKey) => void` | Adds a header button per column |
 | `onColumnReorder` | `(newOrder) => void` | Drag column headers |
-| `swimlanes` | `KanbanSwimlane[]` | Horizontal lanes (collapsible) |
+| `swimlanes` | `KanbanSwimlane[]` | Full-width horizontal bands (collapsible) that cross every column. Column headers, counts and WIP limits appear once in a single sticky header row; each lane shows its card count and story points |
 | `height` | `number \| string` | Fixes the board height; each column scrolls |
 | `density` | `'comfortable' \| 'compact'` | Card spacing |
 | `maxCardsPerColumn` | `number` | Show N cards, then "Show all" |
 | `showFilterBar` | `boolean` | Search cards by title |
 | `detailPanel` | `boolean` | Open a card in a side panel |
+
+## Card layout
+
+Cards are compact so a whole board stays readable:
+
+- A thin accent on the left edge shows `priority` (`low`, `medium`, `high`, `urgent`); the priority is also announced to assistive technology.
+- The first line shows `reference` (for example `ERP-104`) and a `points` pill.
+- Below the title and optional description, one row of chips shows `blocked`, `tag` and `labels`; `assignee` and due-date details sit in the footer.
+- A column whose card count exceeds `wipLimit` turns its header red.
+
+With `swimlanes` the board scrolls horizontally as one unit, so the column headers stay aligned with every lane.
 
 ## Keyboard
 

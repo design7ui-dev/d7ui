@@ -11,6 +11,7 @@ Every chart includes an interactive comparison crosshair (with optional cross-ch
 - **[Pie & Funnel](/components/charts/pie-funnel)** — Pop-out pie wedges, donut KPI centers, conversion stage funnels, and squarified hierarchical treemaps.
 - **[Candlestick & OHLC](/components/charts/financial)** — Bull/bear candlesticks, OHLC price ticks, volume sub-panes, and trailing SMA/EMA overlays.
 - **[Heatmap & Stats](/components/charts/analytics)** — Matrix heatmaps, bubble scatter plots, binned histograms, 5-number box plots, and synchronized crosshair telemetry.
+- **[Radar & Waterfall](/components/charts/radar-waterfall)** — Multi-axis radar profiles, waterfall variance bridges, and standalone scatter plots.
 - **[Sparkline & Gauge](/components/charts/sparkline-gauge)** — Inline KPI micro-charts and accessible `role="meter"` gauges (`radial`, `bullet`, `linear`).
 
 ## Quick Workbench Example
@@ -67,8 +68,8 @@ import { Chart } from '@design7/react';
 | `title`, `subtitle`, `summary` | `string` | `undefined` | Header title, subtitle, and KPI summary bar |
 | `curve` / `stackMode` | `'linear' \| 'smooth' \| 'step'` / `'normal' \| 'percent'` | `'linear'` / `'normal'` | Monotone cubic spline smoothing, step lines, and 100% normalized stacking |
 | `showGrid`, `showLegend`, `showDataLabels`, `stacked` | `boolean` | `true` / auto / `false` | Gridlines, legend visibility, data labels, and stacking |
-| `showToolbar`, `allowTableToggle`, `allowExport` | `boolean` | `false` / `true` | Interactive Data Table toggle plus CSV, SVG & PNG downloads |
-| `showNavigator`, `downsampleThreshold`, `syncId` | `boolean` / `number` / `string` | `undefined` | Draggable overview brush + presets, LTTB downsampling, and synced crosshair channel |
+| `showToolbar`, `allowTableToggle`, `allowExport` | `boolean` | `false` / `true` | A single "Chart options" menu with View data table and CSV, SVG & PNG downloads |
+| `showNavigator`, `downsampleThreshold`, `syncId` | `boolean` / `number` / `string` | `undefined` | Draggable overview brush drawn as a miniature of the data (first and last labels shown), inline range presets (All, Last 50%, Last 25%) with the selected range, LTTB downsampling, and synced crosshair channel |
 | `referenceLines` / `annotations` | array | `undefined` | Horizontal threshold bands, reference lines, and vertical milestones |
 | `valueFormatter` / `rightValueFormatter` | `(value: number) => string` | `String` | Left and right Y-axis, tooltip, and table formatters |
 | `xAxisTitle` / `yAxisTitle` / `rightYAxisTitle` | `string` | `undefined` | Primary and secondary axis titles |

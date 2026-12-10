@@ -27,7 +27,7 @@ import { Chart } from '@design7/react';
 ## Behavior & Layout Notes
 
 - **`donut`**: Displays formatted dataset total in the center cutout and pops hovered segments outward smoothly.
-- **`funnel`**: Uses `@design7/core` `computeFunnelStages` to draw continuous tapered trapezoids with overall & step conversion percentages and width-aware inline labels.
+- **`funnel`**: Uses `@design7/core` `computeFunnelStages` to draw continuous tapered trapezoids with overall & step conversion percentages and width-aware inline labels. Its data table lists **% of first stage** and **Step conversion** columns, matching the chart labels and hover tooltip.
 - **`treemap`**: Computes balanced aspect-ratio tiles via `@design7/core` `computeTreemapLayout` and displays area share percentages on hover and inside fitting tiles.
 
 Live demos: [React Pie & Funnel](https://d7ui.com/playground?doc=chart-funnel-pie) · [Angular Pie & Funnel](https://d7ui.com/angular/playground/chart-funnel-pie)
