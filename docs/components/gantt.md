@@ -2,8 +2,16 @@
 
 A project-planning Gantt chart: a task grid on the left, a scrollable timeline on the right, with summary bars, dependencies, baselines, a working calendar, a task editor and undo/redo. `Gantt` is fully **controlled**: it never changes your data. It calls back with what the user did, and you update your own task list.
 
-<img class="shot-light" src="/images/gantt-light.png" alt="Gantt with a task grid on the left, a weekly timeline on the right, summary bars, a milestone and dependency arrows (light theme)" />
-<img class="shot-dark" src="/images/gantt-dark.png" alt="The same Gantt in the dark theme" />
+<div class="shot-light">
+
+![Gantt with a task grid, a weekly timeline, summary bars, a milestone and dependency arrows (light theme)](/images/gantt-light.png)
+
+</div>
+<div class="shot-dark">
+
+![The same Gantt in the dark theme](/images/gantt-dark.png)
+
+</div>
 
 ```tsx
 import { Gantt, useUndoableState, type GanttTask } from '@design7/react';
