@@ -151,3 +151,7 @@
   letter-spacing: -0.025em;
   font-weight: 800;
 }
+
+/* Theme-aware screenshots: show the light or dark image to match the site theme. */
+.dark .shot-light, html:not(.dark) .shot-dark { display: none; }
+.shot-light, .shot-dark { max-width: 100%; height: auto; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
