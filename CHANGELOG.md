@@ -16,6 +16,7 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 ### Gantt
 - `@design7/react` and `@design7/angular`: `Gantt` layout and look refresh. The task panel takes at most about 42% of the component until you drag the divider, the Task column shrinks first, and the divider has a visible grip and arrow-key support. The toolbar is grouped, summary bars are a lighter grey bracket, the today line is thinner, and rows highlight on hover.
 - `Gantt`: new `todayDate` prop (`todayDate` input in Angular) draws the today line from a status date, defaulting to the current date.
+- `@design7/core`, `@design7/react` and `@design7/angular`: shared project model. `createProjectModel()` holds a plan (task tree, dependencies, working calendar), reschedules after every change and keeps undo history. `useProjectModel()` (React) and `createProjectState()` (Angular) wire it to the Gantt, so a fully editable plan no longer needs a handler per interaction.
 - `Gantt`: focus a bar and press Alt+Left / Right to move it, or Alt+Shift+Left / Right to resize it, and a live badge shows the length and start date while you drag.
 
 ### Icons

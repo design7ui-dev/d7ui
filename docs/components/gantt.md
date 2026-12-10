@@ -168,6 +168,43 @@ The **Export** menu offers:
 - **PNG image:** the task table and timeline, including bars, dependency arrows, time ranges and the today line.
 - **Print / PDF:** prints the chart; choose "Save as PDF" in the print dialog.
 
+## Project model
+
+`useProjectModel` (React) holds the whole plan for you: the task tree, dependencies, working calendar, automatic rescheduling and undo history. Spread `ganttProps` onto the Gantt and every interaction (drag, keyboard move, inline rename, add, delete, move, indent, outdent, link, unlink, undo, redo) is handled.
+
+```tsx
+import { Gantt, useProjectModel } from '@design7/react';
+
+function Plan() {
+  const project = useProjectModel({
+    tasks,                                   // GanttTask[]
+    calendar: { holidays: ['2027-03-29'] },  // optional working calendar
+  });
+
+  return <Gantt {...project.ganttProps} aria-label="Delivery plan" rollups criticalPath="auto" />;
+}
+```
+
+The Angular equivalent is `createProjectState`, which exposes signals and one handler per output:
+
+```ts
+protected readonly project = createProjectState({ tasks, calendar: { holidays: ['2027-03-29'] } });
+```
+
+```html
+<d7-gantt
+  [tasks]="project.tasks()" [calendar]="project.calendar" [editable]="true"
+  [showUndoRedo]="true" [canUndo]="project.canUndo()" [canRedo]="project.canRedo()"
+  (undoClick)="project.undo()" (redoClick)="project.redo()"
+  (taskUpdate)="project.taskUpdate($event)" (taskNameChange)="project.taskNameChange($event)"
+  (taskEdit)="project.taskEdit($event)" (taskAdd)="project.taskAdd($event)"
+  (taskDelete)="project.taskDelete($event)" (taskMove)="project.taskMove($event)"
+  (taskIndent)="project.taskIndent($event)" (taskOutdent)="project.taskOutdent($event)"
+  (dependencyAdd)="project.dependencyAdd($event)" (dependencyRemove)="project.dependencyRemove($event)" />
+```
+
+Both are thin wrappers over `createProjectModel` from `@design7/core`, which has no UI dependency, so the same plan logic can run outside a component (for example in a service or a test). Its options are `tasks`, `calendar`, `asap`, `defaultStart`, `defaultDuration` (days for a newly added dated task, default `3`) and `historyLimit` (default `100`). The model exposes `getState()` (`tasks`, `calendar`, `canUndo`, `canRedo`), `subscribe(listener)`, and the actions `rename`, `update`, `edit`, `add` (returns the new task id), `remove`, `move`, `indent`, `outdent`, `link`, `unlink`, `setTasks`, `undo` and `redo`. Removing a task also removes its sub-tasks and any dependency that pointed at them, and a task cannot be moved into its own sub-tree.
+
 ## Undo / redo
 
 `useUndoableState(initial, limit = 100)` is `useState` with history. It returns `{ value, set, undo, redo, canUndo, canRedo }`; pass those straight to the `Gantt` undo props, as in the example above.
