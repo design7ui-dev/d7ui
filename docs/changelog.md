@@ -17,9 +17,9 @@
 ### Documentation
 - Component docs and the Angular component index now share one category order (Form Inputs, Dropdowns, Date & Time, Buttons & Actions, Navigation, Layout & Display, Overlays & Feedback). The former Pickers & Overlays page is split into Date & Time, Navigation and Overlays & Feedback.
 
-### `@design7/angular` (`0.1.0`, alpha)
+### `@design7/angular` (`0.2.0`, first public alpha)
 - Fixed the same chart data table issues (candlestick, OHLC, box plot, funnel) in `<d7-chart>`.
-- Initial `0.1.0` public alpha release of the zero-dependency Angular (`17.1+`) package with standalone components, signal `input()`s, `ControlValueAccessor` support, and `@design7/themes` styling:
+- First public alpha release (`0.2.0`; `0.1.0` was never published) of the zero-dependency Angular (`17.1+`) package with standalone components, signal `input()`s, `ControlValueAccessor` support, and `@design7/themes` styling:
   - **Data Grid & Grid Family:** `<d7-grid>` (`D7GridComponent`) and `[d7GridCell]` (`D7GridCellDirective`) powered by `@design7/core` (`D7FilterRowComponent`, `D7FilterMenuComponent`, `D7SetFilterMenuComponent`, `D7GroupPanelComponent`, `D7ColumnChooserComponent`, `D7CellEditorComponent`, `D7GridFooterComponent`, `createBlockRows`), plus `D7TreeGridComponent`, `D7PivotTableComponent`, and `D7QueryBuilderComponent`.
   - **Time, Flow & Charts:** `D7DashboardLayoutComponent`, `D7KanbanComponent`, `D7SchedulerComponent`, `D7GanttComponent` (`D7GanttResourceViewComponent` + `createUndoableState`), `D7ChartComponent`, `D7SparklineComponent`, `D7GaugeComponent`, `D7SpreadsheetComponent`, `D7RichTextEditorComponent`, `D7PdfViewerComponent`, and `D7MarkdownViewerComponent` — reaching full parity with `@design7/react`.
   - **Foundation, Actions & Layout:** `D7ButtonComponent`, `D7ButtonGroupComponent`, `D7DropdownButtonComponent`, `D7SplitButtonComponent`, `D7FloatingActionButtonComponent`, `D7IconComponent`, `D7FieldWrapperComponent`, `D7CardComponent`, `D7StackComponent`, `D7LayoutGridComponent`, `D7SeparatorComponent`, `D7ResponsiveContainerComponent`, `D7SplitterComponent`.
