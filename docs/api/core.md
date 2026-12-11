@@ -122,7 +122,7 @@ A validator receives `(change, context)` and returns `accept()`, `reject(reason)
 - `validateChange(validator, change, context)` → `{ ok: true, change, adjusted }` or `{ ok: false, reason, change }`.
 - `composeValidators(...validators)` chains them: adjustments flow on, the first rejection wins.
 - `validateChangeAsync` and `composeValidatorsAsync` accept validators that return a promise.
-- `createProjectModel({ beforeChange, onChangeRejected })` validates every edit as a typed `ProjectChange` with `{ tasks, calendar }` as context. Undo and redo are not validated.
+- `createProjectModel({ beforeChange, onChangeRejected })` validates every edit as a typed `ProjectChange` (`{ type: "rename" | "update" | "edit" | "add" | "remove" | "move" | "indent" | "outdent" | "link" | "unlink" | "setTasks", … }`) with `{ tasks, calendar }` as context; `onChangeRejected(change, reason)` reports blocked edits. Undo and redo are not validated.
 
 ```ts
 import { composeValidators, createProjectModel, reject } from '@design7/core';
@@ -132,7 +132,7 @@ const project = createProjectModel({
   beforeChange: composeValidators((change) =>
     change.type === 'remove' ? reject('Tasks cannot be deleted in review mode') : undefined,
   ),
-  onChangeRejected: (reason) => showToast(reason),
+  onChangeRejected: (change, reason) => showToast(reason),
 });
 ```
 
