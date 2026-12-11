@@ -99,3 +99,59 @@ All pure, DOM-free scheduling, calendar, geometry, board reducer, formula, and i
 - **Kanban column & WIP reducers:** `resolveOrderedKanbanColumns`, `reorderKanbanColumnKeys`, `filterKanbanCards`, `moveKanbanCard`, `computeKanbanCardReorderIndex`, `reorderKanbanCardsInColumn`, `isKanbanColumnOverWip`, `getKanbanColumnMetrics`.
 - **Spreadsheet formula engine:** `spreadsheetColumnName`, `parseSpreadsheetRef`, `expandSpreadsheetRange`, `evaluateSpreadsheetCell`, `formatSpreadsheetValue`.
 - **SVG icon descriptors:** `ICON_DESCRIPTORS`, `getIconDescriptor`, `IconDescriptor`, `IconElementDescriptor`, `IconName`.
+
+## History, Validation & Time Axis (`0.6.0`)
+
+New in `@design7/core` 0.6.0. All framework-free.
+
+### History: `createHistory(initial, options?)`
+
+Undo and redo over immutable snapshots of any state.
+
+- Options: `limit` (default 100), `mergeWindowMs`, `equals`, `now`, `snapshot` (restore a serialised history).
+- `push(next, { key?, label? })` records a step; consecutive pushes with the same `key` merge into one step (within `mergeWindowMs` when set). `replace(next)` changes the present without a step.
+- `undo()`, `redo()`, `begin()` / `end(label?)` / `cancel()` or `batch(fn, label?)` for a transaction that records one step, `clear()`, `serialize()`.
+- `getState()` → `{ present, canUndo, canRedo, undoDepth, redoDepth, undoLabel, redoLabel, inTransaction }`; `subscribe(listener)`.
+
+`createProjectModel()` keeps its undo history with it.
+
+### Before-change validation
+
+A validator receives `(change, context)` and returns `accept()`, `reject(reason)`, `adjust(change)` or `undefined` (accept).
+
+- `validateChange(validator, change, context)` → `{ ok: true, change, adjusted }` or `{ ok: false, reason, change }`.
+- `composeValidators(...validators)` chains them: adjustments flow on, the first rejection wins.
+- `validateChangeAsync` and `composeValidatorsAsync` accept validators that return a promise.
+- `createProjectModel({ beforeChange, onChangeRejected })` validates every edit as a typed `ProjectChange` with `{ tasks, calendar }` as context. Undo and redo are not validated.
+
+```ts
+import { composeValidators, createProjectModel, reject } from '@design7/core';
+
+const project = createProjectModel({
+  tasks,
+  beforeChange: composeValidators((change) =>
+    change.type === 'remove' ? reject('Tasks cannot be deleted in review mode') : undefined,
+  ),
+  onChangeRejected: (reason) => showToast(reason),
+});
+```
+
+### Time axis: `createTimeAxis(options)`
+
+The engine behind any timeline view: time to pixels and back, header rows, snapping and non-working time. Times are epoch milliseconds and all calendar math is UTC (a day is always 24 hours; shift by a zone offset for local wall-clock time).
+
+- Options: `start`, `end`, `preset` (a preset object or a built-in id), `msPerPx` (continuous zoom), `weekStartsOn` (default 1, Monday), `calendar` (a `GanttCalendar`), `formatLabel(cellStart, row, rowIndex)`.
+- Returns `width`, `timeToX(time)`, `xToTime(x)`, `snap(time, 'nearest' | 'floor' | 'ceil', { unit, step }?)`, `headerRows()` (up to three rows of `{ start, end, x, width, label }` cells, clipped to the range), `nonWorkingRanges()` (weekends and holidays, merged) and `toConfig()` (plain JSON to persist).
+- `TIME_AXIS_PRESETS`: `hour`, `day-hour`, `day`, `week`, `month`, `quarter`, `year`. A preset is plain JSON (`{ id, rows: [{ unit, step?, label? }], tickUnit, tickStep?, tickWidth, snap? }`); `isTimeAxisPreset(value)` validates stored ones and `getTimeAxisPreset(id)` looks one up.
+- `fitTimeAxis(start, end, viewportWidth)` fits a range into a viewport with the closest preset; `zoomTimeAxis(axis, factor, { anchorX })` zooms around the cursor and switches presets with the scale.
+- Helpers: `floorTime(time, unit, step?, weekStartsOn?)`, `addTime(time, unit, count)` (month units clamp to shorter months), `isoWeekNumber(time)`, `formatTimeAxisLabel(time, unit, style?)`, `nearestPreset(msPerPx)`, `presetMsPerPx(preset)`, `TIME_UNIT_MS`. Units: `minute`, `hour`, `day`, `week`, `month`, `quarter`, `year`.
+
+```ts
+import { createTimeAxis, fitTimeAxis, zoomTimeAxis } from '@design7/core';
+
+let config = fitTimeAxis(Date.UTC(2027, 0, 1), Date.UTC(2027, 3, 1), 960);
+let axis = createTimeAxis({ ...config, calendar: { holidays: ['2027-01-01'] } });
+axis.headerRows();             // month / week / day cells with x and width
+axis.snap(axis.xToTime(300));  // nearest day boundary under pixel 300
+config = zoomTimeAxis(axis, 2, { anchorX: 300 }); // zoom in around the cursor
+```
