@@ -8,7 +8,7 @@
 
 ## Packages
 
-- `@design7/core`: Headless grid store (`GridStore`), sorting/filtering/grouping/aggregates pipeline (`processData`, `filterByGroup`, `testFilterGroup`), TSV clipboard helpers, server-side block cache (`createBlockCache`), Gantt scheduling/calendar/CSV logic, Calendar/Scheduler date math, Chart SVG geometry, Kanban reducers, Spreadsheet formula engine, and SVG icon descriptors.
+- `@design7/core`: Headless grid store (`GridStore`), sorting/filtering/grouping/aggregates pipeline (`processData`, `filterByGroup`, `testFilterGroup`), TSV clipboard helpers, server-side block cache (`createBlockCache`), Gantt scheduling/calendar/CSV logic, Calendar/Scheduler date math, Chart SVG geometry, Kanban reducers, the Spreadsheet formula engine (`FormulaWorkbook`, about 100 functions), recurring events (RFC 5545 rules, iCalendar import and export), project resources and assignments, undo history, before-change validation, a time axis engine, and SVG icon descriptors.
 - `@design7/react`: Accessible `<Grid>` + full P0–P2 & enterprise UI component suite (`'use client'` compatible with Next.js App Router / RSC and React 18/19 SSR via `useSyncExternalStore`).
 - `@design7/themes`: `@design7/themes/light.css`, `@design7/themes/dark.css`, `@design7/themes/base.css`.
 - `@design7/tokens`: Zero-dependency canonical Light and Dark design tokens (`lightTokens`, `darkTokens`, `tokensToCssVariables`, `formatThemeCss`).

@@ -2,6 +2,44 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## Unreleased - 0.6.0
+
+Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angular` 0.3.0 and `@design7/excel-export` 0.4.2, which only picks up the new core. `@design7/themes` 0.5.0 and `@design7/tokens` 0.4.0 are unchanged. `@design7/react-native` 0.1.0 is new and is in alpha. The 0.5.1 fixes ship in this release.
+
+### Spreadsheet formulas
+- `@design7/core`, `@design7/react` and `@design7/angular`: formula engine v2.
+  - About 100 functions across math, statistics, logic, text, lookup (`VLOOKUP`, `HLOOKUP`, `INDEX`, `MATCH`, `XLOOKUP`), dates and finance (`PMT`, `FV`, `PV`, `NPER`, `NPV`, `IRR`).
+  - References to other sheets (`Sheet2!A1`, `'Q1 plan'!A1:B9`) and named ranges.
+  - Only the cells that depend on a change recalculate, and circular references show `#CYCLE!`.
+  - New error values: `#N/A`, `#VALUE!`, `#NAME?`, `#NUM!` and `#NULL!`.
+- `Spreadsheet` uses the new engine with the same props and inputs. Formulas that used five functions and arithmetic give the same results as before. Formulas with other functions used to show `#ERR!`; they now calculate. In multi-sheet mode, formulas can read other sheets by title.
+- The engine is exported for use without a UI: `FormulaWorkbook`, `parseFormula`, `evaluateFormula` and `FORMULA_FUNCTION_NAMES`. A 100,000-cell sheet calculates in about 0.4 s, and one edit recalculates in about 30 ms.
+
+### Scheduler & recurring events
+- `@design7/core`: recurring events following the iCalendar standard (RFC 5545). `expandRecurrence` lists the occurrences inside a visible window, using FREQ, INTERVAL, COUNT, UNTIL, BYDAY with ordinals, BYMONTHDAY, BYMONTH, BYSETPOS and WKST.
+- `applyRecurrenceEdit` and `applyRecurrenceDelete` handle "this occurrence", "this and following" and "all" edits and deletes.
+- `parseRRule` and `formatRRule` read and write RRULE text, and `importICal` and `exportICal` read and write `.ics` events, with warnings for anything unsupported.
+- `fromSchedulerRecurrence` converts the Scheduler's simple rule; `expandSchedulerRecurrence` is unchanged.
+
+### Gantt & project model
+- `@design7/core`: resources and assignments for `createProjectModel()`. They are opt-in, and plans without them work as before.
+  - Resources have a capacity (`maxUnits`), hours per day and their own working calendar.
+  - Assignments have units and an optional fixed effort.
+  - `assign`, `unassign` and `setResources` are undoable and go through validation.
+  - `computeProjectLoad` uses assignments, each resource's capacity and its calendar.
+  - New helpers: `assignmentWork`, `taskWork`, `effortDrivenDays` and `resourceCalendar`.
+- `@design7/core`: before-change validation. A validator returns `accept()`, `reject(reason)` or `adjust(change)`, and `composeValidators` and the async variants chain validators. `createProjectModel({ beforeChange, onChangeRejected })` validates every edit.
+- `@design7/core`: `createHistory()` provides undo and redo over immutable snapshots. It supports transactions, merging of consecutive edits, a depth limit and serialisation. The project model now uses it, with no change to its API.
+- `@design7/core`: time axis engine for timeline views. `createTimeAxis()` covers time-to-pixel mapping, up to three header rows, snapping and non-working ranges. `fitTimeAxis()` and `zoomTimeAxis()` fit a range and zoom around the cursor, and `TIME_AXIS_PRESETS` provides zoom levels from hours to years.
+
+### Fixes from 0.5.1
+- `@design7/react` `Grid`: "Rows per page" lists the active page size when it is not 10, 25, 50 or 100. Data rows carry an `aria-rowindex` offset by the page start, so it agrees with `aria-rowcount`.
+- `@design7/react` and `@design7/angular` `Sparkline`: without an `aria-label`, the accessible name summarises the data instead of repeating the word "Sparkline".
+
+### Documentation
+- New Angular page: Chart, Sparkline & Gauge, with examples and the full input and output tables.
+- Core API reference: new sections for recurring events, the formula engine, and resources and assignments. The Scheduler page now explains how to use full recurrence rules.
+
 ## `0.5.0` — 2026-12-10
 
 Published versions: `@design7/core` 0.5.0, `@design7/react` 0.5.0, `@design7/themes` 0.5.0, `@design7/angular` 0.2.0, `@design7/excel-export` 0.4.1. `@design7/tokens` is unchanged at 0.4.0. Packages now version independently, so each one lists its own number.
