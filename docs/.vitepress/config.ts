@@ -51,6 +51,7 @@ export default defineConfig({
         items: [
           { text: 'Getting Started', link: '/guide/getting-started' },
           { text: 'Packages Overview', link: '/guide/packages' },
+          { text: 'Suite Releases', link: '/guide/suite-versions' },
           { text: 'Theming & CSS Tokens', link: '/guide/theming' },
           { text: 'Accessibility', link: '/guide/accessibility' },
         ],
