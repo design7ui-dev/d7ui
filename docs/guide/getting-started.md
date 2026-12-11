@@ -1,6 +1,6 @@
 # Getting Started
 
-Design7 UI is a strict TypeScript Data Grid and accessible UI component suite with zero third-party runtime dependencies, supporting **React** (`@design7/react`), **Angular** (`@design7/angular`), and upcoming **React Native** (`@design7/react-native`).
+Design7 UI is a strict TypeScript Data Grid and accessible UI component suite with zero third-party runtime dependencies, supporting **React** (`@design7/react`), **Angular** (`@design7/angular`), and **React Native** (`@design7/react-native`, alpha; see [React Native](/react-native/getting-started)).
 
 ## Requirements
 
