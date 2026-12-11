@@ -41,10 +41,10 @@
       "status": "unreleased",
       "date": null,
       "packages": {
-        "@design7/angular": "0.2.0",
-        "@design7/core": "0.5.0",
-        "@design7/excel-export": "0.4.1",
-        "@design7/react": "0.5.0",
+        "@design7/angular": "0.2.1",
+        "@design7/core": "0.6.0",
+        "@design7/excel-export": "0.4.2",
+        "@design7/react": "0.5.1",
         "@design7/react-native": "0.1.0-alpha.0",
         "@design7/themes": "0.5.0",
         "@design7/tokens": "0.4.0"
