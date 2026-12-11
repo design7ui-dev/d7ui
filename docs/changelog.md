@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — 0.5.0 (in development)
+## `0.5.0` — 2026-12-10
+
+Published versions: `@design7/core` 0.5.0, `@design7/react` 0.5.0, `@design7/themes` 0.5.0, `@design7/angular` 0.2.0, `@design7/excel-export` 0.4.1. `@design7/tokens` is unchanged at 0.4.0. Packages now version independently, so each one lists its own number.
 
 ### Rich Apps
 - `@design7/core`: spreadsheet formulas now evaluate arithmetic such as `=B1-B2` and `=(B1+B2)*2/4`, and return `#DIV/0!`, `#REF!`, `#ERR!` or `#CYCLE!` instead of showing the raw formula. New `isSpreadsheetError()`.
