@@ -33,6 +33,7 @@ export default defineConfig({
       { text: 'Components', link: '/components/inputs' },
       { text: 'Charts', link: '/components/chart' },
       { text: 'Angular', link: '/angular/getting-started' },
+      { text: 'React Native', link: '/react-native/getting-started' },
       { text: 'API', link: '/api/core' },
       { text: 'Changelog', link: '/changelog' },
       {
@@ -41,6 +42,7 @@ export default defineConfig({
           { text: 'Overview Showcase', link: 'https://d7ui.com' },
           { text: 'React Playground', link: 'https://d7ui.com/playground' },
           { text: 'Angular Playground', link: 'https://d7ui.com/angular/playground' },
+          { text: 'React Native Playground', link: 'https://d7ui.com/playground/rn-overview' },
         ],
       },
     ],
@@ -106,6 +108,10 @@ export default defineConfig({
           { text: 'Components & Grid', link: '/angular/components' },
           { text: 'Chart, Sparkline & Gauge', link: '/angular/charts' },
         ],
+      },
+      {
+        text: 'React Native',
+        items: [{ text: 'Getting Started (Alpha)', link: '/react-native/getting-started' }],
       },
       {
         text: 'Packages API',

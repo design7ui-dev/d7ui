@@ -32,6 +32,15 @@ Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angul
 - `@design7/core`: `createHistory()` provides undo and redo over immutable snapshots. It supports transactions, merging of consecutive edits, a depth limit and serialisation. The project model now uses it, with no change to its API.
 - `@design7/core`: time axis engine for timeline views. `createTimeAxis()` covers time-to-pixel mapping, up to three header rows, snapping and non-working ranges. `fitTimeAxis()` and `zoomTimeAxis()` fit a range and zoom around the cursor, and `TIME_AXIS_PRESETS` provides zoom levels from hours to years.
 
+### React Native
+- `@design7/react-native` 0.1.0 (alpha, `next` tag): mobile components on the same tokens and `@design7/core` logic as the web packages.
+  - Foundations: `ThemeProvider`, `Text`, `Button`, `Card`, `Stack`, `Badge`, `Separator`, `Icon`.
+  - Inputs & Actions: `TextInput`, `TextArea`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Slider`, `ButtonGroup`, `Chip`, `Avatar`.
+  - Overlays: `Sheet`, `Dialog`, `ConfirmDialog`, `Menu`, toasts.
+  - Lists: `ListView`, plus `GridList` for 10,000+ rows.
+- Playground: new React Native pages (Overview, Foundations, Inputs & Actions, Overlays, Lists & Grid, Mobile App Example). Each example runs live in a phone frame, with three screen sizes, Light and Dark, and landscape. The Mobile App Example shows the Orbit ERP Sales and Manager apps.
+- Docs: new React Native guide page.
+
 ### Fixes from 0.5.1
 - `@design7/react` `Grid`: "Rows per page" lists the active page size when it is not 10, 25, 50 or 100. Data rows carry an `aria-rowindex` offset by the page start, so it agrees with `aria-rowcount`.
 - `@design7/react` and `@design7/angular` `Sparkline`: without an `aria-label`, the accessible name summarises the data instead of repeating the word "Sparkline".
