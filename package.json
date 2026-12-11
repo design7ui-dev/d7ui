@@ -5,8 +5,9 @@
   "type": "module",
   "description": "Public documentation, changelog, and issue tracker for Design7 UI.",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:suites": "node scripts/suite-versions-page.mjs",
+    "docs:dev": "node scripts/suite-versions-page.mjs && vitepress dev docs",
+    "docs:build": "node scripts/suite-versions-page.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
