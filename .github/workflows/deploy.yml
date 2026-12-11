@@ -1,9 +1,12 @@
 name: Deploy Docs to docs.d7ui.com
 
 # Builds the VitePress site and uploads it to docs.d7ui.com on Hostinger over SSH (rsync).
-# Runs by hand from the Actions tab only (dry run by default); a push to main does not deploy.
+# Runs by hand from the Actions tab (dry run by default), or is called by the source repo's
+# "Release suite" workflow after a `latest` suite promotion; a push to main does not deploy.
 # The `production` environment holds the SSH secrets: add required reviewers to it, and run
 # a real (non dry-run) deploy only after the matching npm release is published.
+# When called from another repo, the caller's `production` environment and secrets apply, and
+# this repo is always the one checked out and built.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +14,31 @@ on:
         description: 'List what would change without uploading'
         type: boolean
         default: true
+  workflow_call:
+    inputs:
+      dry_run:
+        description: 'List what would change without uploading'
+        type: boolean
+        default: true
+      channel:
+        description: 'npm channel of the release that triggered this: latest or next. Only latest may deploy.'
+        type: string
+        default: latest
+      ref:
+        description: 'd7ui branch or tag to build'
+        type: string
+        default: main
+    secrets:
+      HOSTINGER_SSH_KEY:
+        required: false
+      HOSTINGER_KNOWN_HOSTS:
+        required: false
+      HOSTINGER_SSH_HOST:
+        required: false
+      HOSTINGER_SSH_PORT:
+        required: false
+      HOSTINGER_SSH_USER:
+        required: false
 
 permissions:
   contents: read
@@ -24,7 +52,16 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     steps:
+      - name: Only latest releases deploy
+        if: ${{ inputs.channel != '' && inputs.channel != 'latest' && inputs.dry_run == false }}
+        run: |
+          echo "::error::A ${{ inputs.channel }} release must never deploy docs.d7ui.com."
+          exit 1
+
       - uses: actions/checkout@v4
+        with:
+          repository: design7ui-dev/d7ui
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: pnpm/action-setup@v4
         with:
