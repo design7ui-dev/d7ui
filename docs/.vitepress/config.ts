@@ -104,6 +104,7 @@ export default defineConfig({
         items: [
           { text: 'Getting Started', link: '/angular/getting-started' },
           { text: 'Components & Grid', link: '/angular/components' },
+          { text: 'Chart, Sparkline & Gauge', link: '/angular/charts' },
         ],
       },
       {

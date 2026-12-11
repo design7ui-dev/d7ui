@@ -23,6 +23,8 @@ All `@design7/angular` form controls implement `ControlValueAccessor` for both R
 
 ## Charts
 
+Examples and the full input and output tables are on [Chart, Sparkline & Gauge](./charts).
+
 - **`D7ChartComponent` (`<d7-chart>`):** Pure SVG charts (`line`, `bar`, `area`, `pie`, `donut`, `scatter`, `radar`, `waterfall`, `combo`, `funnel`, `heatmap`, `bubble`, `candlestick`, `ohlc` with Volume + SMA/EMA, `histogram`, `boxplot`, `treemap`) supporting smooth monotone splines, 100% stacking, synced crosshairs (`syncId`), pin-on-click tooltip card, `[showToolbar]` (one "Chart options" menu with Data Table toggle and CSV/SVG/PNG export), draggable brush navigator (`[showNavigator]`), interactive series legend, keyboard navigation, and screen-reader `<table>` fallback.
 - **`D7SparklineComponent` (`<d7-sparkline>`):** Inline trend sparklines (`line`, `area`, `bar`, `winloss`) supporting `curve="smooth"`, `[referenceValue]`, `[showCrosshair]`, `[showMinMax]`, and `[showEndpoint]`.
 - **`D7GaugeComponent` (`<d7-gauge>`):** Accessible `role="meter"` gauge supporting `variant="radial" | "bullet" | "linear"`, `[target]` markers, `[showScaleLabels]`, threshold colors, colored segments, custom units, and `[fullCircle]` mode.
