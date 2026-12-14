@@ -25,7 +25,7 @@ const playground = computed(() => `${origin.value}/playground/${props.page}`);
 
 <template>
   <figure class="rn-phone">
-    <iframe :src="src" :title="title" loading="lazy" class="rn-phone__frame" />
+    <iframe :src="src" :title="title" class="rn-phone__frame" />
     <figcaption class="rn-phone__caption">
       Live preview, running the real component.
       <a :href="playground" target="_blank" rel="noopener">Open in the playground</a>
