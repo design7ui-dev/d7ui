@@ -74,6 +74,7 @@ export default defineConfig({
         items: [
           { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
           { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
+          { text: 'Data Grid and grid JSON', link: '/react-native/data-grid' },
         ],
       },
       {

@@ -32,6 +32,12 @@ Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angul
 - `@design7/core`: `createHistory()` provides undo and redo over immutable snapshots. It supports transactions, merging of consecutive edits, a depth limit and serialisation. The project model now uses it, with no change to its API.
 - `@design7/core`: time axis engine for timeline views. `createTimeAxis()` covers time-to-pixel mapping, up to three header rows, snapping and non-working ranges. `fitTimeAxis()` and `zoomTimeAxis()` fit a range and zoom around the cursor, and `TIME_AXIS_PRESETS` provides zoom levels from hours to years.
 
+### One grid JSON format
+- `@design7/core`: the shared GridDoc format describes a grid (columns, rows, sort, filters, search, page, grouping) as JSON. `createGridDoc`, `validateGridDoc` and `gridDocView` give the same rows in the same order on every platform, and `gridDocBinding`, `gridDocFromState`, `applyGridDocEdit`, `moveGridDocColumn`, `toggleGridDocGroup` and `replaceGridDocRow` move it in and out of a grid.
+- `@design7/react` and `@design7/angular`: `<Grid doc={doc} onDocChange={…} />` and `<d7-grid [doc]="doc" (docChange)="…" />` take the document and report the updated one after a sort, filter, search, page, grouping, column or cell change.
+- `@design7/angular`: `d7-grid` groups rows (`state.grouping.fields`) with collapsible group headers, matching the React grid.
+- `@design7/react-native`: `DataGrid` shows the document with tap-to-sort headers, search, filter row, paging, selection, frozen columns, column resize and reorder, cell editing and collapsible groups. See [Data Grid](/react-native/data-grid).
+
 ### Rich Text Editor on every platform
 - `@design7/core`: `RichDoc`, one JSON format for rich text. Paragraphs, headings 1 to 3, nested bullet and numbered lists, quotes, code blocks and dividers, with bold, italic, underline, strike, code and links.
   - `richDocFromHtml` reads HTML saved by other editors (standard tags and inline styles). `richDocFromMarkdown` reads Markdown. `richDocToHtml`, `richDocToMarkdown` and `richDocToPlainText` write them back.
