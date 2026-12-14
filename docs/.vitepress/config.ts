@@ -33,6 +33,7 @@ export default defineConfig({
       { text: 'Data Grid', link: '/grid/overview' },
       { text: 'Components', link: '/components/inputs' },
       { text: 'Charts', link: '/components/chart' },
+      { text: 'React', link: '/guide/getting-started', activeMatch: '^/(guide|grid|components)/' },
       { text: 'Angular', link: '/angular/getting-started' },
       { text: 'React Native', link: '/react-native/getting-started' },
       { text: 'API', link: '/api/core' },
