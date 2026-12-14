@@ -43,7 +43,7 @@ export default defineConfig({
           { text: 'Overview Showcase', link: 'https://d7ui.com' },
           { text: 'React Playground', link: 'https://d7ui.com/playground' },
           { text: 'Angular Playground', link: 'https://d7ui.com/angular/playground' },
-          { text: 'React Native Playground', link: 'https://d7ui.com/playground/rn-overview' },
+          { text: 'React Native Playground', link: 'https://d7ui.com/react-native/playground/overview' },
         ],
       },
     ],
@@ -73,8 +73,12 @@ export default defineConfig({
         text: 'React Native',
         items: [
           { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
-          { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
+          { text: 'Foundations', link: '/react-native/foundations' },
+          { text: 'Inputs & Actions', link: '/react-native/inputs' },
+          { text: 'Overlays', link: '/react-native/overlays' },
+          { text: 'Lists & Grid', link: '/react-native/lists' },
           { text: 'Data Grid and grid JSON', link: '/react-native/data-grid' },
+          { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
         ],
       },
       {
@@ -126,6 +130,7 @@ export default defineConfig({
           { text: 'Kanban', link: '/components/kanban' },
           { text: 'Calendar', link: '/components/calendar' },
           { text: 'Extended & Rich Suite', link: '/components/extended' },
+          { text: 'Document Editor (Alpha)', link: '/components/document-editor' },
         ],
       },
       {

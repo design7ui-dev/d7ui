@@ -8,7 +8,7 @@ The package is published as `0.1.0-alpha.N` on the npm `next` tag until 0.1.0 is
 
 ## Try it in the browser
 
-The [React Native pages of the playground](https://d7ui.com/playground/rn-overview) show every component running live inside a phone frame. You can pick a small, standard or large screen size, switch Light and Dark, and rotate to landscape. Sheets, dialogs and menus open inside the phone.
+The [React Native demo](https://d7ui.com/react-native/) show every component running live inside a phone frame. You can pick a small, standard or large screen size, switch Light and Dark, and rotate to landscape. Sheets, dialogs and menus open inside the phone.
 
 The previews run the real components in your browser through react-native-web. Spacing, colours and behaviour match the package, but fonts, native switches and scrolling are the browser's, so check final details on a device or simulator.
 
@@ -58,10 +58,11 @@ To build your own theme from tokens, use `createNativeTheme(tokens)` and pass th
 
 | Group | Components |
 | --- | --- |
-| Foundations | `ThemeProvider`, `useTheme`, `Text`, `Button`, `Card`, `Stack`, `Badge`, `Separator`, `Icon` (from `@design7/react-native/icon`) |
-| Inputs & Actions | `FormField`, `TextInput`, `TextArea`, `Checkbox`, `RadioGroup` / `Radio`, `Switch`, `Slider`, `Select`, `ButtonGroup`, `Chip`, `Avatar` |
-| Overlays | `Sheet`, `Dialog`, `ConfirmDialog`, `Menu`, `ToastProvider` / `useToast`, `Toast` |
-| Lists & Grid | `ListItem`, `ListView`, `GridList` (search, sort, quick filters and selection on `@design7/core`, virtualized for 10,000+ rows) |
+| [Foundations](/react-native/foundations) | `ThemeProvider`, `useTheme`, `Text`, `Button`, `Card`, `Stack`, `Badge`, `Separator`, `Icon` (from `@design7/react-native/icon`) |
+| [Inputs & Actions](/react-native/inputs) | `FormField`, `TextInput`, `TextArea`, `Checkbox`, `RadioGroup` / `Radio`, `Switch`, `Slider`, `Select`, `ButtonGroup`, `Chip`, `Avatar` |
+| [Overlays](/react-native/overlays) | `Sheet`, `Dialog`, `ConfirmDialog`, `Menu`, `ToastProvider` / `useToast`, `Toast` |
+| [Lists & Grid](/react-native/lists) | `ListItem`, `ListView`, `GridList` (search, sort, quick filters and selection on `@design7/core`, virtualized for 10,000+ rows) |
+| [Data and editing](/react-native/data-grid) | `DataGrid` on the shared grid JSON, and [`RichTextEditor`](/react-native/rich-text-editor) on the shared RichDoc JSON |
 
 On phones, popovers and menus open as bottom sheets, and there are no tooltips, because touch screens have no hover. Every overlay is modal for screen readers and closes with the platform escape gesture or the Android back button.
 
