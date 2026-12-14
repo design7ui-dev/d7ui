@@ -2,6 +2,8 @@
 
 One JSON document describes a grid: its columns, rows and view. The React `Grid`, the Angular `d7-grid` and the React Native `DataGrid` all take that document and show the same rows in the same order.
 
+<RnPhone example="rn-datagrid" page="data-grid" title="DataGrid with 10,000 orders on a phone" />
+
 ## The document
 
 ```ts

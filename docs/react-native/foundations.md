@@ -6,6 +6,8 @@ Theme, typography, buttons, surfaces and icons. Every component below is exporte
 `@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
 :::
 
+<RnPhone example="rn-buttons" page="foundations" title="Buttons and foundations on a phone" />
+
 ## ThemeProvider
 
 Gives every component the Light or Dark theme resolved from the Design7 tokens. Also exports useTheme, createNativeTheme, lightTheme, darkTheme and toPx.

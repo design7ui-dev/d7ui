@@ -6,6 +6,8 @@ Form fields, choices and action controls. Every component below is exported from
 `@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
 :::
 
+<RnPhone example="rn-formfield" page="inputs" title="Form fields on a phone" />
+
 ## FormField
 
 Adds a label, required mark, helper text and error to any control.

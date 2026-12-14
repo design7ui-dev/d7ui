@@ -6,9 +6,11 @@
 The package is published as `0.1.0-alpha.N` on the npm `next` tag until 0.1.0 is declared final. APIs may still change between alpha releases.
 :::
 
+<RnPhone example="rn-showcase" page="overview" title="React Native demo home screen" />
+
 ## Try it in the browser
 
-The [React Native demo](https://d7ui.com/react-native/) show every component running live inside a phone frame. You can pick a small, standard or large screen size, switch Light and Dark, and rotate to landscape. Sheets, dialogs and menus open inside the phone.
+The [React Native demo](https://d7ui.com/react-native/) shows every component running live inside a phone frame. You can pick a small, standard or large screen size, switch Light and Dark, and rotate to landscape. Sheets, dialogs and menus open inside the phone.
 
 The previews run the real components in your browser through react-native-web. Spacing, colours and behaviour match the package, but fonts, native switches and scrolling are the browser's, so check final details on a device or simulator.
 

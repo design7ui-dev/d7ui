@@ -6,6 +6,8 @@ Virtualized lists and the grid as a list of cards. Every component below is expo
 `@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
 :::
 
+<RnPhone example="rn-gridlist" page="lists" title="Grid list with 10,000 rows on a phone" />
+
 ## ListItem
 
 A list row with a title, subtitle and leading and trailing elements.

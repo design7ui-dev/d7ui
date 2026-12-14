@@ -6,6 +6,8 @@ One rich-text document format for the web and the phone. The React, Angular and 
 `RichTextEditor` for React Native ships in `@design7/react-native` `0.1.0-alpha.N` on the `next` tag. The RichDoc functions ship in `@design7/core` 0.6.0.
 :::
 
+<RnPhone example="rn-rich-text" page="rich-text" title="RichTextEditor on a phone" />
+
 ## The document format
 
 A `RichDoc` is plain JSON: a version number and a flat list of blocks.

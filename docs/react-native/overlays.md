@@ -6,6 +6,8 @@ Bottom sheets, dialogs, action menus and toasts. Every component below is export
 `@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
 :::
 
+<RnPhone example="rn-sheet" page="overlays" title="Bottom sheet on a phone" />
+
 ## Sheet
 
 A bottom sheet with a title, scrolling content and a pinned footer.
