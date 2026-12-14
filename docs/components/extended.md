@@ -8,7 +8,7 @@ All components below are zero-dependency React components exported from `@design
 - **`Rating`:** Accessible star rating (`value?`, `defaultValue?`, `onChange?`, `max?`, `allowClear?`, `label?`, `size?: 'sm' | 'md' | 'lg'`, `disabled?`, `readOnly?`).
 - **`ColorPicker`:** Hex & swatch picker (`value?`, `defaultValue?`, `onChange?`, `swatches?`, `showInput?`, `label?`, `size?`).
 - **`OtpInput`:** Multi-slot PIN/OTP input with auto-advance and paste (`length?`, `value?`, `defaultValue?`, `onChange?`, `onComplete?`, `mask?`, `alphanumeric?`, `label?`, `size?`).
-- **`RichTextEditor`:** Formatted editor composing `Toolbar`, `Separator`, & `Button` (`value?`, `defaultValue?`, `onChange?`, `toolbarMode?: 'full' | 'basic'`, `showWordCount?`, `label?`, `placeholder?`, `minHeight?`, `readOnly?`, `disabled?`).
+- **`RichTextEditor`:** Formatted editor composing `Toolbar`, `Separator`, & `Button` (`value?`, `defaultValue?`, `onChange?`, `valueJson?`, `defaultValueJson?`, `onChangeJson?` (the shared [RichDoc JSON](/react-native/rich-text-editor)), `toolbarMode?: 'full' | 'basic'`, `showWordCount?`, `label?`, `placeholder?`, `minHeight?`, `readOnly?`, `disabled?`).
 
 ## Selection & Layout
 

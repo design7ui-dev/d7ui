@@ -112,7 +112,10 @@ export default defineConfig({
       },
       {
         text: 'React Native',
-        items: [{ text: 'Getting Started (Alpha)', link: '/react-native/getting-started' }],
+        items: [
+          { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
+          { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
+        ],
       },
       {
         text: 'Packages API',
