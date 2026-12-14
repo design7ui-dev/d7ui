@@ -32,6 +32,14 @@ Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angul
 - `@design7/core`: `createHistory()` provides undo and redo over immutable snapshots. It supports transactions, merging of consecutive edits, a depth limit and serialisation. The project model now uses it, with no change to its API.
 - `@design7/core`: time axis engine for timeline views. `createTimeAxis()` covers time-to-pixel mapping, up to three header rows, snapping and non-working ranges. `fitTimeAxis()` and `zoomTimeAxis()` fit a range and zoom around the cursor, and `TIME_AXIS_PRESETS` provides zoom levels from hours to years.
 
+### Rich Text Editor on every platform
+- `@design7/core`: `RichDoc`, one JSON format for rich text. Paragraphs, headings 1 to 3, nested bullet and numbered lists, quotes, code blocks and dividers, with bold, italic, underline, strike, code and links.
+  - `richDocFromHtml` reads HTML saved by other editors (standard tags and inline styles). `richDocFromMarkdown` reads Markdown. `richDocToHtml`, `richDocToMarkdown` and `richDocToPlainText` write them back.
+  - Content RichDoc cannot hold yet (tables, images, mentions, unknown tags and styles) is kept as read-only blocks or reported in `warnings`, never dropped silently. Unsafe link addresses are removed.
+  - The editing operations of a block editor are exported too, for example `applyTextChange`, `toggleMarkInRuns` and `splitBlockAt`.
+- `@design7/react` and `@design7/angular`: `RichTextEditor` takes and returns RichDoc JSON next to its HTML value (`valueJson`, `defaultValueJson` and `onChangeJson` in React; `valueJson`, `defaultValueJson` and `valueJsonChange` in Angular).
+- `@design7/react-native`: new `RichTextEditor` that edits the same RichDoc block by block, with a toolbar for bold, italic, underline, strike-through, headings, lists, quote and links, undo and redo, and a read-only mode. A document saved on the web opens on the phone and the other way round. See [Rich Text Editor](/react-native/rich-text-editor).
+
 ### React Native
 - `@design7/react-native` 0.1.0 (alpha, `next` tag): mobile components on the same tokens and `@design7/core` logic as the web packages.
   - Foundations: `ThemeProvider`, `Text`, `Button`, `Card`, `Stack`, `Badge`, `Separator`, `Icon`.

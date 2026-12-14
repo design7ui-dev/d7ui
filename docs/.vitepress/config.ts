@@ -48,7 +48,45 @@ export default defineConfig({
       },
     ],
 
-    sidebar: [
+    sidebar: {
+      '/angular/': [
+      {
+        text: 'Angular',
+        items: [
+          { text: 'Getting Started', link: '/angular/getting-started' },
+          { text: 'Components & Grid', link: '/angular/components' },
+          { text: 'Chart, Sparkline & Gauge', link: '/angular/charts' },
+        ],
+      },
+      {
+        text: 'Packages API',
+        items: [
+          { text: '@design7/core', link: '/api/core' },
+          { text: '@design7/tokens', link: '/api/tokens' },
+          { text: '@design7/excel-export', link: '/api/excel-export' },
+          { text: 'Changelog', link: '/changelog' },
+        ],
+      },
+      ],
+      '/react-native/': [
+      {
+        text: 'React Native',
+        items: [
+          { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
+          { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
+        ],
+      },
+      {
+        text: 'Packages API',
+        items: [
+          { text: '@design7/core', link: '/api/core' },
+          { text: '@design7/tokens', link: '/api/tokens' },
+          { text: '@design7/excel-export', link: '/api/excel-export' },
+          { text: 'Changelog', link: '/changelog' },
+        ],
+      },
+      ],
+      '/': [
       {
         text: 'Guide',
         items: [
@@ -103,18 +141,6 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Angular',
-        items: [
-          { text: 'Getting Started', link: '/angular/getting-started' },
-          { text: 'Components & Grid', link: '/angular/components' },
-          { text: 'Chart, Sparkline & Gauge', link: '/angular/charts' },
-        ],
-      },
-      {
-        text: 'React Native',
-        items: [{ text: 'Getting Started (Alpha)', link: '/react-native/getting-started' }],
-      },
-      {
         text: 'Packages API',
         items: [
           { text: '@design7/core', link: '/api/core' },
@@ -123,7 +149,8 @@ export default defineConfig({
           { text: 'Changelog', link: '/changelog' },
         ],
       },
-    ],
+      ],
+    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/design7ui-dev/d7ui/issues' },
