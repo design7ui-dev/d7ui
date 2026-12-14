@@ -13,10 +13,11 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    // Google Tag Manager: production hostname only (no localhost, LAN or preview hosts).
     [
       'script',
       {},
-      `(function(){var h=window.location.hostname;if(!h||h==='localhost'||h==='127.0.0.1'||h==='0.0.0.0'||h==='::1'||h==='[::1]'||h.endsWith('.localhost')||h.endsWith('.local'))return;window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5WDZ6SNZ';document.head.appendChild(s);})();`,
+      `(function(){var h=window.location.hostname;if(h!=='docs.d7ui.com')return;window.dataLayer=window.dataLayer||[];function gtag(){window.dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-5WDZ6SNZ';document.head.appendChild(s);})();`,
     ],
   ],
 
