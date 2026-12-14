@@ -25,7 +25,10 @@ const playground = computed(() => `${origin.value}/playground/${props.page}`);
 
 <template>
   <figure class="rn-phone">
-    <iframe :src="src" :title="title" class="rn-phone__frame" />
+    <div class="rn-phone__stage">
+      <p class="rn-phone__loading" aria-hidden="true">Loading the live preview…</p>
+      <iframe :src="src" :title="title" class="rn-phone__frame" :style="{ colorScheme: isDark ? 'dark' : 'light' }" />
+    </div>
     <figcaption class="rn-phone__caption">
       Live preview, running the real component.
       <a :href="playground" target="_blank" rel="noopener">Open in the playground</a>
@@ -42,7 +45,24 @@ const playground = computed(() => `${origin.value}/playground/${props.page}`);
   background: var(--vp-c-bg-soft);
   text-align: center;
 }
+.rn-phone__stage {
+  position: relative;
+  max-width: 460px;
+  height: 640px;
+  margin: 0 auto;
+}
+.rn-phone__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--vp-c-text-3);
+  font-size: 0.85rem;
+}
 .rn-phone__frame {
+  position: relative;
   display: block;
   width: 100%;
   max-width: 460px;
