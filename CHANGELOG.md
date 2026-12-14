@@ -6,6 +6,12 @@ All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/
 
 Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angular` 0.3.0 and `@design7/excel-export` 0.4.2, which only picks up the new core. `@design7/themes` 0.5.0 and `@design7/tokens` 0.4.0 are unchanged. `@design7/react-native` 0.1.0 is new and is in alpha. The 0.5.1 fixes ship in this release.
 
+### Grid
+- `@design7/angular`: `d7-grid` with the `doc` input lets users edit cells in columns the document marks `editable`, as the React grid and React Native `DataGrid` already did.
+
+### React Native demo and docs
+- The React Native components have their own demo at `/react-native/` (separate from the React demo), with a page per component, a live phone frame, and `DataGrid` and `RichTextEditor` pages. These docs have group pages: [Foundations](https://d7ui.com/react-native/foundations), [Inputs & Actions](https://d7ui.com/react-native/inputs), [Overlays](https://d7ui.com/react-native/overlays) and [Lists & Grid](https://d7ui.com/react-native/lists).
+
 ### Spreadsheet formulas
 - `@design7/core`, `@design7/react` and `@design7/angular`: formula engine v2.
   - About 100 functions across math, statistics, logic, text, lookup (`VLOOKUP`, `HLOOKUP`, `INDEX`, `MATCH`, `XLOOKUP`), dates and finance (`PMT`, `FV`, `PV`, `NPER`, `NPV`, `IRR`).

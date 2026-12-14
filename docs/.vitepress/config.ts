@@ -130,7 +130,6 @@ export default defineConfig({
           { text: 'Kanban', link: '/components/kanban' },
           { text: 'Calendar', link: '/components/calendar' },
           { text: 'Extended & Rich Suite', link: '/components/extended' },
-          { text: 'Document Editor (Alpha)', link: '/components/document-editor' },
         ],
       },
       {
