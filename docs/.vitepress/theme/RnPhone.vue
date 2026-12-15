@@ -15,7 +15,7 @@ const { isDark } = useData();
 // The demo runs on the Vite preview port while the docs run locally; in production it sits under /react-native/.
 const origin = ref('https://d7ui.com/react-native');
 onMounted(() => {
-  if (['localhost', '127.0.0.1'].includes(window.location.hostname)) origin.value = 'http://localhost:4176';
+  if (['localhost', '127.0.0.1'].includes(window.location.hostname)) origin.value = 'http://localhost:4016';
 });
 const src = computed(
   () => `${origin.value}/?embed=1&example=${encodeURIComponent(props.example)}&theme=${isDark.value ? 'dark' : 'light'}`,
