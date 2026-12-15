@@ -1,9 +1,14 @@
-# Angular Chart, Sparkline & Gauge
+# Angular Chart, FinancialChart, Sparkline & Gauge
 
-`@design7/angular` ships the same pure-SVG chart suite as `@design7/react`: `<d7-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
+`@design7/angular` ships the same **Canvas 2D & SVG** chart suite as `@design7/react`: `<d7-chart>` (all 34 chart types), `<d7-financial-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
 
 ```ts
-import { D7ChartComponent, D7GaugeComponent, D7SparklineComponent } from '@design7/angular';
+import {
+  D7ChartComponent,
+  D7FinancialChartComponent,
+  D7GaugeComponent,
+  D7SparklineComponent,
+} from '@design7/angular';
 ```
 
 ## Chart
@@ -101,7 +106,13 @@ The [chart guides](/components/charts/bar-line) have more examples for each char
 
 | Input | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `ChartType` | required | `'bar' \| 'line' \| 'area' \| 'pie' \| 'donut' \| 'scatter' \| 'radar' \| 'waterfall' \| 'combo' \| 'funnel' \| 'heatmap' \| 'bubble' \| 'candlestick' \| 'ohlc' \| 'histogram' \| 'boxplot' \| 'treemap'` |
+| `type` | `ChartType` | required | Any of 34 chart types (`bar`, `line`, `area`, `step-line`, `range-bar`, `range-area`, `baseline`, `pie`, `donut`, `scatter`, `radar`, `radar-area`, `radial-bar`, `radial-column`, `nightingale`, `waterfall`, `combo`, `funnel`, `cone-funnel`, `pyramid`, `heatmap`, `bubble`, `candlestick`, `hollow-candlestick`, `ohlc`, `hlc`, `high-low`, `heikin-ashi`, `histogram`, `boxplot`, `treemap`, `sunburst`, `sankey`, `chord`) |
+| `renderer` | `'auto' \| 'canvas' \| 'svg'` | `'auto'` | Renders via HiDPI Canvas 2D or SVG (`'auto'` switches above `canvasThreshold` points) |
+| `canvasThreshold` | `number` | `2000` | Threshold point count for automatic Canvas 2D promotion |
+| `xAxisType` / `yAxisType` | `'category' \| 'linear' \| 'time' \| 'log'` | auto | Explicit axis scaling |
+| `enableZoom` | `boolean` | `false` | Wheel/drag zoom & pan (emits `(zoomChange)`) |
+| `rangeData` / `sunburstData` / `sankeyData` / `chordData` | typed structures | `undefined` | Specialized payloads for range, hierarchy, and flow charts |
+| `bollingerPeriod` / `bollingerStdDev` / `showVwap` | `number` / `boolean` | `undefined` | Additional financial overlays on OHLC charts |
 | `data` | `readonly ChartDatum[]` | `[]` | Single-series points: `label`, `value`, optional `x` and `size` |
 | `series` | `readonly ChartSeries[] \| undefined` | `undefined` | Several series, each with optional `seriesType`, `yAxis` and `curve` |
 | `categories` | `readonly string[] \| undefined` | `undefined` | Category axis labels for `series` |

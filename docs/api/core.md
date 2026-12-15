@@ -263,3 +263,22 @@ project.assign({ taskId: 'design', resourceId: 'ada', units: 0.5 });
 const { tasks: planned, assignments, resources, calendar } = project.getState();
 const load = computeProjectLoad(planned, { assignments, resources, calendar, bucket: 7 });
 ```
+
+## Charts Canvas, Scales & Financial Engines (`0.7.0`)
+
+- **`buildChartScene(...)` & `renderChartSceneToCanvas(...)`**: Platform-independent HiDPI Canvas 2D + SVG scene graph covering Cartesian, Polar/Radial, Funnel/Pyramid/Sunburst, Sankey/Chord, and Financial OHLC marks.
+- **Scales (`createTimeScale`, `createLogScale`, `createOrdinalScale`)**: Continuous UTC/local time ticks, base-10 logarithmic scaling, and band/point ordinal scales.
+- **Financial & Indicator Math**: `computeHeikinAshi`, `computeBollingerBands`, `computeVwap`, `computeRsi`, `computeMacd`, `computeStochastic`, `computeAtr`, and `computeFinancialChartModel`.
+
+## Attachments & UploadEngine (`0.7.0`)
+
+- **`AttachmentDoc` (`d7.attachments` v1)**: Shared JSON attachment model (`toAttachmentRef`, `validateAttachmentCandidate`, `formatAttachmentBytes`).
+- **`UploadEngine`**: Headless queue orchestrating validation, concurrency limits, XHR/byte progress, pause/resume/cancel/retry, speed/ETA telemetry, and snapshot subscriptions.
+- **Built-in Adapters**: `createMockUploadAdapter`, `createFetchUploadAdapter`, `createXhrUploadAdapter`, `createChunkedUploadAdapter`, `createS3PresignedAdapter`, plus `resolveAttachmentIcon` & `EXTENSION_BADGE_MAP`.
+
+## Comments & CommentEngine (`0.7.0`)
+
+- **`CommentDoc` (`d7.comments` v3)**: Portable threaded comment JSON (`migrateCommentDocV2ToV3`, `validateCommentDoc`, `parseCommentDoc`).
+- **`CommentEngine`**: Optimistic send, retry/discard offline queue, per-anchor drafts (`anchorDraftKey`), reaction toggles, delete tombstones, real-time merge/conflict handling, incremental text-anchor rebasing + orphan detection (`rebaseAnchorsOnTextChange`), and mention ranking (`rankMentionCandidates`).
+- **Adapters**: `createInMemoryCommentAdapter`, `createRestCommentAdapter`, `createBroadcastCommentAdapter`.
+

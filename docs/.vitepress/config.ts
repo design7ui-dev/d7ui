@@ -80,6 +80,7 @@ export default defineConfig({
           { text: 'Lists & Grid', link: '/react-native/lists' },
           { text: 'Data Grid and grid JSON', link: '/react-native/data-grid' },
           { text: 'Document Editor', link: '/react-native/document-editor' },
+          { text: 'Attachments & Comments', link: '/react-native/files-comments' },
         ],
       },
       {
@@ -129,6 +130,7 @@ export default defineConfig({
           { text: 'Gantt', link: '/components/gantt' },
           { text: 'Scheduler', link: '/components/scheduler' },
           { text: 'Kanban', link: '/components/kanban' },
+          { text: 'Comments', link: '/components/comments' },
           { text: 'Calendar', link: '/components/calendar' },
           { text: 'Extended & Rich Suite', link: '/components/extended' },
         ],
