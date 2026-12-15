@@ -79,7 +79,7 @@ export default defineConfig({
           { text: 'Overlays', link: '/react-native/overlays' },
           { text: 'Lists & Grid', link: '/react-native/lists' },
           { text: 'Data Grid and grid JSON', link: '/react-native/data-grid' },
-          { text: 'Rich Text Editor', link: '/react-native/rich-text-editor' },
+          { text: 'Document Editor', link: '/react-native/document-editor' },
         ],
       },
       {

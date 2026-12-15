@@ -2,6 +2,14 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## Unreleased - 0.7.0
+
+### Breaking Changes
+- **Component rename (`RichTextEditor` → `DocumentEditor`):**
+  - `@design7/react` & `@design7/react-native`: renamed `RichTextEditor`, `RichTextEditorProps`, and `RichTextToolbarMode` to `DocumentEditor`, `DocumentEditorProps`, and `DocumentEditorToolbarMode`.
+  - `@design7/angular`: renamed `D7RichTextEditorComponent` (`<d7-rich-text-editor>`) to `D7DocumentEditorComponent` (`<d7-document-editor>`), `RteMentionSuggestion` to `DocumentMentionSuggestion`, and `RteSlashCommand` to `DocumentSlashCommand`.
+- `@design7/react-native`: `DocumentEditor` supports `RichDoc v2` read-only blocks (task lists, toggles, bordered tables, chips, footnotes, table of contents, and annotations summary).
+
 ## Unreleased - 0.6.0
 
 Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angular` 0.3.0 and `@design7/excel-export` 0.4.2, which only picks up the new core. `@design7/themes` 0.5.0 and `@design7/tokens` 0.4.0 are unchanged. `@design7/react-native` 0.1.0 is new and is in alpha. The 0.5.1 fixes ship in this release.
@@ -50,7 +58,7 @@ Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angul
   - Content RichDoc cannot hold yet (tables, images, mentions, unknown tags and styles) is kept as read-only blocks or reported in `warnings`, never dropped silently. Unsafe link addresses are removed.
   - The editing operations of a block editor are exported too, for example `applyTextChange`, `toggleMarkInRuns` and `splitBlockAt`.
 - `@design7/react` and `@design7/angular`: `RichTextEditor` takes and returns RichDoc JSON next to its HTML value (`valueJson`, `defaultValueJson` and `onChangeJson` in React; `valueJson`, `defaultValueJson` and `valueJsonChange` in Angular).
-- `@design7/react-native`: new `RichTextEditor` that edits the same RichDoc block by block, with a toolbar for bold, italic, underline, strike-through, headings, lists, quote and links, undo and redo, and a read-only mode. A document saved on the web opens on the phone and the other way round. See [Rich Text Editor](/react-native/rich-text-editor).
+- `@design7/react-native`: new `RichTextEditor` (renamed `DocumentEditor` in `0.7.0`) that edits the same RichDoc block by block, with a toolbar for bold, italic, underline, strike-through, headings, lists, quote and links, undo and redo, and a read-only mode. A document saved on the web opens on the phone and the other way round. See [Document Editor](/react-native/document-editor).
 
 ### React Native
 - `@design7/react-native` 0.1.0 (alpha, `next` tag): mobile components on the same tokens and `@design7/core` logic as the web packages.

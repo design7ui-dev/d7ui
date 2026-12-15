@@ -32,7 +32,7 @@ Examples and the full input and output tables are on [Chart, Sparkline & Gauge](
 ## Rich Apps
 
 - **`D7SpreadsheetComponent` (`<d7-spreadsheet>`):** Formula-capable spreadsheet on the shared `@design7/core` formula engine (about 100 functions such as `IF`, `SUMIF`, `VLOOKUP`, `XLOOKUP`, `TEXT` and date functions, plus references to other sheets by title), supporting frozen rows/columns, multi-sheet tabs, range selection, and Ctrl/Cmd+Z undo/redo. Set `[toolbar]="true"` for Undo, Redo and number-format buttons that apply to the selected cells, and listen to `(formatChange)` (`{ cells, format }`) to persist them.
-- **`D7RichTextEditorComponent` (`<d7-rich-text-editor>`):** Accessible rich-text HTML editor with full/basic toolbar formatting, `@` mentions, `/` slash commands, link/image popups, tables, and live word/char count.
+- **`D7DocumentEditorComponent` (`<d7-document-editor>`):** Accessible rich-text HTML editor with full/basic toolbar formatting, `@` mentions, `/` slash commands, link/image popups, tables, and live word/char count.
 - **`D7PdfViewerComponent` (`<d7-pdf-viewer>`):** PDF viewer toolbar and viewport with pagination controls, 50%–200% zoom controls, keyboard navigation, and download button.
 - **`D7MarkdownViewerComponent` (`<d7-markdown-viewer>`):** Zero-dependency CommonMark + GFM `.md` document viewer accepting inline `[content]` or `[src]` URL fetching, featuring safe AST rendering, interactive TOC sidebar (`[showToc]`), Preview/Raw toggle (`[showRawToggle]`), clipboard copy (`[showCopy]`), word count badge, and `.md` download (`[allowDownload]`).
 - **`D7DashboardLayoutComponent` (`<d7-dashboard-layout>`):** Responsive 12-column grid composing `<d7-card>` widgets via `[panels]` or projected `<d7-card>` children.

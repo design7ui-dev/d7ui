@@ -64,7 +64,7 @@ To build your own theme from tokens, use `createNativeTheme(tokens)` and pass th
 | [Inputs & Actions](/react-native/inputs) | `FormField`, `TextInput`, `TextArea`, `Checkbox`, `RadioGroup` / `Radio`, `Switch`, `Slider`, `Select`, `ButtonGroup`, `Chip`, `Avatar` |
 | [Overlays](/react-native/overlays) | `Sheet`, `Dialog`, `ConfirmDialog`, `Menu`, `ToastProvider` / `useToast`, `Toast` |
 | [Lists & Grid](/react-native/lists) | `ListItem`, `ListView`, `GridList` (search, sort, quick filters and selection on `@design7/core`, virtualized for 10,000+ rows) |
-| [Data and editing](/react-native/data-grid) | `DataGrid` on the shared grid JSON, and [`RichTextEditor`](/react-native/rich-text-editor) on the shared RichDoc JSON |
+| [Data and editing](/react-native/data-grid) | `DataGrid` on the shared grid JSON, and [`DocumentEditor`](/react-native/document-editor) on the shared RichDoc JSON |
 
 On phones, popovers and menus open as bottom sheets, and there are no tooltips, because touch screens have no hover. Every overlay is modal for screen readers and closes with the platform escape gesture or the Android back button.
 

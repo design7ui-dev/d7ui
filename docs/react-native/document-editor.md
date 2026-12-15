@@ -1,12 +1,12 @@
-# Rich Text Editor
+# Document Editor
 
-One rich-text document format for the web and the phone. The React, Angular and React Native `RichTextEditor` all read and write the same JSON, called a **RichDoc**, so a note written in your mobile app opens in your web app, and the other way round, with no conversion step.
+One rich-text document format for the web and the phone. The React, Angular and React Native `DocumentEditor` all read and write the same JSON, called a **RichDoc**, so a note written in your mobile app opens in your web app, and the other way round, with no conversion step.
 
 ::: warning Alpha
-`RichTextEditor` for React Native ships in `@design7/react-native` `0.1.0-alpha.N` on the `next` tag. The RichDoc functions ship in `@design7/core` 0.6.0.
+`DocumentEditor` for React Native ships in `@design7/react-native` `0.1.0-alpha.N` on the `next` tag. The RichDoc functions ship in `@design7/core` 0.6.0.
 :::
 
-<RnPhone example="rn-rich-text" page="rich-text" title="RichTextEditor on a phone" />
+<RnPhone example="rn-document-editor" page="document-editor" title="DocumentEditor on a phone" />
 
 ## The document format
 
@@ -42,9 +42,9 @@ The prop names follow one pattern everywhere: a JSON value in, a JSON change out
 
 ```tsx
 // React Native
-import { RichTextEditor } from '@design7/react-native';
+import { DocumentEditor } from '@design7/react-native';
 
-<RichTextEditor
+<DocumentEditor
   label="Meeting notes"
   defaultValueJson={saved}
   onChangeJson={(doc) => save(doc)}
@@ -53,14 +53,14 @@ import { RichTextEditor } from '@design7/react-native';
 
 ```tsx
 // React
-import { RichTextEditor } from '@design7/react';
+import { DocumentEditor } from '@design7/react';
 
-<RichTextEditor valueJson={doc} onChangeJson={setDoc} />
+<DocumentEditor valueJson={doc} onChangeJson={setDoc} />
 ```
 
 ```html
 <!-- Angular -->
-<d7-rich-text-editor [(valueJson)]="doc" />
+<d7-document-editor [(valueJson)]="doc" />
 ```
 
 The web editors keep their HTML `value` and `onChange` for existing code. Use either one, not both.
