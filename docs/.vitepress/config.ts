@@ -74,6 +74,8 @@ export default defineConfig({
         text: 'React Native',
         items: [
           { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
+          { text: 'iOS look', link: '/react-native/ios-look' },
+          { text: 'Android look', link: '/react-native/android-look' },
           { text: 'Foundations', link: '/react-native/foundations' },
           { text: 'Inputs & Actions', link: '/react-native/inputs' },
           { text: 'Overlays', link: '/react-native/overlays' },
@@ -122,12 +124,15 @@ export default defineConfig({
           { text: 'Heatmap & Stats', link: '/components/charts/analytics' },
           { text: 'Radar & Waterfall', link: '/components/charts/radar-waterfall' },
           { text: 'Sparkline & Gauge', link: '/components/charts/sparkline-gauge' },
+          { text: 'Specialty, Map & Animation', link: '/components/charts/specialty' },
         ],
       },
       {
         text: 'Rich Apps',
         items: [
           { text: 'Gantt', link: '/components/gantt' },
+          { text: 'Chat & Agent UI', link: '/components/chat' },
+          { text: 'Rich Document Editor', link: '/components/rich-document-editor' },
           { text: 'Scheduler', link: '/components/scheduler' },
           { text: 'Kanban', link: '/components/kanban' },
           { text: 'Comments', link: '/components/comments' },

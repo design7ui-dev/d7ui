@@ -20,7 +20,7 @@ Peer dependencies:
 
 - **`react`:** version 19.
 - **`react-native`:** version 0.79 or later.
-- **`react-native-svg`:** version 15 or later. It is optional and needed only for `Icon`.
+- **`react-native-svg`:** version 15 or later. `Icon` and the document editors draw with it.
 
 With Expo:
 

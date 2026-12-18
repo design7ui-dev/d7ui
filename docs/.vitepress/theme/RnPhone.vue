@@ -9,6 +9,8 @@ const props = defineProps<{
   page: string;
   /** Accessible name of the preview. */
   title: string;
+  /** `ios` or `android` draws the example in that platform look. */
+  look?: 'ios' | 'android';
 }>();
 
 const { isDark } = useData();
@@ -18,7 +20,7 @@ onMounted(() => {
   if (['localhost', '127.0.0.1'].includes(window.location.hostname)) origin.value = 'http://localhost:4016';
 });
 const src = computed(
-  () => `${origin.value}/?embed=1&example=${encodeURIComponent(props.example)}&theme=${isDark.value ? 'dark' : 'light'}`,
+  () => `${origin.value}/?embed=1&example=${encodeURIComponent(props.example)}&theme=${isDark.value ? 'dark' : 'light'}${props.look !== undefined ? `&look=${props.look}` : ''}`,
 );
 const playground = computed(() => `${origin.value}/playground/${props.page}`);
 </script>
