@@ -40,8 +40,10 @@ const points: ChartDatum[] = [
 
 ## Behavior & Layout Notes
 
-- **`radar`**: One spoke per entry in `categories` and one polygon per `series`. Use it to compare profiles across a shared set of dimensions.
+- **`radar` / `radar-area`**: One spoke per entry in `categories` and one polygon per `series` (`radar-area` emphasizes shaded filled hulls).
+- **`radial-bar` / `radial-column` / `nightingale`**: Circular polar progress bars, circular columns, and rose sector plots.
 - **`waterfall`**: Each `data` value is added to the running total, so the first entry acts as the opening balance and later entries are signed deltas. Positive and negative steps are coloured differently.
 - **`scatter`**: Plots `x` against `value` for each datum. Use [`bubble`](/components/charts/analytics) when a third `size` dimension is needed.
+- **`sankey` / `chord`**: Flow diagrams from `sankeyData` (multi-column nodes and ribbon links) and circular `chordData` relationship matrices.
 
 Live demos: [React Radar & Waterfall](https://d7ui.com/playground?doc=chart-radar-waterfall) · [Angular Radar & Waterfall](https://d7ui.com/angular/playground/chart-radar-waterfall)

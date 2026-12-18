@@ -247,15 +247,21 @@ Pattern-masked input supporting `9` / `#` (digits), `A` (letters), `*` (alphanum
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control height scale |
 | `label` / `placeholder` / `helperText` / `error` | `string` | — | Field metadata |
 
-## `FileUpload`
+## `FileUpload` & Attachment Primitives
 
-Drag-and-drop and button file selector reusing `Button`, `Badge`, and `Alert`.
+Drag-and-drop, clipboard-paste, and queued file uploader backed by `@design7/core` `UploadEngine`, composing **`FileDropzone`**, **`UploadProgress`**, **`AttachmentList`**, **`AttachmentThumb`**, and **`AttachmentPreview`**.
+
+Supports both legacy `files` / `onFilesChange` (`UploadedFileItem[]`) mode and queued `AttachmentDoc` mode (`enableQueue`, `uploadAdapter`, `rules`, `variant?: 'list' | 'compact' | 'grid'`), plus Angular equivalents (`<d7-file-upload>`, `<d7-file-dropzone>`, `<d7-upload-progress>`, `<d7-attachment-list>`, `<d7-attachment-thumb>`, `<d7-attachment-preview>`).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `files` | `readonly UploadedFileItem[]` | — | Controlled file list |
+| `files` | `readonly UploadedFileItem[]` | — | Controlled file list (backward-compatible API) |
 | `onFilesChange` | `(files: UploadedFileItem[]) => void` | — | Invoked on add/remove |
-| `accept` | `string` | — | Accepted file types (e.g. `'.csv,.xlsx'`) |
-| `multiple` | `boolean` | `true` | Allow multiple files |
-| `maxSize` | `number` | — | Maximum file size in bytes |
+| `doc` / `onDocChange` | `AttachmentDoc` / `(doc: AttachmentDoc) => void` | — | Shared `AttachmentDoc` JSON v1 controlled state |
+| `uploadAdapter` | `UploadAdapter` | — | Custom XHR/Fetch/Mock/S3-presigned/Chunked adapter |
+| `enableQueue` | `boolean` | `false` | Enables live byte progress, retry/cancel controls, and lightbox preview |
+| `variant` | `'list' \| 'compact' \| 'grid'` | `'list'` | Row list, compact removable pill chips, or thumbnail grid |
+| `accept` / `multiple` / `maxSize` | `string` / `boolean` / `number` | `—` / `true` / `—` | File type, multi-select, and max-byte rules |
 | `label` / `dropzoneText` / `buttonLabel` | `string` | — | Custom labels |
+
+**Standalone Attachment Exports (`@design7/react`):** `useAttachments`, `FileDropzone`, `AttachmentThumb`, `UploadProgress`, `AttachmentList`, `AttachmentPreview`.
