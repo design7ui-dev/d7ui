@@ -1,10 +1,6 @@
-# React Native (Alpha)
+# React Native
 
 `@design7/react-native` brings Design7 UI to iOS and Android apps. It uses the same Light and Dark design tokens as the web packages (`@design7/tokens`), resolved to numbers that React Native styles accept, and the same headless logic (`@design7/core`), so the mobile grid sorts, filters and searches exactly like the web `Grid`.
-
-::: warning Alpha
-The package is published as `0.1.0-alpha.N` on the npm `next` tag until 0.1.0 is declared final. APIs may still change between alpha releases.
-:::
 
 <RnPhone example="rn-showcase" page="overview" title="React Native demo home screen" />
 
@@ -17,19 +13,19 @@ The previews run the real components in your browser through react-native-web. S
 ## Install
 
 ```sh
-npm install @design7/react-native@next
+npm install @design7/react-native
 ```
 
 Peer dependencies:
 
 - **`react`:** version 19.
 - **`react-native`:** version 0.79 or later.
-- **`react-native-svg`:** version 15 or later. It is optional and needed only for `Icon`.
+- **`react-native-svg`:** version 15 or later. `Icon` and the document editors draw with it.
 
 With Expo:
 
 ```sh
-npx expo install @design7/react-native@next react-native-svg
+npx expo install @design7/react-native react-native-svg
 ```
 
 ## Theming
@@ -64,7 +60,7 @@ To build your own theme from tokens, use `createNativeTheme(tokens)` and pass th
 | [Inputs & Actions](/react-native/inputs) | `FormField`, `TextInput`, `TextArea`, `Checkbox`, `RadioGroup` / `Radio`, `Switch`, `Slider`, `Select`, `ButtonGroup`, `Chip`, `Avatar` |
 | [Overlays](/react-native/overlays) | `Sheet`, `Dialog`, `ConfirmDialog`, `Menu`, `ToastProvider` / `useToast`, `Toast` |
 | [Lists & Grid](/react-native/lists) | `ListItem`, `ListView`, `GridList` (search, sort, quick filters and selection on `@design7/core`, virtualized for 10,000+ rows) |
-| [Data and editing](/react-native/data-grid) | `DataGrid` on the shared grid JSON, and [`RichTextEditor`](/react-native/rich-text-editor) on the shared RichDoc JSON |
+| [Data and editing](/react-native/data-grid) | `DataGrid` on the shared grid JSON, and [`DocumentEditor`](/react-native/document-editor) on the shared RichDoc JSON |
 
 On phones, popovers and menus open as bottom sheets, and there are no tooltips, because touch screens have no hover. Every overlay is modal for screen readers and closes with the platform escape gesture or the Android back button.
 
@@ -78,6 +74,6 @@ On phones, popovers and menus open as bottom sheets, and there are no tooltips, 
 
 | Item | Status |
 | --- | --- |
-| Version | `0.1.0-alpha.N` on the `next` tag |
+| Version | `0.1.0` |
 | Platforms | iOS and Android via React Native 0.79+ and Expo |
 | Web | Not a supported target. The playground previews use react-native-web for demonstration only. |

@@ -2,6 +2,42 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## Unreleased - 0.7.0
+
+### Android look for React Native
+- **Android look (`@design7/react-native`):** New `platformTheme="android"` on `ThemeProvider` (also `createAndroidTheme`, `androidLightTheme`, `androidDarkTheme`) restyles the components with tonal colours, pill buttons, outlined fields, a flat top app bar, a bottom bar with a pill, dropdown menus, rounded dialogs and a snackbar. `NavigationBar` gains a `medium` variant and `Card` gains a `variant`. New `Tabs`, `NavigationDrawer`, `NavigationRail`, `AdaptiveScaffold`, `TwoPane`, `windowSizeClass`, `useWindowSizeClass` and `useTwoPane` adapt to the window width in every look. See [Android look](/react-native/android-look).
+- **Design7 look refinements (`@design7/react-native`):** Field and control edges now meet 3:1 contrast, buttons are 40, 48 and 56 points high, grouped lists have a border, the menu has hairlines and a full-width Cancel, and accent-coloured text is darker in dark mode.
+
+### iOS look for React Native
+- **iOS look (`@design7/react-native`):** New `platformTheme="ios"` on `ThemeProvider` (also `createIosTheme`, `iosLightTheme`, `iosDarkTheme`) restyles the components as a mobile iOS-style interface, and adds `NavigationBar`, `TabBar`, `BottomToolbar`, `ToolbarButton`, `ListSection`, `ListRow` (with swipe actions), `Stepper`, `PopUpButton`, `ValuePill`, `SegmentedControl`, `EmptyState`, `ContextMenu`, `DatePicker`, `TimePicker`, `ActivityView`, `FaceIdPrompt`, `ColorPicker`, `FindBar` and `KeyboardToolbar`. `Sheet` gains `confirm`. See [iOS look](/react-native/ios-look).
+
+### Chat & Document Editor
+- **Chat & Agent UI (`@design7/react`, `@design7/angular`, `@design7/react-native`):** Added `Chat`, `ChatProvider`, `useChat` and agent parts (`AgentStatusList`, `AskPrompt`, `PlanTimeline`, `ReasoningBlock`, `TypingIndicator`) on one adapter-driven chat engine. See [Chat & Agent UI](/components/chat).
+- **`RichDocumentEditor` (`@design7/react`, `@design7/angular`, `@design7/react-native`):** Added a rich document editor on the shared `RichDoc` format with edit, suggest and view modes, comments, version history, Ask AI and export. See [Rich Document Editor](/components/rich-document-editor).
+
+### Charts (Canvas 2D, 39 Chart Types & FinancialChart)
+- **HiDPI Canvas 2D & SVG dual renderer (`@design7/core`, `@design7/react`, `@design7/angular`):** Added `renderer: 'auto' | 'canvas' | 'svg'` and `canvasThreshold` (default `2000`) backed by `buildChartScene` + `renderChartSceneToCanvas`, keeping 50k–100k+ point datasets smooth.
+- **39 Chart Types:** Added `step-line`, `range-bar`, `range-area`, `baseline`, `radar-area`, `radial-bar`, `radial-column`, `nightingale`, `cone-funnel`, `pyramid`, `sunburst`, `sankey`, `chord`, `hollow-candlestick`, `hlc`, `high-low`, and `heikin-ashi`.
+- **`FinancialChart` / `<d7-financial-chart>`:** Dedicated Canvas-first financial workbench with timeframe presets, OHLC/Candlestick/Hollow/Heikin-Ashi switching, Linear/Logarithmic price axes, Zoom/Pan, SMA/EMA/Bollinger/VWAP overlays, and RSI/MACD/Stochastic/ATR indicator panes.
+- **Specialty charts (`@design7/react`, `@design7/angular`, `@design7/react-native`):** Added `spike-ring`, `petal`, `radial-tree`, `edge-bundle` and `variable-sunburst` chart types, plus `WorldMap` with bundled country outlines (India drawn with its official boundary). In React Native, `Chart` now covers every chart type, and `WorldMap` is available from `@design7/react-native/world-map`.
+- **Chart entry animation:** New `animationType` (`fade`, `grow`, `zoom`, `draw`), `animationDuration`, `animationStagger` and `animationEasing` props on React and Angular charts; React Native supports type, duration and easing and respects reduced motion.
+- **Angular chart parity:** `<d7-chart>` gains `peakLabels`, `lastValueTag`, `yAxisPosition`, `polarGlow`, `radarBands`, `radarShape`, `categoryIcons`, `barShape`, `barTrack`, `mirrored`, `sankeyColumnLabels`, `sankeyGradient` and a data-point `icon`; `<d7-gauge>` gains the dial styles `knob`, `pointer`, `ticks`, `scaleNumbers`, `gradient`, `fillStyle`, `segmentGap`, `delta`, `stateLabel`, `callout` and `trackWidth`.
+
+### Attachments (`FileUpload` Upgrade & Composable Primitives)
+- **`@design7/core`:** Added `AttachmentDoc` (`d7.attachments` v1), `UploadEngine` (validation, concurrency, pause/resume/cancel/retry, speed & ETA stats), and 5 upload adapters (`createMockUploadAdapter`, `createFetchUploadAdapter`, `createXhrUploadAdapter`, `createChunkedUploadAdapter`, `createS3PresignedAdapter`).
+- **`@design7/react` & `@design7/angular`:** Upgraded `FileUpload` / `<d7-file-upload>` with optional queued upload mode while keeping legacy `files`/`onFilesChange` compatibility, plus exported `FileDropzone`, `AttachmentThumb`, `UploadProgress`, `AttachmentList` (`list | compact | grid`), `AttachmentPreview`, and `useAttachments` (`<d7-*>` equivalents in Angular). Also integrated with `DocumentEditor` (drag/drop/paste image uploads) and `CommentComposer`.
+- **`@design7/react-native`:** Added dependency-free `FilePickerAdapter`, `useAttachments`, `FileDropzone`, `AttachmentThumb`, `UploadProgress`, `AttachmentList`, and bottom-`Sheet` `AttachmentPreview`.
+
+### Comments & Collaboration
+- **`@design7/core`:** Added `CommentDoc` (`d7.comments` v3), V2→V3 migration, `CommentEngine` (optimistic send, retry/discard, offline queue, per-anchor drafts, reactions, delete tombstones, real-time merge/conflict handling, and incremental anchor rebasing + orphan detection), plus in-memory, REST, and BroadcastChannel adapters.
+- **`@design7/react`, `@design7/angular` & `@design7/react-native`:** Added `CommentsProvider` (`D7CommentsService` in Angular), `CommentsPanel`, `CommentThread`, `CommentItem` (`Comment` in RN), `CommentComposer`, `MentionPicker`, `ReactionBar`, and `CommentBadge`, wired into `DocumentEditor` and `Kanban` unread badges.
+
+### Breaking Changes
+- **Component rename (`RichTextEditor` → `DocumentEditor`):**
+  - `@design7/react` & `@design7/react-native`: renamed `RichTextEditor`, `RichTextEditorProps`, and `RichTextToolbarMode` to `DocumentEditor`, `DocumentEditorProps`, and `DocumentEditorToolbarMode`.
+  - `@design7/angular`: renamed `D7RichTextEditorComponent` (`<d7-rich-text-editor>`) to `D7DocumentEditorComponent` (`<d7-document-editor>`), `RteMentionSuggestion` to `DocumentMentionSuggestion`, and `RteSlashCommand` to `DocumentSlashCommand`.
+- `@design7/react-native`: `DocumentEditor` supports `RichDoc v2` read-only blocks (task lists, toggles, bordered tables, chips, footnotes, table of contents, and annotations summary).
+
 ## Unreleased - 0.6.0
 
 Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angular` 0.3.0 and `@design7/excel-export` 0.4.2, which only picks up the new core. `@design7/themes` 0.5.0 and `@design7/tokens` 0.4.0 are unchanged. `@design7/react-native` 0.1.0 is new and is in alpha. The 0.5.1 fixes ship in this release.
@@ -50,7 +86,7 @@ Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angul
   - Content RichDoc cannot hold yet (tables, images, mentions, unknown tags and styles) is kept as read-only blocks or reported in `warnings`, never dropped silently. Unsafe link addresses are removed.
   - The editing operations of a block editor are exported too, for example `applyTextChange`, `toggleMarkInRuns` and `splitBlockAt`.
 - `@design7/react` and `@design7/angular`: `RichTextEditor` takes and returns RichDoc JSON next to its HTML value (`valueJson`, `defaultValueJson` and `onChangeJson` in React; `valueJson`, `defaultValueJson` and `valueJsonChange` in Angular).
-- `@design7/react-native`: new `RichTextEditor` that edits the same RichDoc block by block, with a toolbar for bold, italic, underline, strike-through, headings, lists, quote and links, undo and redo, and a read-only mode. A document saved on the web opens on the phone and the other way round. See [Rich Text Editor](/react-native/rich-text-editor).
+- `@design7/react-native`: new `RichTextEditor` (renamed `DocumentEditor` in `0.7.0`) that edits the same RichDoc block by block, with a toolbar for bold, italic, underline, strike-through, headings, lists, quote and links, undo and redo, and a read-only mode. A document saved on the web opens on the phone and the other way round. See [Document Editor](/react-native/document-editor).
 
 ### React Native
 - `@design7/react-native` 0.1.0 (alpha, `next` tag): mobile components on the same tokens and `@design7/core` logic as the web packages.

@@ -6,9 +6,9 @@
   "description": "Public documentation, changelog, and issue tracker for Design7 UI.",
   "scripts": {
     "docs:suites": "node scripts/suite-versions-page.mjs",
-    "docs:dev": "node scripts/suite-versions-page.mjs && vitepress dev docs",
+    "docs:dev": "node scripts/suite-versions-page.mjs && vitepress dev docs --port 4013 --strictPort",
     "docs:build": "node scripts/suite-versions-page.mjs && vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs --port 4017"
   },
   "devDependencies": {
     "vitepress": "^1.6.3"

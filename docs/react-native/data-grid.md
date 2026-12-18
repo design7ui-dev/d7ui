@@ -64,4 +64,4 @@ import { DataGrid } from '@design7/react-native';
 - Tap an editable cell to edit it. Text that does not fit the column type (for example letters in a number column) is rejected and the old value stays.
 - Group headers collapse on tap. Set `groupable` to add a **Group by** picker.
 
-`DataGrid` is part of the React Native alpha.
+`DataGrid` ships in `@design7/react-native` `0.1.0`.

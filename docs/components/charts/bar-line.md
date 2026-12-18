@@ -74,8 +74,9 @@ Largest-Triangle-Three-Buckets (`downsampleThreshold`) keeps SVG DOM nodes light
 
 | Prop / Input | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `'bar' \| 'line'` | `'bar'` | Vertical categorical bars or multi-point trend lines |
+| `type` | `'bar' \| 'line' \| 'step-line' \| 'range-bar' \| 'baseline'` | `'bar'` | Vertical categorical bars, trend lines, explicit step lines, min/max range bars, or zero/threshold baseline fills |
 | `curve` | `'linear' \| 'smooth' \| 'step'` | `'linear'` | Straight segments, Fritsch-Carlson monotone splines, or step transitions |
+| `renderer` | `'auto' \| 'canvas' \| 'svg'` | `'auto'` | Renders onto HiDPI Canvas 2D when data points exceed `canvasThreshold` or when `'canvas'` is selected |
 | `stacked` / `stackMode` | `boolean` / `'normal' \| 'percent'` | `false` / `'normal'` | Grouped, stacked totals, or 100% normalized series bars |
 | `downsampleThreshold` | `number` | `undefined` | Applies `@design7/core` `downsampleLTTB` when single-series points exceed N |
 | `annotations` | `ChartAnnotation[]` | `undefined` | Horizontal threshold bands/lines (`axis: 'y'`) and vertical markers (`axis: 'x'`) |
