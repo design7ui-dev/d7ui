@@ -32,7 +32,7 @@ Accessible React components built on top of `@design7/core` and styled via `@des
 - **Form Inputs:** `Form`, `useFormContext`, `TextBox`, `MaskedTextBox`, `TextArea`, `NumericTextBox`, `Rating`, `ColorPicker`, `OtpInput`, `DocumentEditor`, `Checkbox`, `RadioButton`, `RadioGroup`, `Switch`, `Slider`, `FileUpload`
 - **Dropdowns:** `DropdownList`, `ComboBox`, `AutoComplete`, `MultiSelect`, `TreeSelect`
 - **Pickers & Overlays:** `Calendar`, `DatePicker`, `DateRangePicker`, `TimePicker`, `DateTimePicker`, `Scheduler`, `PdfViewer`, `MarkdownViewer`, `Dialog`, `ConfirmDialog`, `Sheet`, `Tabs`, `Menu`, `Sidebar`, `Tooltip`, `Popover`
-- **Icons:** 55 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
+- **Icons:** 62 tree-shakeable SVG icons (`PlusIcon`, `SearchIcon`, `FilterIcon`, `CalendarIcon`, `ClockIcon`, `MenuIcon`, `BoldIcon`, `ItalicIcon`, `UnderlineIcon`, `StrikethroughIcon`, `CodeIcon`, `CodeBlockIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `QuoteIcon`, `DividerIcon`, `LinkIcon`, `AlignLeftIcon`, `AlignCenterIcon`, `AlignRightIcon`, `ClearFormatIcon`, `CopyIcon`, `DownloadIcon`, `SparklesIcon`, `CommentIcon`, `PaperclipIcon`, `ChecklistIcon`, etc.)
 
 ## `@design7/themes`
 
