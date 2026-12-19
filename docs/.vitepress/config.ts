@@ -117,6 +117,7 @@ export default defineConfig({
         text: 'Charts',
         items: [
           { text: 'Charts Overview', link: '/components/chart' },
+          { text: 'All Chart Guides', link: '/components/charts/' },
           { text: 'Bar & Line', link: '/components/charts/bar-line' },
           { text: 'Area & Combo', link: '/components/charts/area-combo' },
           { text: 'Pie & Funnel', link: '/components/charts/pie-funnel' },
