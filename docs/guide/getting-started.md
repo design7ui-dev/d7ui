@@ -5,7 +5,7 @@ Design7 UI is a strict TypeScript Data Grid and accessible UI component suite wi
 ## Requirements
 
 - **React:** `18.0.0` or higher (`react` and `react-dom` peer dependencies for `@design7/react`)
-- **Angular:** `17.1.0` or higher (supports both standalone components and `NgModule`, see [Angular Getting Started](/angular/getting-started))
+- **Angular:** `19.0.0` or higher (tested on 19.2) (supports both standalone components and `NgModule`, see [Angular Getting Started](/angular/getting-started))
 - **TypeScript:** `5.x` recommended (ships full `.d.ts` declarations)
 
 ## Installation

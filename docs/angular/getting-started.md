@@ -1,6 +1,6 @@
 # Angular Getting Started (Alpha)
 
-`@design7/angular` provides zero-dependency Angular (`17.1+`) components powered by `@design7/core` and styled with `@design7/themes`.
+`@design7/angular` provides zero-dependency Angular (`19+`) components powered by `@design7/core` and styled with `@design7/themes`.
 
 > **Alpha status:** Introduced in `0.5.0`. Core inputs, dropdowns, pickers, dialog, and `<d7-grid>` are available; APIs may evolve before `1.0.0`.
 

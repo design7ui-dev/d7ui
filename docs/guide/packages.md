@@ -6,7 +6,7 @@ Design7 UI is split into five focused, zero-dependency packages so you only inst
 | --- | --- | --- |
 | `@design7/core` | Headless grid state, pure reducers, data pipeline, persistence, CSV export | None |
 | `@design7/react` | `<Grid>`, inputs, dropdowns, overlays, layout primitives, SVG icons | `react >= 18`, `react-dom >= 18`, `@design7/core` |
-| `@design7/angular` | *(Alpha, from `0.1.0`)* Standalone Angular (`17.1+`) `<d7-grid>`, inputs, dropdown, calendar, picker, dialog | `@angular/core >= 17.1`, `@angular/common >= 17.1`, `@angular/forms >= 17.1`, `@design7/core` |
+| `@design7/angular` | *(Alpha, from `0.1.0`)* Standalone Angular (`19+`) `<d7-grid>`, inputs, dropdown, calendar, picker, dialog | `@angular/core >= 19`, `@angular/common >= 19`, `@angular/forms >= 19`, `@design7/core` |
 | `@design7/themes` | Plain CSS custom-property stylesheets (`light.css`, `dark.css`, `base.css`) | None (pure CSS) |
 | `@design7/excel-export` | Pure TypeScript OpenXML (`.xlsx`) workbook builder & browser downloader | `@design7/core` |
 | `@design7/tokens` | Canonical Light and Dark design tokens (colour, typography, spacing, radius, elevation) as typed TypeScript objects (from `0.4.0`) | None |
