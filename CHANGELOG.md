@@ -2,6 +2,55 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.8.0` — 2026-12-19
+
+Published versions: `@design7/angular` 0.5.0, `@design7/core` 0.8.0, `@design7/excel-export` 0.4.4, `@design7/react` 0.8.0, `@design7/react-native` 0.3.0, `@design7/themes` 0.7.0, `@design7/tokens` 0.4.0.
+Unchanged since 0.7.0: `@design7/tokens`.
+
+### `@design7/angular` 0.5.0
+
+#### Minor changes
+
+- - feat(angular): add group footer rows and a jump-to-page box to the grid (2be7665)
+  - fix(angular): render sidebar badges as styled badge pills with an optional variant (a4ebb75)
+  - feat(angular): add D7MegaMenuComponent and use it in the Angular demo header (f8a9a71)
+
+#### Patch changes
+
+### `@design7/core` 0.8.0
+
+#### Minor changes
+
+- - feat(react): use MegaMenu in the demo header; four-column panel, hover click pins, stays in window (ffeb134)
+  - feat(core): MegaMenu model, open/close state machine, safe-triangle and keyboard helpers (3a0876b)
+
+### `@design7/react` 0.8.0
+
+#### Minor changes
+
+- - feat(react): add MoreIcon and list all 62 icons in the gallery (9a91996)
+  - feat(react): use MegaMenu in the demo header; four-column panel, hover click pins, stays in window (ffeb134)
+  - feat(react): MegaMenu component with hover, click and keyboard disclosure and a narrow-screen drawer (b6b3878)
+
+#### Patch changes
+
+### `@design7/react-native` 0.3.0
+
+#### Minor changes
+
+- - feat(react-native): add the radar-area chart type (9984e88)
+
+#### Patch changes
+
+### `@design7/themes` 0.7.0
+
+#### Minor changes
+
+- - fix(themes): MegaMenu chevron toggle meets the 24 px touch target size (8c70d52)
+  - fix(themes): active chart range preset uses the accent text token for dark-mode contrast (0d602e9)
+  - feat(react): use MegaMenu in the demo header; four-column panel, hover click pins, stays in window (ffeb134)
+  - feat(react): MegaMenu component with hover, click and keyboard disclosure and a narrow-screen drawer (b6b3878)
+
 ## `0.7.0` — 2026-12-19
 
 Packages in this suite: `@design7/core` 0.7.0, `@design7/react` 0.7.0, `@design7/angular` 0.4.0, `@design7/themes` 0.6.0, `@design7/excel-export` 0.4.3, `@design7/react-native` 0.2.0 and `@design7/tokens` 0.4.0 (unchanged). Packages release independently, so each package keeps its own version.
