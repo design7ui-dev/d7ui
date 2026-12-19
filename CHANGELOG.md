@@ -2,6 +2,72 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.9.0` — 2026-12-19
+
+Published versions: `@design7/angular` 0.6.0, `@design7/core` 0.9.0, `@design7/excel-export` 0.4.5, `@design7/react` 0.9.0, `@design7/react-native` 0.4.0, `@design7/themes` 0.8.0, `@design7/tokens` 0.5.0.
+
+### `@design7/angular` 0.6.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(icons): named icon sizes, weight prop and icon design tokens (993658d)
+  - feat(icons): show component and chart icons in menus, sidebars, cards and page headers (debf53f)
+  - feat(icons): redraw the 62 icons on the 24 grid with size-based stroke (9b7d8f0)
+
+#### Patch changes
+
+### `@design7/core` 0.9.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(demo): MegaMenu page in the React demo; fix Date Time Picker and Time Picker icons (a0b1fec)
+  - feat(icons): named icon sizes, weight prop and icon design tokens (993658d)
+  - feat(icons): show component and chart icons in menus, sidebars, cards and page headers (debf53f)
+  - feat(icons): chart icons for all 40 chart pages (79fb092)
+  - feat(icons): component icons for Charts, KPI and Rich Apps (d5c4196)
+  - feat(icons): component icons for Overlays & Feedback and Layout & Display (c60abb1)
+  - feat(icons): component icons for Dropdowns, Date & Time, Navigation and Data Grid (0e7315a)
+  - feat(icons): component icons for Buttons & Actions and Form Inputs (66c3b94)
+  - feat(icons): redraw the 62 icons on the 24 grid with size-based stroke (9b7d8f0)
+
+### `@design7/react` 0.9.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(icons): named icon sizes, weight prop and icon design tokens (993658d)
+  - feat(icons): show component and chart icons in menus, sidebars, cards and page headers (debf53f)
+  - feat(icons): redraw the 62 icons on the 24 grid with size-based stroke (9b7d8f0)
+
+#### Patch changes
+
+### `@design7/react-native` 0.4.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(demo): MegaMenu page in the React demo; fix Date Time Picker and Time Picker icons (a0b1fec)
+  - feat(icons): named icon sizes, weight prop and icon design tokens (993658d)
+  - feat(icons): redraw the 62 icons on the 24 grid with size-based stroke (9b7d8f0)
+
+#### Patch changes
+
+### `@design7/themes` 0.8.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(icons): show component and chart icons in menus, sidebars, cards and page headers (debf53f)
+
+### `@design7/tokens` 0.5.0
+
+#### Minor changes
+
+- - feat(icons): animated status icons in React, Angular and React Native (34290c5)
+  - feat(icons): named icon sizes, weight prop and icon design tokens (993658d)
+
 ## `0.8.0` — 2026-12-19
 
 Published versions: `@design7/angular` 0.5.0, `@design7/core` 0.8.0, `@design7/excel-export` 0.4.4, `@design7/react` 0.8.0, `@design7/react-native` 0.3.0, `@design7/themes` 0.7.0, `@design7/tokens` 0.4.0.
