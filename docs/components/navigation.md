@@ -44,7 +44,7 @@ const items: MegaMenuItem[] = [
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `items` | `readonly MegaMenuItem[]` | **required** | `{ key, label, href?, columns, footer? }`; a column is `{ title, links }`; a link is `{ key, path, title, summary?, badge?, external?, fullLoad? }` |
+| `items` | `readonly MegaMenuItem[]` | **required** | `{ key, label, href?, columns, footer? }`; a column is `{ title, links }`; a link is `{ key, path, title, summary?, icon?, badge?, external?, fullLoad? }` |
 | `activeKey` | `string` | — | Item that holds the current page (`aria-current`, active style) |
 | `onNavigate` | `(path, link) => void` | — | Handle in-app links without a page load (Angular: `interceptNavigation` + `navigate` output) |
 | `trigger` | `'hover' \| 'click'` | `'hover'` | How panels open |

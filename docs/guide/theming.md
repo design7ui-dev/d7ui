@@ -79,6 +79,21 @@ import { darkTokens, formatThemeCss, lightTokens, tokensToCssVariables } from '@
 | `--d7-radius-md` | `8px` | Medium corner radius (cards, dialogs) |
 | `--d7-radius-lg` | `12px` | Large corner radius (shells, grid wrappers) |
 
+### Icons and motion
+
+| Token | Default | Purpose |
+| --- | --- | --- |
+| `--d7-icon-size-xs` / `-sm` / `-md` / `-lg` | `12px` / `16px` / `20px` / `24px` | Named icon sizes |
+| `--d7-icon-stroke-small` | `1.5px` | Regular stroke at 16 px and below |
+| `--d7-icon-stroke-large` | `2px` | Regular stroke at 24 px and above |
+| `--d7-icon-stroke-bold-extra` | `0.5px` | Extra stroke of the bold weight |
+| `--d7-motion-draw` | `400ms` | Draw-in of a status icon ring, check or cross |
+| `--d7-motion-spin` | `800ms` | One turn of the loading spinner |
+| `--d7-motion-pulse` | `1200ms` | Warning and info pulse |
+| `--d7-motion-shake` | `450ms` | Failed icon shake |
+| `--d7-motion-dots` | `900ms` | One cycle of the dot animations |
+| `--d7-motion-sync` | `1200ms` | One turn of syncing, one bob of saving |
+
 ### Colors (Light & Dark Defaults)
 
 | Token | Light | Dark |
