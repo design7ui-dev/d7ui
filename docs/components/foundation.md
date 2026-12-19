@@ -33,7 +33,7 @@ import { Card, LayoutGrid, Stack } from '@design7/react';
 
 ## Built-in SVG Icons
 
-55 stroke SVG icons drawn on a 16×16 grid (1.6 stroke, round caps) are exported from `@design7/react` (and rendered via `<d7-icon name="..." />` in `@design7/angular`), each accepting `IconProps` (`size?`, `className?`):
+62 stroke SVG icons drawn on a 24×24 grid (round caps; the stroke follows the size, 1.5 px at 16 px and 2 px at 24 px) are exported from `@design7/react` (and rendered via `<d7-icon name="..." />` in `@design7/angular`), each accepting `IconProps` (`size?`, `className?`):
 
 `AlertTriangleIcon`, `AlignCenterIcon`, `AlignLeftIcon`, `AlignRightIcon`, `ArrowDownIcon`, `ArrowUpIcon`, `AtIcon`, `BoldIcon`, `CalendarIcon`, `CheckCircleIcon`, `CheckIcon`, `ChecklistIcon`, `ChevronDownIcon`, `ChevronLeftIcon`, `ChevronRightIcon`, `ChevronsLeftIcon`, `ChevronsRightIcon`, `ClearFormatIcon`, `ClockIcon`, `CloseIcon`, `CodeBlockIcon`, `CodeIcon`, `ColumnsIcon`, `CommentIcon`, `CopyIcon`, `DividerIcon`, `DownloadIcon`, `DragHandleIcon`, `EyeIcon`, `EyeOffIcon`, `FilterIcon`, `GripIcon`, `ImageIcon`, `InfoIcon`, `ItalicIcon`, `LinkIcon`, `ListBulletedIcon`, `ListNumberedIcon`, `MenuIcon`, `MinusIcon`, `MoonIcon`, `PaperclipIcon`, `PlusIcon`, `QuoteIcon`, `RedoIcon`, `SearchIcon`, `SortAscIcon`, `SortDescIcon`, `SortNeutralIcon`, `SparklesIcon`, `StrikethroughIcon`, `SunIcon`, `TableIcon`, `UnderlineIcon`, `UndoIcon`.
 
