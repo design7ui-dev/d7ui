@@ -93,6 +93,15 @@ import { darkTokens, formatThemeCss, lightTokens, tokensToCssVariables } from '@
 | `--d7-motion-shake` | `450ms` | Failed icon shake |
 | `--d7-motion-dots` | `900ms` | One cycle of the dot animations |
 | `--d7-motion-sync` | `1200ms` | One turn of syncing, one bob of saving |
+| `--d7-duration-fast` | `100ms` | Hover and colour changes |
+| `--d7-duration-base` | `200ms` | Most enter and exit motion (dialog, toast, popover, accordion) |
+| `--d7-duration-slow` | `300ms` | Large surfaces such as the sheet |
+| `--d7-duration-max` | `500ms` | Ceiling for UI feedback |
+| `--d7-ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Changes that stay in place |
+| `--d7-ease-enter` | `cubic-bezier(0, 0, 0.2, 1)` | Things appearing: fast start, soft stop |
+| `--d7-ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | Things leaving |
+
+When the system asks for reduced motion, the four `--d7-duration-*` tokens drop to near zero, so dialogs, sheets, toasts, popovers, menus and the accordion jump to their end state instead of moving. Use the scale in your own CSS (`transition: opacity var(--d7-duration-base) var(--d7-ease-standard)`) and your components follow the same rule.
 
 ### Colors (Light & Dark Defaults)
 
