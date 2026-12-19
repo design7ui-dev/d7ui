@@ -12,7 +12,7 @@ Every Design7 icon follows one specification, so icons from `@design7/core` look
 | Style | Outline only: `fill="none"`, `stroke="currentColor"`, round line caps and round line joins |
 | Stroke | One stroke weight per icon; the weight comes from the size tokens below, never from the drawing |
 | Snapping | Every vertex, centre, radius and edge sits on a 0.5 unit step |
-| Fills | Only small dots (radius at most 1.25) may be filled |
+| Fills | Only small dots (radius at most 1.5) may be filled |
 | Elements | `path`, `rect` and `circle` only |
 
 Keylines for the basic shapes: circle 20, square 18, wide rectangle 20 × 16, tall rectangle 16 × 20.
