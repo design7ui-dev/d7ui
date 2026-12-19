@@ -14,6 +14,47 @@ Dropdown action menu (`role="menu"`) with keyboard arrow navigation, nested sub-
 | `placement` | `'bottom-start' \| 'bottom-end'` | `'bottom-start'` | Popup alignment |
 
 
+## `MegaMenu`
+
+Site navigation bar whose top-level items open panels of grouped links. Available in `@design7/react` (`MegaMenu`) and `@design7/angular` (`<d7-mega-menu>`); the menu model and the keyboard and focus rules live in `@design7/core`, so both behave the same.
+
+- **Disclosure pattern, not `role="menubar"`:** each top-level item is a button with `aria-expanded` that controls its panel; panels are plain lists of links, so Tab moves through them in reading order. `Escape` closes a panel and returns focus to its button; `ArrowLeft` and `ArrowRight` move between top-level items.
+- **Hover and click:** by default a panel opens after a short hover delay (and at once when moving from one open panel to the next), and always on click or `Enter` / `Space`. Set `trigger="click"` for touch-first sites.
+- **Narrow screens:** below `collapseBelow` (900 px) the bar becomes a **Menu** button that opens a drawer with one accordion section per item.
+- **Routing:** links are real `<a href>` elements. Pass `onNavigate` (React) or listen to `navigate` with `interceptNavigation` (Angular) to route inside your app without a page load; modified clicks and external links always use the browser.
+
+```tsx
+import { MegaMenu, type MegaMenuItem } from '@design7/react';
+
+const items: MegaMenuItem[] = [
+  {
+    key: 'components',
+    label: 'Components',
+    columns: [
+      { title: 'Data', links: [{ key: 'grid', path: '/components/grid', title: 'Data Grid', summary: 'Sort, filter, group' }] },
+      { title: 'Forms', links: [{ key: 'inputs', path: '/components/inputs', title: 'Inputs', badge: 'New' }] },
+    ],
+    footer: [{ key: 'all', path: '/components', title: 'All components' }],
+  },
+  { key: 'docs', label: 'Docs', href: '/docs', columns: [] },
+];
+
+<MegaMenu items={items} activeKey="components" onNavigate={(path) => router.push(path)} />;
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `readonly MegaMenuItem[]` | **required** | `{ key, label, href?, columns, footer? }`; a column is `{ title, links }`; a link is `{ key, path, title, summary?, badge?, external?, fullLoad? }` |
+| `activeKey` | `string` | — | Item that holds the current page (`aria-current`, active style) |
+| `onNavigate` | `(path, link) => void` | — | Handle in-app links without a page load (Angular: `interceptNavigation` + `navigate` output) |
+| `trigger` | `'hover' \| 'click'` | `'hover'` | How panels open |
+| `openDelay` / `closeDelay` / `skipDelay` | `number` (ms) | `200` / `300` / `300` | Hover timing |
+| `collapseBelow` | `number` (px) | `900` | Width below which the bar becomes a drawer |
+| `aria-label` | `string` | `'Main'` | Name of the navigation landmark |
+| `menuLabel` | `string` | `'Menu'` | Label of the drawer button |
+| `className` | `string` | — | Extra class on the root |
+
+
 ## `Tabs`
 
 WAI-ARIA tablist supporting `'line'` and `'pills'` styles and keyboard arrow navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`).
