@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased - 0.7.0
+## `0.7.0` — 2026-12-19
+
+Packages in this suite: `@design7/core` 0.7.0, `@design7/react` 0.7.0, `@design7/angular` 0.4.0, `@design7/themes` 0.6.0, `@design7/excel-export` 0.4.3, `@design7/react-native` 0.2.0 and `@design7/tokens` 0.4.0 (unchanged). Packages release independently, so each package keeps its own version.
 
 ### Android look for React Native
 - **Android look (`@design7/react-native`):** New `platformTheme="android"` on `ThemeProvider` (also `createAndroidTheme`, `androidLightTheme`, `androidDarkTheme`) restyles the components with tonal colours, pill buttons, outlined fields, a flat top app bar, a bottom bar with a pill, dropdown menus, rounded dialogs and a snackbar. `NavigationBar` gains a `medium` variant and `Card` gains a `variant`. New `Tabs`, `NavigationDrawer`, `NavigationRail`, `AdaptiveScaffold`, `TwoPane`, `windowSizeClass`, `useWindowSizeClass` and `useTwoPane` adapt to the window width in every look. See [Android look](/react-native/android-look).
@@ -36,7 +38,7 @@
   - `@design7/angular`: renamed `D7RichTextEditorComponent` (`<d7-rich-text-editor>`) to `D7DocumentEditorComponent` (`<d7-document-editor>`), `RteMentionSuggestion` to `DocumentMentionSuggestion`, and `RteSlashCommand` to `DocumentSlashCommand`.
 - `@design7/react-native`: `DocumentEditor` supports `RichDoc v2` read-only blocks (task lists, toggles, bordered tables, chips, footnotes, table of contents, and annotations summary).
 
-## Unreleased - 0.6.0
+## `0.6.0` — 2026-12-15
 
 Planned versions: `@design7/core` 0.6.0, `@design7/react` 0.6.0, `@design7/angular` 0.3.0 and `@design7/excel-export` 0.4.2, which only picks up the new core. `@design7/themes` 0.5.0 and `@design7/tokens` 0.4.0 are unchanged. `@design7/react-native` 0.1.0 is new and is in alpha. The 0.5.1 fixes ship in this release.
 
