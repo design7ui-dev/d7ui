@@ -103,6 +103,7 @@ export default defineConfig({
           { text: 'Packages Overview', link: '/guide/packages' },
           { text: 'Suite Releases', link: '/guide/suite-versions' },
           { text: 'Theming & CSS Tokens', link: '/guide/theming' },
+          { text: 'Icon Specification', link: '/guide/icons' },
           { text: 'Accessibility', link: '/guide/accessibility' },
         ],
       },
