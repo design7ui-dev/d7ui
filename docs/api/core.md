@@ -282,3 +282,12 @@ const load = computeProjectLoad(planned, { assignments, resources, calendar, buc
 - **`CommentEngine`**: Optimistic send, retry/discard offline queue, per-anchor drafts (`anchorDraftKey`), reaction toggles, delete tombstones, real-time merge/conflict handling, incremental text-anchor rebasing + orphan detection (`rebaseAnchorsOnTextChange`), and mention ranking (`rankMentionCandidates`).
 - **Adapters**: `createInMemoryCommentAdapter`, `createRestCommentAdapter`, `createBroadcastCommentAdapter`.
 
+
+## Navigation Tree & Motion (`0.10.0`)
+
+- **`NavNode`**: One plain-data shape for navigation: `id`, `label`, `icon`, `badge`, `href`, `description`, `disabled` and `children`. The Sidebar, mega menu, admin layout and mobile drill-down menus read the same tree.
+- **Reading the tree**: `navDepth`, `flattenNav`, `navLeaves`, `findNavPath` (also the breadcrumb trail), `findNavPathByHref` (exact match first, then the longest parent path, so `/orders/42` keeps Orders active) and `navAncestorIds` (the groups to keep open).
+- **Shaping the tree**: `pruneNav` drops nodes you do not want and the groups they leave empty, `filterNav` searches labels and descriptions and keeps the parents of each hit.
+- **Narrow screens**: `navDrillView(nodes, trail)` returns the items to list, the header title and whether a back button is needed.
+- **Mega menu**: `navToMegaMenu` and `megaMenuToNav` convert between the tree and `MegaMenuItem[]`.
+- **`MOTION_DURATIONS` and `MOTION_EASINGS`**: The duration scale (100, 200, 300, 500 ms) and the standard, enter and exit curves behind the `--d7-duration-*` and `--d7-ease-*` tokens.
