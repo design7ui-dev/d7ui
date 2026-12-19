@@ -12,7 +12,7 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/brand/favicon.png' }],
     // Google Tag Manager: production hostname only (no localhost, LAN or preview hosts).
     [
       'script',
@@ -22,8 +22,8 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/favicon.svg',
-    siteTitle: 'Design7 UI',
+    logo: { light: '/brand/logo.svg', dark: '/brand/logo-white.svg', alt: 'Design7' },
+    siteTitle: 'UI',
     search: {
       provider: 'local',
     },
