@@ -99,15 +99,16 @@ function Orders() {
 }
 ```
 
-## Master-Detail, Row Reorder & Context Menu
+## Master-Detail, Row Reorder, Row Pinning & Context Menu
 
 - **Master-detail:** Provide `detailTemplate={(row) => <DetailPanel row={row} />}` (and optional `onDetailExpand`).
-- **Row reorder:** Set `showRowDrag` and handle `onRowReorder={(from, to) => ...}`.
+- **Row reorder:** Set `showRowDrag` and handle `onRowReorder={(from, to) => ...}` (Angular `<d7-grid [showRowDrag]="true" (rowReorder)="..." />` also supports keyboard `Alt + ArrowUp` / `Alt + ArrowDown` on the drag handle).
+- **Row pinning (top & bottom, `@design7/angular`):** Pass `[pinnedTopRows]` and `[pinnedBottomRows]` to `<d7-grid>` to keep target, alert, or summary rows sticky at the top and bottom edges of the scroll container independently of paging and sorting.
 - **Context menu:** Pass `contextMenuItems` (`{ key, label, icon?, disabled?, divider? }`) and `onContextMenuAction`.
 
-## Virtualization (100,000+ Rows)
+## Virtual Grid (Virtualization for 100,000+ Rows)
 
-For large datasets or wide tables, enable `virtualizeRows` and/or `virtualizeColumns` with an explicit `height` and fixed `rowHeight`:
+For large datasets or wide tables, **Virtual Grid** (`<Grid virtualizeRows />` / `<d7-grid [virtualizeRows]="true">`) windows rows and columns with an explicit `height` and fixed `rowHeight`:
 
 ```tsx
 <Grid

@@ -2,10 +2,6 @@
 
 A full-featured document editor for long-form writing, built on the shared `RichDoc` JSON format, so the same document can be edited in React, Angular and React Native. It has three modes (**edit**, **suggest** and **view**), margin comment threads, tracked suggestions, version history with a compare view, `@` mentions, image upload, an Ask AI prompt that works with any provider through an adapter, and Markdown or HTML export. `value` is controlled: the editor reports each edit through `onChange` and you store the new document.
 
-::: warning Beta
-The Rich Document Editor is in beta. Its API and behaviour may still change while we finish device and screen reader checks.
-:::
-
 ## Example
 
 ::: code-group

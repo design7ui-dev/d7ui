@@ -45,3 +45,22 @@ import { Button, PlusIcon } from '@design7/react';
 - **`Chip`:** Compact pill (`label`, `variant?: 'neutral' | 'info' | 'success' | 'warning' | 'danger'`, `size?: 'sm' | 'md'`, `icon?`, `selected?`, `onClick?`, `onRemove?`, `disabled?`).
 - **`ChipList`:** Wrapping list (`items: ChipItem[]`, `selectedKeys?`, `onSelect?`, `onRemove?`, `size?`).
 
+## `SelectButton`
+
+Segmented single-choice (`role="radiogroup"`) or multiple-choice toggle button bar (`<SelectButton>` in `@design7/react`, `<d7-select-button>` in `@design7/angular`) supporting icons, `iconOnly`, `sm`/`md`/`lg` sizes, `fullWidth`, `label`, `helperText`, `error`, and `required`.
+
+```tsx
+import { SelectButton } from '@design7/react';
+
+<SelectButton
+  label="Range"
+  options={[
+    { value: 'day', label: 'Day' },
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+  ]}
+  value={range}
+  onChange={setRange}
+/>
+```
+

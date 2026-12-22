@@ -2,7 +2,7 @@
 
 ## `Dialog`
 
-Accessible modal dialog rendered in a portal with focus capture/restoration, backdrop click, and `Escape` handling.
+Accessible modal dialog rendered in a portal with focus capture/restoration, backdrop click, exit motion (`prefers-reduced-motion` aware), and stacked `Escape` handling.
 
 ```tsx
 import { Button, Dialog } from '@design7/react';
@@ -51,10 +51,11 @@ Slide-in drawer/sheet anchored to the left, right, or bottom viewport edge with 
 | `closeOnBackdrop` / `closeOnEscape` | `boolean` | `true` | Dismiss behavior |
 
 
-## `Tooltip`, `Popover` & `ConfirmDialog`
+## `Tooltip`, `Popover`, `Popconfirm` & `ConfirmDialog`
 
-- **`Tooltip`:** Hover/focus or always-visible hint (`content`, `placement?: 'top' | 'bottom' | 'left' | 'right'`, `open?`, `defaultOpen?`, `disabled?`, `children`).
-- **`Popover`:** Portaled or inline-anchored directional overlay (`content`, `title?`, `placement?: 'top' | 'right' | 'bottom' | 'left'`, `label?`, `triggerVariant?`, `triggerSize?`, `renderTrigger?`, `open?`, `defaultOpen?`, `inline?`, `onOpenChange?`).
+- **`Tooltip`:** Hover/focus or always-visible hint (`content`, `placement?: 'top' | 'bottom' | 'left' | 'right'`, `open?`, `defaultOpen?`, `disabled?`, `children`) with `Escape` dismissal (Angular) and fade exit transition.
+- **`Popover`:** Portaled or inline-anchored directional overlay (`content`, `title?`, `placement?: 'top' | 'right' | 'bottom' | 'left'`, `panelWidth?`, `label?`, `triggerVariant?`, `triggerSize?`, `renderTrigger?`, `open?`, `defaultOpen?`, `inline?`, `onOpenChange?`) with stacked `Escape` handling and trigger focus return.
+- **`Popconfirm`:** Confirmation popover anchored to a trigger (`title`, `description?`, `tone?: 'default' | 'danger'`, `confirmLabel?`, `cancelLabel?`, `loading?`, `placement?`, `open?`, `defaultOpen?`, `onConfirm?`, `onCancel?`, `onOpenChange?`), moving initial focus to Cancel.
 - **`ConfirmDialog`:** Confirmation modal composing `Dialog` + `Button` (`open`, `onConfirm`, `onCancel`, `title?`, `message`, `confirmLabel?`, `cancelLabel?`, `confirmVariant?: 'primary' | 'danger'`, `loading?`, `size?`, `inline?`).
 
 ## `Alert`

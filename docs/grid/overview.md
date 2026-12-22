@@ -70,6 +70,7 @@ export function OrdersGrid({ orders }: { orders: Order[] }) {
 | `colOverscan` | `number` | `2` | Extra columns rendered left and right of viewport |
 | `height` | `number \| string` | — | Scroll viewport height (recommended with virtualization/sticky headers) |
 | `exportFileName` | `string` | `'design7-grid-export.csv'` | Default CSV download filename |
+| `exportGrouped` | `boolean` | `false` | Keep the grouping in the CSV: a line per group with its label, count and aggregates, then its rows (collapsed groups are exported in full) |
 | `onExportCsv` | `(csv: string, scope: 'view' \| 'all') => void` | — | Override default CSV browser download |
 | `columnGroups` | `Array<{ key: string; header: string }>` | — | Multi-column spanned group headers matching `ColumnDef.group` |
 | `showRowDrag` | `boolean` | `false` | Show drag handle column for row reordering |

@@ -34,8 +34,10 @@ Examples and the full input and output tables are on [Chart, Sparkline & Gauge](
 
 - **`D7SpreadsheetComponent` (`<d7-spreadsheet>`):** Formula-capable spreadsheet on the shared `@design7/core` formula engine (about 100 functions such as `IF`, `SUMIF`, `VLOOKUP`, `XLOOKUP`, `TEXT` and date functions, plus references to other sheets by title), supporting frozen rows/columns, multi-sheet tabs, range selection, and Ctrl/Cmd+Z undo/redo. Set `[toolbar]="true"` for Undo, Redo and number-format buttons that apply to the selected cells, and listen to `(formatChange)` (`{ cells, format }`) to persist them.
 - **`D7DocumentEditorComponent` (`<d7-document-editor>`):** Accessible rich-text HTML & `RichDoc` JSON editor with full/basic toolbar formatting, `@` mentions, `/` slash commands, link/image popups, tables, live word/char count, optional `[uploadAdapter]` image drops, and `[commentsAdapter]` inline thread docking.
+- **`D7RichDocumentEditorComponent` (`<d7-rich-document-editor>`):** Block & artifact document editor supporting `RichDoc` JSON, outline navigation, and comment/history panels. See [RichDocumentEditor](/components/rich-document-editor).
+- **`D7ChatComponent` (`<d7-chat>`) & `D7ChatProviderComponent` (`<d7-chat-provider>`):** Streaming AI chat and composable agent primitives (`D7MessageListComponent`, `D7ComposerComponent`, `D7ConversationListComponent`, `D7ReasoningBlockComponent`, `D7PlanTimelineComponent`, `D7AskPromptComponent`, `D7AgentStatusListComponent`). See [Chat & Agent UI](/components/chat).
 - **`D7CommentsPanelComponent` (`<d7-comments-panel>`), `D7CommentThreadComponent`, `D7CommentItemComponent`, `D7CommentComposerComponent`, `D7MentionPickerComponent`, `D7ReactionBarComponent`, `D7CommentBadgeComponent`, & `D7CommentsService`:** Signal-driven threaded comments with `@mentions`, reactions, file attachments, optimistic sends, offline retry, and anchor rebasing. See the [Comments guide](/components/comments).
-- **`D7PdfViewerComponent` (`<d7-pdf-viewer>`):** PDF viewer toolbar and viewport with pagination controls, 50%–200% zoom controls, keyboard navigation, and download button.
+- **`D7PdfViewerComponent` (`<d7-pdf-viewer>`):** PDF viewer toolbar and viewport with pagination controls (`ArrowLeft/Right`, `PageUp/PageDown`, `Home/End`), 50%–200% zoom controls (`+/-`), optional `[pages]` plain-text fallback excerpts, and download button.
 - **`D7MarkdownViewerComponent` (`<d7-markdown-viewer>`):** Zero-dependency CommonMark + GFM `.md` document viewer accepting inline `[content]` or `[src]` URL fetching, featuring safe AST rendering, interactive TOC sidebar (`[showToc]`), Preview/Raw toggle (`[showRawToggle]`), clipboard copy (`[showCopy]`), word count badge, and `.md` download (`[allowDownload]`).
 - **`D7DashboardLayoutComponent` (`<d7-dashboard-layout>`):** Responsive 12-column grid composing `<d7-card>` widgets via `[panels]` or projected `<d7-card>` children.
 - **`D7KanbanComponent` (`<d7-kanban>`):** Multi-column drag-and-drop and keyboard-movable Kanban board with WIP limits, swimlanes, quick filter bar, and slide-in card detail drawer.
@@ -94,7 +96,7 @@ Examples and the full input and output tables are on [Chart, Sparkline & Gauge](
 - **`D7BreadcrumbComponent` (`<d7-breadcrumb>`):** Semantic breadcrumb trail with `[maxItems]` ellipsis expansion.
 - **`D7PagerComponent` (`<d7-pager>`):** Standalone pagination bar with page size selector and jump-to-page input.
 - **`D7ToolbarComponent` (`<d7-toolbar>`), `D7ToolbarGroupComponent`, & `D7ToolbarSpacerComponent`:** WAI-ARIA `role="toolbar"` bar with arrow-key focus navigation.
-- **`D7CommandPaletteComponent` (`<d7-command-palette>`):** `Cmd+K` / `Ctrl+K` modal command launcher with nested scopes and async search.
+- **`D7CommandPaletteComponent` (`<d7-command-palette>`):** `Cmd+K` / `Ctrl+K` modal command launcher with nested scopes, async search, stacked `Escape` handling, and reduced-motion exit transition.
 
 ## Layout & Display
 

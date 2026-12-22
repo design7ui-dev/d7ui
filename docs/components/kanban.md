@@ -42,6 +42,8 @@ const [cards, setCards] = useState<KanbanCard[]>([
 | `height` | `number \| string` | Fixes the board height; each column scrolls |
 | `density` | `'comfortable' \| 'compact'` | Card spacing |
 | `maxCardsPerColumn` | `number` | Show N cards, then "Show all" |
+| `wipMode` | `'warn' \| 'block'` | Highlight over-WIP headers or block incoming moves (`@design7/angular`) |
+| `virtualize` | `boolean` | Windowed column card rendering on large scrollable boards (`@design7/angular`) |
 | `showFilterBar` | `boolean` | Search cards by title |
 | `detailPanel` | `boolean` | Open a card in a side panel |
 
@@ -62,5 +64,7 @@ With `swimlanes` the board scrolls horizontally as one unit, so the column heade
 | --- | --- |
 | `Tab` | Move between cards and card controls |
 | `Enter` / `Space` | Open the focused card |
+| `Alt + Arrow Left / Right` | Move focused card to the previous / next column (`@design7/angular`) |
+| `Alt + Arrow Up / Down` | Reorder focused card within its column (`@design7/angular`) |
 | Move left / Move right buttons | Keyboard alternative to drag and drop |
-| `Escape` | Close the detail panel |
+| `Escape` | Cancel an active drag or close the detail panel |

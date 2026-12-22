@@ -26,6 +26,9 @@ import { SearchIcon, TextBox } from '@design7/react';
 | `showClearButton` | `boolean` | `false` | Show inline clear button when non-empty |
 | `prefix` / `suffix` | `ReactNode` | — | Leading / trailing adornments |
 | `label` / `helperText` / `error` | `string` | — | Field label, helper, and error message |
+| `status` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Validation visual state with non-color icon (Angular) |
+| `selectOnFocus` | `boolean` | `false` | Select existing value on focus (Angular) |
+| `appearance` | `'outlined' \| 'filled' \| 'underlined'` | `'outlined'` | Field visual style |
 | `disabled` / `readOnly` / `required` | `boolean` | `false` | Input flags |
 
 ## `TextArea`
@@ -39,6 +42,8 @@ import { SearchIcon, TextBox } from '@design7/react';
 | `autoResize` | `boolean` | `false` | Grow height automatically as content wraps |
 | `showCount` | `boolean` | `false` | Display character counter |
 | `label` / `placeholder` / `helperText` / `error` | `string` | — | Field metadata |
+| `status` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Validation visual state with non-color icon (Angular) |
+| `selectOnFocus` | `boolean` | `false` | Select existing text on focus (Angular) |
 | `disabled` / `readOnly` / `required` | `boolean` | `false` | Input flags |
 
 ## `NumericTextBox`
@@ -229,8 +234,8 @@ import { Button, Form, TextBox } from '@design7/react';
 | `layout` | `'vertical' \| 'horizontal' \| 'inline'` | `'vertical'` | Field arrangement |
 | `gap` | `SpaceScale` | `3` | Spacing between fields |
 | `disabled` | `boolean` | `false` | Disables all descendant form controls |
-| `errors` | `Record<string, string \| undefined>` | `{}` | Field error map exposed via `useFormContext()` |
-| `errorSummary` | `readonly string[]` | — | Top-level validation messages (`role="alert"`) |
+| `errors` | `Record<string, string \| undefined>` | `{}` | Reactive field error map exposed by `useFormContext()` / `D7FormContext` |
+| `errorSummary` | `readonly (string \| { label: string; fieldId?: string; name?: string })[]` | — | Top-level validation messages (`role="alert"`); items with `fieldId`/`name` focus the control on click |
 | `onSubmit` | `(event: FormEvent<HTMLFormElement>) => void \| Promise<void>` | — | Submit handler (prevents default page reload) |
 | `actions` | `ReactNode` | — | Footer slot for submit/reset buttons |
 
@@ -243,9 +248,28 @@ Pattern-masked input supporting `9` / `#` (digits), `A` (letters), `*` (alphanum
 | `mask` | `string` | **required** | Mask pattern |
 | `value` / `defaultValue` | `string` | `''` | Controlled / initial masked value |
 | `onChange` | `(maskedValue: string, rawValue: string) => void` | — | Change callback |
+| `completeChange` | `(complete: boolean) => void` | — | Fires when mask completeness toggles (Angular) |
 | `showClearButton` | `boolean` | `false` | Show clear icon |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control height scale |
+| `appearance` | `'outlined' \| 'filled' \| 'underlined'` | `'outlined'` | Field visual style (Angular) |
+| `status` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Validation visual state with non-color icon (Angular) |
+| `selectOnFocus` | `boolean` | `false` | Select text on focus (Angular) |
 | `label` / `placeholder` / `helperText` / `error` | `string` | — | Field metadata |
+
+## `TagInput`
+
+Free-text tags input (`<TagInput>` in `@design7/react`, `<d7-tag-input>` in `@design7/angular`). Pressing `Enter` or a configurable separator commits a tag, `Backspace` removes the last tag, pasted lists split across separators and newlines, and `maxTags` / `allowDuplicates` / `validate` guard additions with accessible inline error reporting.
+
+```tsx
+import { TagInput } from '@design7/react';
+
+<TagInput
+  label="Topics"
+  defaultValue={['design', 'tokens']}
+  maxTags={5}
+  onChange={(tags) => console.log(tags)}
+/>
+```
 
 ## `FileUpload` & Attachment Primitives
 

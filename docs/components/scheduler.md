@@ -26,16 +26,17 @@ const events: SchedulerEvent[] = [
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `events` | `SchedulerEvent[]` | Required. `id`, `title`, `date`, optional `endDate`, `startTime`, `endTime`, `variant`, `resourceId`, `recurrence` |
+| `events` | `SchedulerEvent[]` | Required. `id`, `title`, `date`, optional `endDate`, `startTime`, `endTime`, `variant`, `resourceId`, `recurrence`, `rrule`, `exdates` |
 | `date` / `defaultDate` / `onDateChange` | `string` (ISO) | Visible period |
-| `view` / `defaultView` / `onViewChange` | `'month' \| 'week' \| 'day' \| 'agenda'` | Visible layout |
+| `view` / `defaultView` / `onViewChange` | `'month' \| 'week' \| 'day' \| 'timeline' \| 'agenda'` | Visible layout (`'timeline'` is enabled in `@design7/angular` when `resources` are passed) |
 | `onEventClick` | `(event) => void` | An event was activated |
 | `onSlotClick` | `(isoDate) => void` | A day was activated |
 | `maxEventsPerCell` | `number` | Month view: events shown before "+N more" (default 3) |
 | `onMoreClick` | `(isoDate, hiddenEvents) => void` | "+N more" activated |
-| `gridStartHour` / `gridEndHour` | `number` | Visible hours in week and day views |
-| `onEventMove` | `(eventId, newDate, newStartTime?) => void` | Event dragged to a new slot |
-| `resources` | `SchedulerResource[]` | One column per resource in day and week views |
+| `gridStartHour` / `gridEndHour` | `number` | Visible hours in week, day, and timeline views |
+| `allowEventDrag` / `onEventMove` / `eventMove` | `boolean` / handler | Drag timed or timeline events across hours, days, and resources |
+| `allowEventResize` / `eventResize` | `boolean` / handler | Resize event duration in 15-minute increments (`@design7/angular`) |
+| `resources` | `SchedulerResource[]` | Resource columns in Day/Week views and rows in Timeline view |
 
 ## Recurring events
 
@@ -65,5 +66,9 @@ See [Recurring Events](/api/core#recurring-events-0-6-0) for the full API.
 | --- | --- |
 | Arrow keys | Month view: move by a day or a week (one tab stop for the grid) |
 | `Home` / `End` | First / last day of the week; with `Ctrl`, first / last day of the grid |
-| `Page Up` / `Page Down` | Previous / next month (or week, day or agenda period) |
+| `Page Up` / `Page Down` | Previous / next month (or week, day, timeline or agenda period) |
+| `Alt + Arrow Up / Down` | In Day/Week/Timeline (`@design7/angular`): shift time by 15m or move across resource rows |
+| `Alt + Arrow Left / Right` | In Day/Week/Timeline (`@design7/angular`): move across days/resources or 15m timeline steps |
+| `Shift + Alt + Arrow` | In Day/Week/Timeline (`@design7/angular`): resize end time by 15m |
+| `Escape` | Cancel an active pointer drag or resize without changing the event |
 | `Enter` / `Space` | On a day: `onSlotClick`. On an event: `onEventClick` |

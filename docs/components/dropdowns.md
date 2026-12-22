@@ -54,6 +54,8 @@ Type-to-filter single-select dropdown with optional free-text custom values (`al
 | `allowCustomValue` | `boolean` | `false` | Allow keeping typed values not in `options` |
 | `placeholder` | `string` | `'Type or select…'` | Input placeholder |
 | `showClearButton` | `boolean` | `true` | Show clear button |
+| `loadOptions` | `(query: string) => Promise<readonly DropdownOption[]>` | — | Debounced async option loader discarding stale responses (Angular) |
+| `debounceMs` | `number` | `250` | Async loader debounce interval in milliseconds (Angular) |
 | `itemTemplate` | `OptionRenderer` | — | Custom option renderer |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control height scale |
 | `label` / `helperText` / `error` | `string` | — | Field metadata |
@@ -99,6 +101,8 @@ Multi-value chip selector with built-in popup search filter.
 | `searchable` | `boolean` | `true` | Show search filter input inside popup |
 | `placeholder` | `string` | `'Select items…'` | Placeholder when empty |
 | `showClearButton` | `boolean` | `true` | Show clear-all button |
+| `loadOptions` | `(query: string) => Promise<readonly DropdownOption[]>` | — | Debounced async option loader discarding stale responses (Angular) |
+| `debounceMs` | `number` | `250` | Async loader debounce interval in milliseconds (Angular) |
 | `itemTemplate` | `OptionRenderer` | — | Custom option renderer |
 | `label` / `helperText` / `error` | `string` | — | Field metadata |
 | `disabled` / `required` | `boolean` | `false` | Field flags |

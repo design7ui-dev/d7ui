@@ -66,7 +66,9 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tasks` | `GanttTask[]` | — | Task list |
-| `zoom` | `'day' \| 'week' \| 'month'` | `'month'` | Timeline zoom (also in the toolbar) |
+| `zoom` | `'day' \| 'week' \| 'month' \| 'quarter' \| 'year'` | `'month'` | Timeline zoom (`'quarter'` and `'year'` in `@design7/angular`) |
+| `density` | `'comfortable' \| 'compact'` | `'comfortable'` | Compact vs standard row height (`@design7/angular`) |
+| `virtualizeRows` | `boolean` | `true` | Windowed row rendering when visible tasks exceed 60 (`@design7/angular`) |
 | `showGrid` | `boolean` | `true` | Show the left task grid |
 | `gridWidth` | `number` | `400` | Maximum initial grid width in px. Until you drag the divider, the grid takes at most about 42% of the component |
 | `height` | `number \| string` | `420` | Overall height |
@@ -280,7 +282,7 @@ The project summary row and empty rows are skipped. Constraints the Gantt does n
 - **Right-click** a row or bar for the context menu.
 - **Double-click** a bar for the task editor (General, Predecessors and Baseline tabs).
 - **Keyboard move and resize:** focus a bar, then Alt+Left / Right moves it by one unit and Alt+Shift+Left / Right changes its length. Changes go through `onTaskUpdate` and respect the working calendar.
-- **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set.
+- **Drag** a bar to move it, or its ends to resize it, when `onTaskUpdate` is set, or drag a bar link handle to connect a dependency (`Escape` cancels link preview).
   Dragging near the left or right edge of the timeline scrolls it automatically.
 - **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width. The divider has a visible grip and is keyboard operable: focus it and press Left or Right.
 - **Drag feedback:** while you drag a bar, a badge above it shows its length and, without a working calendar, its start date.
