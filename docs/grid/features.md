@@ -102,8 +102,8 @@ function Orders() {
 ## Master-Detail, Row Reorder, Row Pinning & Context Menu
 
 - **Master-detail:** Provide `detailTemplate={(row) => <DetailPanel row={row} />}` (and optional `onDetailExpand`).
-- **Row reorder:** Set `showRowDrag` and handle `onRowReorder={(from, to) => ...}` (Angular `<d7-grid [showRowDrag]="true" (rowReorder)="..." />` also supports keyboard `Alt + ArrowUp` / `Alt + ArrowDown` on the drag handle).
-- **Row pinning (top & bottom, `@design7/angular`):** Pass `[pinnedTopRows]` and `[pinnedBottomRows]` to `<d7-grid>` to keep target, alert, or summary rows sticky at the top and bottom edges of the scroll container independently of paging and sorting.
+- **Row reorder:** Set `showRowDrag` and handle `onRowReorder={(from, to) => ...}` (the drag handle is a button: `Alt + ArrowUp` / `Alt + ArrowDown` moves the row, and the move is announced; Angular uses `<d7-grid [showRowDrag]="true" (rowReorder)="..." />`).
+- **Row pinning (top & bottom):** Pass `pinnedTopRows` and `pinnedBottomRows` (`[pinnedTopRows]` and `[pinnedBottomRows]` in Angular) to keep target, alert, or summary rows sticky at the top and bottom edges of the scroll container independently of paging and sorting.
 - **Context menu:** Pass `contextMenuItems` (`{ key, label, icon?, disabled?, divider? }`) and `onContextMenuAction`.
 
 ## Virtual Grid (Virtualization for 100,000+ Rows)

@@ -66,9 +66,9 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `tasks` | `GanttTask[]` | — | Task list |
-| `zoom` | `'day' \| 'week' \| 'month' \| 'quarter' \| 'year'` | `'month'` | Timeline zoom (`'quarter'` and `'year'` in `@design7/angular`) |
-| `density` | `'comfortable' \| 'compact'` | `'comfortable'` | Compact vs standard row height (`@design7/angular`) |
-| `virtualizeRows` | `boolean` | `true` | Windowed row rendering when visible tasks exceed 60 (`@design7/angular`) |
+| `zoom` | `'day' \| 'week' \| 'month' \| 'quarter' \| 'year'` | `'month'` | Timeline zoom |
+| `density` | `'comfortable' \| 'compact'` | `'comfortable'` | Compact vs standard row height |
+| `virtualizeRows` | `boolean` | `true` | Windowed row rendering when visible tasks exceed 60 |
 | `showGrid` | `boolean` | `true` | Show the left task grid |
 | `gridWidth` | `number` | `400` | Maximum initial grid width in px. Until you drag the divider, the grid takes at most about 42% of the component |
 | `height` | `number \| string` | `420` | Overall height |

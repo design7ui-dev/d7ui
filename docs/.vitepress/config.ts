@@ -83,6 +83,10 @@ export default defineConfig({
           { text: 'Data Grid and grid JSON', link: '/react-native/data-grid' },
           { text: 'Document Editor', link: '/react-native/document-editor' },
           { text: 'Attachments & Comments', link: '/react-native/files-comments' },
+          { text: 'Planning & Boards', link: '/react-native/planning' },
+          { text: 'AI Agent', link: '/react-native/agent' },
+          { text: 'Navigation', link: '/react-native/navigation' },
+          { text: 'Motion and haptics', link: '/react-native/motion-haptics' },
         ],
       },
       {

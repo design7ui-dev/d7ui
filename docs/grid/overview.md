@@ -74,7 +74,8 @@ export function OrdersGrid({ orders }: { orders: Order[] }) {
 | `onExportCsv` | `(csv: string, scope: 'view' \| 'all') => void` | — | Override default CSV browser download |
 | `columnGroups` | `Array<{ key: string; header: string }>` | — | Multi-column spanned group headers matching `ColumnDef.group` |
 | `showRowDrag` | `boolean` | `false` | Show drag handle column for row reordering |
-| `onRowReorder` | `(from: number, to: number) => void` | — | Called on row drag-and-drop reorder |
+| `onRowReorder` | `(from: number, to: number) => void` | — | Called on row drag-and-drop or keyboard reorder |
+| `pinnedTopRows` / `pinnedBottomRows` | `T[]` | — | Rows kept at the top or bottom edge, independent of paging and sorting |
 | `onRangeFill` | `(startRowIndex, endRowIndex, fields, values) => void` | — | Called when dragging the cell range fill handle |
 | `contextMenuItems` | `ContextMenuItem[]` | — | Right-click context menu items for rows |
 | `onContextMenuAction` | `(row: T, rowIndex: number, itemKey: string) => void` | — | Called when a row context menu item is clicked |
