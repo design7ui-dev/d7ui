@@ -2,6 +2,102 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.10.0` — 2026-12-22
+
+Published versions: `@design7/angular` 0.7.0, `@design7/core` 0.10.0, `@design7/excel-export` 0.4.6, `@design7/react` 0.10.0, `@design7/react-native` 0.4.1, `@design7/themes` 0.9.0, `@design7/tokens` 0.6.0.
+
+### `@design7/angular` 0.7.0
+
+#### Minor changes
+
+- - feat: add new angular and react components, tests, and demo updates for design system parity (dd8c910)
+  - feat(angular,themes,tokens): Sidebar redesign with search, sections, dual-pane, floating and account menu (174765f)
+  - feat(angular,core,themes): Popconfirm confirmation popover (2a3846e)
+  - feat(angular): File Upload maxRetries, dropAnywhere, maxVisible and messages (ac514e0)
+  - feat(angular,themes): Tabs placement, justify, keepAlive and beforeChange guard (f292d3e)
+  - feat(angular,core,themes): TagInput free-text tags control (3ab2016)
+  - feat(angular,core,themes): AdminLayout shell, sidebar and grid updates, engine and theme additions (a1b5ac7)
+  - feat(angular,core,themes): SelectButton segmented choice control (afcce69)
+  - feat(react,angular): autocomplete input on TextBox, TextArea, MaskedTextBox and NumericTextBox (40665fb)
+  - fix(angular): link error and helper text to every form control, add Switch, Slider and Radio group states (5183a4d)
+  - feat(angular,core): File Upload works with ngModel and reactive forms (a979ea9)
+  - feat(react,angular,themes): TextBox appearance input for outlined, filled and underlined fields (17a2e69)
+  - feat(react,angular,themes): optional icon and badge on tabs and a size input (46ca81e)
+  - fix(angular): Scheduler resource columns stay readable and Gantt moves keep working days (ef0d8fd)
+  - fix(angular): put the grid's F2 case and scrollbar effect in the right place (4060fea)
+  - fix(angular,themes): Angular grid header lines up with the body, F2 edits, sheet cells stay in their column (093c0e0)
+  - fix(angular): bring the site QA fixes to the Angular components (41e8236)
+  - fix(react,angular,themes): CSV buttons say what they export and get their own file names (f69b33e)
+  - fix(angular,react): a collapsed Sidebar shows each parent item as one icon (9bf9930)
+  - fix(angular): peer range is now >=19.0.0, the version the library needs (244d3ce)
+
+#### Patch changes
+
+### `@design7/core` 0.10.0
+
+#### Minor changes
+
+- - feat: add new angular and react components, tests, and demo updates for design system parity (dd8c910)
+  - feat(angular,core,themes): Popconfirm confirmation popover (2a3846e)
+  - feat(angular,core,themes): TagInput free-text tags control (3ab2016)
+  - feat(angular,core,themes): AdminLayout shell, sidebar and grid updates, engine and theme additions (a1b5ac7)
+  - feat(angular,core,themes): SelectButton segmented choice control (afcce69)
+  - feat(angular,core): File Upload works with ngModel and reactive forms (a979ea9)
+  - fix(core): quick search matches the text a column shows (b1ec88c)
+  - feat(core): navigation tree model shared by the sidebar, mega menu and mobile menus (6666bfa)
+  - feat(core,tokens,themes): motion scale with durations, easings and a reduced-motion rule (bf5e419)
+
+### `@design7/react` 0.10.0
+
+#### Minor changes
+
+- - feat: add new angular and react components, tests, and demo updates for design system parity (dd8c910)
+  - feat: add QA test reports, design research, and sidebar component updates (bc28252)
+  - feat(angular,core,themes): AdminLayout shell, sidebar and grid updates, engine and theme additions (a1b5ac7)
+  - feat(react,angular): autocomplete input on TextBox, TextArea, MaskedTextBox and NumericTextBox (40665fb)
+  - feat(react,angular,themes): TextBox appearance input for outlined, filled and underlined fields (17a2e69)
+  - feat(react,angular,themes): optional icon and badge on tabs and a size input (46ca81e)
+  - fix(react,demo): branded 404 page, Cmd+Home/End in the grid, narrow rule-engine results grid, compiling samples (58dcf57)
+  - fix(react): DateTimePicker scrolls the chosen time into view (8ae6f4e)
+  - fix(react,themes): accessibility and input feedback fixes from the site QA (0647a49)
+  - fix(react,themes): Scheduler resource week view keeps events readable (e7b5ab5)
+  - fix(react): moving a Gantt task keeps its working-day count (6ea1f84)
+  - fix(react): keep focus and formatting right in MultiSelect, MaskedTextBox and the grid editor (54ecc89)
+  - fix(react): typing in a selected Spreadsheet cell replaces its value (a3557f3)
+  - fix(react): Form blocks submit while a required field is empty (4180fcd)
+  - fix(react,angular,themes): CSV buttons say what they export and get their own file names (f69b33e)
+  - fix(angular,react): a collapsed Sidebar shows each parent item as one icon (9bf9930)
+
+#### Patch changes
+
+### `@design7/themes` 0.9.0
+
+#### Minor changes
+
+- - fix(themes): give citation chips a 24px minimum target size (bdc2624)
+  - feat: add new angular and react components, tests, and demo updates for design system parity (dd8c910)
+  - feat(angular,themes,tokens): Sidebar redesign with search, sections, dual-pane, floating and account menu (174765f)
+  - feat(angular,core,themes): Popconfirm confirmation popover (2a3846e)
+  - feat(angular,themes): Tabs placement, justify, keepAlive and beforeChange guard (f292d3e)
+  - feat(angular,core,themes): TagInput free-text tags control (3ab2016)
+  - feat(angular,core,themes): AdminLayout shell, sidebar and grid updates, engine and theme additions (a1b5ac7)
+  - feat(angular,core,themes): SelectButton segmented choice control (afcce69)
+  - feat(react,angular,themes): TextBox appearance input for outlined, filled and underlined fields (17a2e69)
+  - feat(react,angular,themes): optional icon and badge on tabs and a size input (46ca81e)
+  - fix(angular,themes): Angular grid header lines up with the body, F2 edits, sheet cells stay in their column (093c0e0)
+  - fix(react,themes): accessibility and input feedback fixes from the site QA (0647a49)
+  - fix(react,themes): Scheduler resource week view keeps events readable (e7b5ab5)
+  - fix(themes): MegaMenu labels stay on one line (477eedd)
+  - fix(react,angular,themes): CSV buttons say what they export and get their own file names (f69b33e)
+  - feat(core,tokens,themes): motion scale with durations, easings and a reduced-motion rule (bf5e419)
+
+### `@design7/tokens` 0.6.0
+
+#### Minor changes
+
+- - feat(angular,themes,tokens): Sidebar redesign with search, sections, dual-pane, floating and account menu (174765f)
+  - feat(core,tokens,themes): motion scale with durations, easings and a reduced-motion rule (bf5e419)
+
 ## `0.9.0` — 2026-12-19
 
 Published versions: `@design7/angular` 0.6.0, `@design7/core` 0.9.0, `@design7/excel-export` 0.4.5, `@design7/react` 0.9.0, `@design7/react-native` 0.4.0, `@design7/themes` 0.8.0, `@design7/tokens` 0.5.0.
