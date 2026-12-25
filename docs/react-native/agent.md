@@ -3,7 +3,7 @@
 Components for voice and agent interfaces. The kit draws the interface; recording, recognition, speech and haptics stay with your app. Every component below is exported from `@design7/react-native`, and runs live in a phone frame in the [React Native demo](https://d7ui.com/react-native/components/react-native/agent).
 
 ::: warning Alpha
-`@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
+`@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 
 <RnPhone example="rn-agent-orb" page="agent" title="AI Agent on a phone" />

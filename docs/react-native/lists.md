@@ -3,7 +3,7 @@
 Virtualized lists and the grid as a list of cards. Every component below is exported from `@design7/react-native`, and runs live in a phone frame in the [React Native demo](https://d7ui.com/react-native/playground/lists).
 
 ::: warning Alpha
-`@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
+`@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 
 <RnPhone example="rn-gridlist" page="lists" title="Grid list with 10,000 rows on a phone" />

@@ -3,7 +3,7 @@
 `@design7/react-native` can draw its components in an Android look: tonal colours with a purple primary, pill buttons, outlined fields, a flat top app bar, a bottom bar with a pill under the selected item, dropdown menus, rounded dialogs and a dark snackbar. The look is a theme option, so the same components and props work in every look. Every phone on this page runs the real components in the [React Native demo](https://d7ui.com/react-native/playground/android-theme).
 
 ::: warning Alpha
-`@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
+`@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 
 The look is inspired by the Android design language. It uses no platform assets, icons or fonts, and is not made or endorsed by Google.

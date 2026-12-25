@@ -3,7 +3,7 @@
 Bottom sheets, dialogs, action menus and toasts. Every component below is exported from `@design7/react-native`, and runs live in a phone frame in the [React Native demo](https://d7ui.com/react-native/playground/overlays).
 
 ::: warning Alpha
-`@design7/react-native` is published as `0.1.0-alpha.N` on the npm `next` tag. APIs may still change between alpha releases.
+`@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 
 <RnPhone example="rn-sheet" page="overlays" title="Bottom sheet on a phone" />
