@@ -2,6 +2,183 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.11.0` — 2026-12-25
+
+Published versions: `@design7/angular` 0.8.0, `@design7/core` 0.11.0, `@design7/excel-export` 0.4.7, `@design7/react` 0.11.0, `@design7/react-native` 0.5.0, `@design7/themes` 0.10.0, `@design7/tokens` 0.7.0.
+
+### `@design7/angular` 0.8.0
+
+#### Minor changes
+
+- - fix(angular,react,themes): grid paging accessibility and styling updates (c9f62d2)
+  - feat(react): Scheduler rrule and exdates, shared expansion in core (73a9dbe)
+  - feat(angular,react,themes): grid height="fill" and a page scrollbar at the edge (ee2de6c)
+  - feat(angular,react,themes): admin layout height option and fixed page header (b97b263)
+  - fix(angular,demo): Kanban comment button, comments permalinkBase, per-page HTML titles (d002704)
+  - feat(react,angular,themes): readOnly, loading and size on form controls (7d979bb)
+  - fix(react,angular): Scheduler drag keeps the event's duration and the React drag follows the resource column (f3269ac)
+  - fix(react,angular): focus return and ARIA on Popconfirm, Sidebar account menu, TagInput and Grid headers (49a2384)
+  - feat(angular): block handle in the document editor with add, actions menu and drag to reorder (5edcf5f)
+  - fix(angular): AdminShell menu button uses a boolean iconOnly binding (2bb44ef)
+  - feat(angular,react): move, duplicate, delete and turn blocks in the document editor (190493c)
+  - feat(angular,themes): AdminShell, the admin frame on AppShell (e937340)
+  - feat(angular,themes): DocumentWorkspace and TeamsLayout presets on AppShell (cfaf263)
+  - feat(core,angular): Dataset, one data model for grid, board and timeline views (b5f4ff3)
+  - feat(angular,themes): ChatWorkspace and a resizable artifact panel for Chat (f88c132)
+  - feat(angular,themes): AppShell with rail, sidebar, inspector and bottom bar by size class (c39ee32)
+  - feat(core,angular): shared size classes and injectSizeClass (f4e8971)
+  - feat(angular): PaneGroup, Pane and ResizeHandle for resizable panes (43e3147)
+
+#### Patch changes
+
+### `@design7/core` 0.11.0
+
+#### Minor changes
+
+- - feat(react): Gantt row virtualization and link-drag announcements (c9e0566)
+  - feat(react): Scheduler rrule and exdates, shared expansion in core (73a9dbe)
+  - feat(core): block operations for rich documents (move, duplicate, remove, turn into) (89f25aa)
+  - feat(core): page tree store for document workspaces (b3068aa)
+  - feat(core,angular): Dataset, one data model for grid, board and timeline views (b5f4ff3)
+  - feat(core,angular): shared size classes and injectSizeClass (f4e8971)
+  - feat(core): syncPanes keeps a pane group in step with the panes rendered (44f7887)
+  - feat(core): pane layout reducers for resizable pane groups (1afb80c)
+
+### `@design7/react` 0.11.0
+
+#### Minor changes
+
+- - feat(react-native,demo): wave demo pages, motion and component updates (d6ed282)
+  - fix(angular,react,themes): grid paging accessibility and styling updates (c9f62d2)
+  - feat(react): Gantt row virtualization and link-drag announcements (c9e0566)
+  - feat(react): Scheduler Timeline resource view (e540616)
+  - feat(react): shared overlay Escape stack for Dialog, Sheet, Popover and CommandPalette (d013093)
+  - feat(react): Kanban column virtualization (3c33d0e)
+  - feat(react): CommandPalette exit motion (b2aca94)
+  - feat(react): Calendar range hover preview and solid end caps (54bfa3f)
+  - feat(react): DateTimePicker keyboard time list, popup matchAnchorWidth (5d85d52)
+  - feat(react): Grid pinned top and bottom rows, keyboard row reorder (6977bb1)
+  - feat(react): Scheduler overlap lanes, event resize, keyboard move and resize (c12e5d2)
+  - feat(react): Scheduler rrule and exdates, shared expansion in core (73a9dbe)
+  - feat(react): Gantt quarter and year zoom, compact density (28b79c2)
+  - feat(react): Kanban keyboard moves and WIP block, interactive Timeline (3271875)
+  - feat(angular,react,themes): grid height="fill" and a page scrollbar at the edge (ee2de6c)
+  - feat(angular,react,themes): admin layout height option and fixed page header (b97b263)
+  - feat(react,angular,themes): readOnly, loading and size on form controls (7d979bb)
+  - fix(demo,react): Angular API tables list the missing inputs, a Grid keyboard regression test and a shorter results header (f3295b1)
+  - fix(demo,react): 0.10.0 highlights on the landing pages, one component count, switcher tooltips and React wording for TagInput and SelectButton (a1bd160)
+  - fix(react,angular): Scheduler drag keeps the event's duration and the React drag follows the resource column (f3269ac)
+  - fix(react,angular): focus return and ARIA on Popconfirm, Sidebar account menu, TagInput and Grid headers (49a2384)
+  - feat(angular): block handle in the document editor with add, actions menu and drag to reorder (5edcf5f)
+  - feat(angular,react): move, duplicate, delete and turn blocks in the document editor (190493c)
+  - feat(core): syncPanes keeps a pane group in step with the panes rendered (44f7887)
+  - feat(react,themes): PaneGroup with resizable, collapsible panes (64b5974)
+
+#### Patch changes
+
+### `@design7/react-native` 0.5.0
+
+#### Minor changes
+
+- - feat(react-native): iOS tab bar is a flat bar by default; radii follow the boards (f8e4f0b)
+  - feat(react-native): StatCard follows the iOS and Android card shape (e0e1eb6)
+  - feat(react-native): Accordion iOS and Android looks with hairline rows (409c924)
+  - feat(react-native): drag a Kanban card on iOS and Android looks (9ad92f5)
+  - feat(react-native): TabBar showLabels option for icon-only tab bars (c7e1181)
+  - feat(react-native): visible more button on Kanban cards for iOS and Android looks (ef6bae3)
+  - feat(react-native): voice screen status heading and microphone-blocked notice (a356216)
+  - feat(react-native): artifact sheet segmented Preview/Source and footer actions (b5fd3a9)
+  - feat(react-native): alert-style tool approval on iOS and Android looks (2d9a826)
+  - feat(react-native): Gantt summary strip and compact Zoom button (a9c3a6e)
+  - fix(react-native): simplify SideNav trailing type (7b09aa5)
+  - feat(react-native): ScreenHeader, wide bottom-center FloatingActionButton, readable FAB label (b2a2261)
+  - feat(react-native): SideNav app sidebar with sections and floating bar (4d98d8e)
+  - feat(react-native): VoiceScreen full-screen voice conversation (13acc10)
+  - feat(react-native): chat composer voice and dictate buttons, centred empty state, floating header (7d40bb3)
+  - fix(react-native): drop redundant null check in AutoComplete recent list (908dd32)
+  - feat(react-native): Kanban card menu with Edit and Delete (26f0c5c)
+  - feat(react-native): rich Tooltip with title and action (1d00726)
+  - feat(react-native): AutoComplete recent searches, bold match and suggestion descriptions (9718f0f)
+  - feat(react-native): Chart legendPosition side for pie and donut (3eb9842)
+  - feat(react-native): TreeView node icons and clearer add-new wording in combo lists (210a7ad)
+  - fix(react-native): centre comment composer text and clear the Android text area label (9c157e8)
+  - fix(react-native): clearer selected segment and Gantt tracks in dark mode (f3e8e0d)
+  - feat(react-native): DocumentEditor toolbar below the text on platform looks and a status line (f584393)
+  - feat(react-native): Chart highlightIndex for bars and a thin donut ring (3d1afae)
+  - feat(react-native): Gantt today line, tinted bars and row lines follow the roadmap board (867fe25)
+  - feat(react-native): Kanban cards and column follow the platform boards (606311a)
+  - feat(react-native): range slider, half stars, calendar event dots, toast and state looks follow the boards (2950fcf)
+  - feat(react-native): Avatar presence status, TextArea auto-grow and character count (1d9b1b5)
+  - feat(react-native): pressed, disabled, read-only and loading states follow the boards (38a3a1d)
+  - feat(react-native): bold match in dropdown search results, tree rows follow the board (44396a1)
+  - feat(react-native): Pager load-more and numbered modes, count and dot badges (af38fe8)
+  - feat(react-native): Comments follow the board (ebe2486)
+  - feat(react-native): chat history search pill, compact new-chat button and tonal send (0f82614)
+  - feat(react-native): chat composer and history follow the boards (3b5a472)
+  - feat(react-native): Kanban column switcher follows the platform boards (a2b9bc8)
+  - feat(react-native): Tabs use the accent indicator on the platform looks (194ac9a)
+  - fix(react-native): Kanban columns page by dragging on the web (6344613)
+  - feat(react-native): list row heights follow the boards (5054050)
+  - feat(react-native): platform field and button looks, drawn icons (3d84229)
+  - feat(tokens): Design7 indigo accent and danger on every look (3b44826)
+  - fix(react-native): toast show callback depends on onHaptic (87af93f)
+  - feat(react-native): full-height boards, schedule and roadmap screens (4514193)
+  - feat(react-native): full-screen agent screens and large artifact sheet (053d354)
+  - feat(react-native): large title in the iOS navigation list (5c00974)
+  - feat(react-native): sheet detents, iOS type scale and demo fixes (79c715f)
+  - feat(react-native,demo): wave demo pages, motion and component updates (d6ed282)
+  - feat(react-native): onHaptic hooks across tabs, choices, menus, dialogs and toasts (1a425ff)
+  - feat(react-native): adopt the shared motion tokens (8feb33f)
+  - feat(react-native): Spreadsheet (4124468)
+  - feat(react-native): DashboardLayout and DashboardGrid (5329379)
+  - feat(react-native): Sparkline and Gauge (d24e7ca)
+  - feat(react-native): MarkdownViewer (17dd541)
+  - feat(react-native): CommandPalette and QueryBuilder (81cdbb8)
+  - feat(react-native): PivotTable and TreeGrid (38271b3)
+  - feat(react-native): FloatingActionButton, Form, CopyButton, MaskedTextBox, Splitter, ResponsiveContainer, LayoutGrid (c4250ac)
+  - feat(react-native): Gantt (304eb97)
+  - feat(react-native): Scheduler (dc8a33e)
+  - feat(react-native): Kanban (4c0e5c2)
+  - feat(react-native): Calendar with single and range modes (309a3ad)
+  - feat(react-native): Pager, TreeView, TreeSelect, Carousel, Toolbar, DateRangePicker, DateTimePicker (3c7426b)
+  - feat(react-native): DropdownList, ComboBox, MultiSelect, AutoComplete, SelectButton, ListBox, DropdownButton, SplitButton (fa721b6)
+  - feat(react-native): Popconfirm, ChipList, AvatarGroup, Rating, StatCard, Timeline, CodeBlock (35f05f9)
+  - feat(react-native): CheckboxGroup, NumericTextBox, OtpInput, TagInput (ec5c8f5)
+  - feat(react-native): Accordion, Breadcrumb, Tooltip, Popover, TextBox (e91b4a6)
+  - feat(react-native): Alert, ProgressBar, Spinner, Skeleton (475b955)
+  - feat(react-native): AgentStatus (383936e)
+  - feat(react-native): VoiceComposer (86aae9b)
+  - feat(react-native): AgentOrb (beda5cd)
+  - feat(react-native): rail and phone More menu, drawer groups (78396ae)
+  - feat(react-native): NavigationList drill-down menu (ebc97cd)
+  - feat(react-native): TabBar More overflow (b2168ac)
+  - feat(core,angular): shared size classes and injectSizeClass (f4e8971)
+
+#### Patch changes
+
+### `@design7/themes` 0.10.0
+
+#### Minor changes
+
+- - fix(angular,react,themes): grid paging accessibility and styling updates (c9f62d2)
+  - feat(angular,react,themes): grid height="fill" and a page scrollbar at the edge (ee2de6c)
+  - feat(angular,react,themes): admin layout height option and fixed page header (b97b263)
+  - fix(themes): keep side sheets inside narrow viewports (c5f68b9)
+  - feat(react,angular,themes): readOnly, loading and size on form controls (7d979bb)
+  - fix(themes): tabs in one list share the same height with or without icons and badges (7a93dd4)
+  - feat(angular): block handle in the document editor with add, actions menu and drag to reorder (5edcf5f)
+  - feat(angular,themes): AdminShell, the admin frame on AppShell (e937340)
+  - feat(angular,themes): DocumentWorkspace and TeamsLayout presets on AppShell (cfaf263)
+  - feat(angular,themes): ChatWorkspace and a resizable artifact panel for Chat (f88c132)
+  - feat(angular,themes): AppShell with rail, sidebar, inspector and bottom bar by size class (c39ee32)
+  - feat(react,themes): PaneGroup with resizable, collapsible panes (64b5974)
+
+### `@design7/tokens` 0.7.0
+
+#### Minor changes
+
+- - feat(tokens): Design7 indigo accent and danger on every look (3b44826)
+
 ## `0.10.0` — 2026-12-22
 
 Published versions: `@design7/angular` 0.7.0, `@design7/core` 0.10.0, `@design7/excel-export` 0.4.6, `@design7/react` 0.10.0, `@design7/react-native` 0.4.1, `@design7/themes` 0.9.0, `@design7/tokens` 0.6.0.
