@@ -34,6 +34,7 @@ import { Button, Dialog } from '@design7/react';
 | `inline` | `boolean` | `false` | Render directly inline without viewport backdrop or portal |
 | `closeOnBackdrop` | `boolean` | `true` | Close when clicking outside panel |
 | `closeOnEscape` | `boolean` | `true` | Close when pressing `Escape` |
+| `initialFocus` | `'container' \| 'first-control'` | `'container'` | Where focus lands on open: the dialog itself (a screen reader reads the title first) or the first control in the body |
 
 
 ## `Sheet`

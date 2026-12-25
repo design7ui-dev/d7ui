@@ -155,6 +155,7 @@ export default defineConfig({
           { text: 'Buttons & Actions', link: '/components/actions' },
           { text: 'Navigation', link: '/components/navigation' },
           { text: 'Layout & Display', link: '/components/foundation' },
+          { text: 'PaneGroup', link: '/components/pane-group' },
           { text: 'Overlays & Feedback', link: '/components/overlays' },
           { text: 'DashboardLayout', link: '/components/dashboard' },
         ],

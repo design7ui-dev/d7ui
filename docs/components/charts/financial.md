@@ -1,6 +1,6 @@
 # FinancialChart, Candlestick & OHLC
 
-Financial market visualizations featuring the dedicated **`FinancialChart`** workbench (`@design7/react` `<FinancialChart>` and `@design7/angular` `<d7-financial-chart>`) alongside `<Chart>` for **`candlestick`**, **`hollow-candlestick`**, **`ohlc`**, **`hlc`**, **`high-low`**, and **`heikin-ashi`** series, HiDPI **Canvas 2D** rendering, **Volume** & technical indicator sub-panes (**SMA**, **EMA**, **Bollinger Bands**, **VWAP**, **RSI**, **MACD**, **Stochastic**, **ATR**), and logarithmic price scaling.
+Financial market visualizations featuring the dedicated **`FinancialChart`** workbench (`@design7/react` `<FinancialChart>` and `@design7/angular` `<d7-financial-chart>`) alongside `<Chart>` for **`candlestick`**, **`hollow-candlestick`**, **`ohlc`**, **`hlc`**, **`high-low`**, and **`heikin-ashi`** series, HiDPI **Canvas 2D** rendering, **Volume** & technical indicators (**SMA**, **EMA**, **Bollinger Bands**, **VWAP**, **Parabolic SAR**, **Keltner channels**, **Ichimoku Cloud**, and the **RSI**, **MACD**, **Stochastic**, **ATR**, **OBV**, **volume moving average**, **Williams %R** and **ADX** sub-panes), the price styles **Renko**, **line break**, **Kagi** and **point and figure**, and logarithmic price scaling.
 
 ## Example Usage
 
@@ -53,9 +53,36 @@ const ohlcData: ChartOhlcDatum[] = [
 | `type` / `defaultChartType` | `'candlestick' \| 'hollow-candlestick' \| 'ohlc' \| 'hlc' \| 'high-low' \| 'heikin-ashi' \| 'line' \| 'area'` | Financial bar style (`FinancialChart` provides live series-type switching and defaults to `renderer="canvas"`) |
 | `smaPeriod` / `emaPeriod` | `number` | Trailing Simple and Exponential Moving Average overlays computed by `@design7/core` |
 | `bollingerPeriod` / `bollingerStdDev` | `number` | Bollinger upper/middle/lower envelope bands |
+| `keltnerPeriod` / `keltnerMultiplier` | `number` | Keltner channels: an exponential average of the closes with bands `keltnerMultiplier` (default `2`) average true ranges away |
+| `showIchimoku` | `boolean` | Ichimoku Cloud: conversion and base lines, the cloud between the two leading spans (drawn 26 candles ahead) and the lagging span |
 | `showVwap` | `boolean` | Session Volume-Weighted Average Price overlay |
 | `showVolume` | `boolean` | Splits the plot area to show proportional bull/bear volume bars along the bottom |
 | `yAxisType` | `'linear' \| 'log'` | Linear or logarithmic price axis |
 | `annotations` | `ChartAnnotation[]` | Price resistance/support lines and zone highlight bands |
+
+## Price styles without a time axis
+
+`FinancialChart` can draw the candles as price steps. Choose **Renko**, **Line break**, **Kagi** or **Point and figure** in the price style row, or start with `defaultChartType`:
+
+```tsx
+<FinancialChart symbol="D7UI" data={ohlcData} defaultChartType="kagi" />
+```
+
+| Style | What one mark is |
+| --- | --- |
+| `renko` | A brick that is added only when the close moves by a full brick |
+| `line-break` | A block that is added only when the close breaks the last three blocks |
+| `kagi` | A vertical line that turns when the price reverses by 4% of the first close. Thick (drawn green) above the last peak, thin (drawn red) below the last trough |
+| `point-and-figure` | A column of boxes, rising (green) or falling (red), that turns after three boxes of reverse movement |
+
+Time is not shown on these styles, so volume, overlays and drawings are off. The same four styles are available on a React Native candlestick with `priceSteps`.
+
+## Indicator sub-panes
+
+`defaultIndicators` takes `'sma'`, `'ema'`, `'bollinger'`, `'vwap'`, `'sar'`, `'keltner'`, `'ichimoku'` (drawn on the price pane) and `'rsi'`, `'macd'`, `'stochastic'`, `'atr'`, `'obv'`, `'volume-ma'`, `'williams-r'`, `'adx'` (drawn in a pane under it). The React chart can show several panes at once; the Angular chart shows one pane at a time.
+
+## Calculation functions in `@design7/core`
+
+The maths is available without a chart: `computeWilliamsR`, `computeADX`, `computeKeltnerChannels`, `computeIchimoku`, `computeKagi`, `computePointAndFigure` and `computeErrorBars`, next to the existing `computeRSI`, `computeMACD`, `computeOBV`, `computeRenkoBricks` and others. Each returns plain arrays with `null` while an average is still filling.
 
 Live demos: [React Candlestick & OHLC](https://d7ui.com/playground?doc=chart-financial) · [Angular Candlestick & OHLC](https://d7ui.com/angular/playground/chart-financial)

@@ -83,6 +83,7 @@ import { NumericTextBox } from '@design7/react';
 | `onChange` | `(checked: boolean, event) => void` | — | Change handler |
 | `label` | `ReactNode` | — | Label next to checkbox |
 | `disabled` / `required` | `boolean` | `false` | Field flags |
+| `readOnly` | `boolean` | `false` | Show the value but ignore changes. The control stays focusable and is announced as read-only (`aria-readonly`) |
 | `error` | `string` | — | Validation message |
 
 ## `CheckboxGroup`
@@ -112,6 +113,7 @@ import { CheckboxGroup } from '@design7/react';
 | `label` | `string` | — | Group label |
 | `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction |
 | `disabled` | `boolean` | `false` | Disable all checkboxes |
+| `readOnly` | `boolean` | `false` | Show the selection but ignore changes on every checkbox |
 | `error` | `string` | — | Validation message |
 
 ## `RadioButton` & `RadioGroup`
@@ -131,7 +133,7 @@ import { RadioGroup } from '@design7/react';
 ```
 
 - **`RadioButtonProps`:** `value`, `checked?`, `defaultChecked?`, `onChange?(value, event)`, `name?`, `label?`, `disabled?`.
-- **`RadioGroupProps`:** `options: RadioOption[]` (`{ label, value, disabled? }`), `value?`, `defaultValue?`, `onChange?(value)`, `name?`, `label?`, `direction` (`'vertical' | 'horizontal'`), `disabled?`, `error?`.
+- **`RadioGroupProps`:** `options: RadioOption[]` (`{ label, value, disabled? }`), `value?`, `defaultValue?`, `onChange?(value)`, `name?`, `label?`, `direction` (`'vertical' | 'horizontal'`), `disabled?`, `readOnly?` (the group is announced as read-only and ignores changes), `error?`. `RadioButtonProps` also takes `readOnly?`.
 
 ## `Switch`
 
@@ -143,6 +145,7 @@ import { RadioGroup } from '@design7/react';
 | `onLabel` / `offLabel` | `string` | — | Optional text inside/beside switch states |
 | `size` | `'sm' \| 'md'` | `'md'` | Visual size |
 | `disabled` | `boolean` | `false` | Disable interaction |
+| `readOnly` | `boolean` | `false` | Show the value but ignore changes. The control stays focusable and is announced as read-only (`aria-readonly`) |
 
 ## `Slider`
 
@@ -185,6 +188,7 @@ Hex color picker with optional swatch palette and inline text input.
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Control height scale |
 | `label` | `string` | — | Field label |
 | `disabled` | `boolean` | `false` | Disable interaction |
+| `readOnly` | `boolean` | `false` | Show the color but do not let the user type a value or open the swatches |
 
 ## `OtpInput`
 
