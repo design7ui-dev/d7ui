@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Design7 UI
   text: Multi-Framework Enterprise DataGrid & UI Suite
-  tagline: Zero-dependency React and Angular components built over a strict TypeScript core with 39 chart types (Canvas 2D and SVG), WCAG 2.2 AA accessibility, Light/Dark CSS tokens, and OpenXML Excel export.
+  tagline: Zero-dependency React and Angular components built over a strict TypeScript core with 43 chart types (Canvas 2D and SVG), WCAG 2.2 AA accessibility, Light/Dark CSS tokens, and OpenXML Excel export.
   actions:
     - theme: brand
       text: Get Started
@@ -22,7 +22,7 @@ hero:
 features:
   - title: Enterprise Data Grid
     details: Sorting, menu & set filters, grouping, aggregates, frozen columns, inline editing, range clipboard/fill, server-side blocks, 100k+ virtualization, and CSV/XLSX export.
-  - title: 39 Chart Types, Canvas 2D & SVG
+  - title: 43 Chart Types, Canvas 2D & SVG
     details: Smooth/step curves, stacked & dual-axis combo, funnel, heatmap, bubble, candlestick & OHLC with Volume/SMA/EMA, histogram, box plot, treemap, Sparkline, and radial/bullet Gauge.
   - title: React & Angular Parity
     details: Shared headless @design7/core engine and @design7/themes Light & Dark tokens across @design7/react and standalone signal-driven @design7/angular.

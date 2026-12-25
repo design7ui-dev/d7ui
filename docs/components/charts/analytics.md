@@ -78,3 +78,26 @@ Live demos: [React Heatmap & Stats](https://d7ui.com/playground?doc=chart-analyt
 | `'stddev'` | The value plus and minus `amount` sample standard deviations of the whole series |
 
 `computeErrorBars` and `buildErrorBarSegments` in `@design7/core` give the same bars as plain data.
+
+## Quadrant
+
+`type="quadrant"` is a scatter plot cut in four by one vertical and one horizontal line. Each quadrant can be named and shows how many points it holds. Points come from `data`: `x` across, `value` up.
+
+| Prop / Input | Type | Default | Description |
+| --- | --- | --- | --- |
+| `quadrantSplit` | `{ x?: number; y?: number }` | median of each axis | Where the dividing lines sit, in data values |
+| `quadrantLabels` | `[string, string, string, string]` | none | Names of the quadrants: top right, top left, bottom left, bottom right |
+
+```tsx
+<Chart
+  type="quadrant"
+  data={[{ label: 'Search', x: 78, value: 84 }]}
+  quadrantSplit={{ x: 50, y: 50 }}
+  quadrantLabels={['Do next', 'Plan', 'Drop', 'Quick wins']}
+  showDataLabels
+/>
+```
+
+```html
+<d7-chart type="quadrant" [data]="features" [quadrantSplit]="{ x: 50, y: 50 }" [quadrantLabels]="names" />
+```

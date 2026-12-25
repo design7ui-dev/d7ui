@@ -37,6 +37,24 @@ import { Chart } from '@design7/react';
 
 :::
 
+## Org chart
+
+`type="org-chart"` draws a top-down tree of boxes: each parent sits centred over its children and each level is a row. It takes the same `treeData` as `radial-tree`; a node's `value` is shown under its name. A chart larger than its space is scaled down to fit and never scaled up. Hover a box for its level and who it reports to; the data table lists the same names with their level and manager.
+
+```tsx
+<Chart
+  type="org-chart"
+  treeData={{
+    label: 'Managing director',
+    children: [{ label: 'Engineering', value: 38, children: [{ label: 'Platform', value: 12 }] }],
+  }}
+/>
+```
+
+```html
+<d7-chart type="org-chart" [treeData]="company" />
+```
+
 ## World Map
 
 `WorldMap` (`<d7-world-map>`) draws country outlines bundled with the library, so it works offline. India is drawn with its official boundary.

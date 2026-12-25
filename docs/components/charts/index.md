@@ -1,6 +1,6 @@
 # Charts
 
-Design7 UI draws 39 chart types (plus `FinancialChart`) with Canvas 2D and SVG, in `@design7/react` and `@design7/angular`. Start with the [Charts Overview](/components/chart) for the shared features, then open the guide for the kind of chart you need.
+Design7 UI draws 43 chart types (plus `FinancialChart`) with Canvas 2D and SVG, in `@design7/react` and `@design7/angular`. Start with the [Charts Overview](/components/chart) for the shared features, then open the guide for the kind of chart you need.
 
 | Guide | What it covers |
 | --- | --- |

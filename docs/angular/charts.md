@@ -1,6 +1,6 @@
 # Angular Chart, FinancialChart, Sparkline & Gauge
 
-`@design7/angular` ships the same **Canvas 2D & SVG** chart suite as `@design7/react`: `<d7-chart>` (all 39 chart types), `<d7-financial-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
+`@design7/angular` ships the same **Canvas 2D & SVG** chart suite as `@design7/react`: `<d7-chart>` (all 43 chart types), `<d7-financial-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
 
 ```ts
 import {
@@ -106,7 +106,7 @@ The [chart guides](/components/charts/bar-line) have more examples for each char
 
 | Input | Type | Default | Description |
 | --- | --- | --- | --- |
-| `type` | `ChartType` | required | Any of 39 chart types (`bar`, `line`, `area`, `step-line`, `range-bar`, `range-area`, `baseline`, `pie`, `donut`, `scatter`, `radar`, `radar-area`, `radial-bar`, `radial-column`, `nightingale`, `waterfall`, `combo`, `funnel`, `cone-funnel`, `pyramid`, `heatmap`, `bubble`, `candlestick`, `hollow-candlestick`, `ohlc`, `hlc`, `high-low`, `heikin-ashi`, `histogram`, `boxplot`, `treemap`, `sunburst`, `sankey`, `chord`) |
+| `type` | `ChartType` | required | Any of 43 chart types (`bar`, `line`, `area`, `step-line`, `range-bar`, `range-area`, `baseline`, `pie`, `donut`, `scatter`, `radar`, `radar-area`, `radial-bar`, `radial-column`, `nightingale`, `waterfall`, `combo`, `funnel`, `cone-funnel`, `pyramid`, `heatmap`, `bubble`, `candlestick`, `hollow-candlestick`, `ohlc`, `hlc`, `high-low`, `heikin-ashi`, `histogram`, `boxplot`, `treemap`, `sunburst`, `sankey`, `chord`, `spike-ring`, `petal`, `radial-tree`, `edge-bundle`, `variable-sunburst`, `equi-volume`, `volume-profile`, `quadrant`, `org-chart`) |
 | `renderer` | `'auto' \| 'canvas' \| 'svg'` | `'auto'` | Renders via HiDPI Canvas 2D or SVG (`'auto'` switches above `canvasThreshold` points) |
 | `canvasThreshold` | `number` | `2000` | Threshold point count for automatic Canvas 2D promotion |
 | `xAxisType` / `yAxisType` | `'category' \| 'linear' \| 'time' \| 'log'` | auto | Explicit axis scaling |

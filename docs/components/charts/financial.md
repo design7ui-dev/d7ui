@@ -81,6 +81,37 @@ Time is not shown on these styles, so volume, overlays and drawings are off. The
 
 `defaultIndicators` takes `'sma'`, `'ema'`, `'bollinger'`, `'vwap'`, `'sar'`, `'keltner'`, `'ichimoku'` (drawn on the price pane) and `'rsi'`, `'macd'`, `'stochastic'`, `'atr'`, `'obv'`, `'volume-ma'`, `'williams-r'`, `'adx'` (drawn in a pane under it). The React chart can show several panes at once; the Angular chart shows one pane at a time.
 
+## Equi-volume
+
+`type="equi-volume"` draws each period as a box whose **width follows the volume**: a busy day is wide and a quiet day is narrow, side by side with no gaps. The body runs from open to close and the line from low to high. It takes the same `ohlcData` as a candlestick; a candle without a volume counts as `1`.
+
+```tsx
+<Chart type="equi-volume" ohlcData={bars} valueFormatter={(v) => `$${v.toFixed(2)}`} />
+```
+
+```html
+<d7-chart type="equi-volume" [ohlcData]="bars" />
+```
+
+## Volume profile
+
+`type="volume-profile"` shows **how much traded at each price level** as horizontal bars, green for volume on rising periods and red on falling ones. The dashed line marks the busiest level (the point of control) and the shaded band holds 70% of the volume (the value area). Each candle's volume is spread evenly from its low to its high.
+
+| Prop / Input | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ohlcData` | `ChartOhlcDatum[]` | none | Candles with a `volume` |
+| `profileBins` | `number` | `24` | How many price levels to group the volume into |
+
+```tsx
+<Chart type="volume-profile" ohlcData={bars} profileBins={24} />
+```
+
+```html
+<d7-chart type="volume-profile" [ohlcData]="bars" [profileBins]="24" />
+```
+
+`@design7/react-native` draws both types too, from the same `ohlcData`.
+
 ## Calculation functions in `@design7/core`
 
 The maths is available without a chart: `computeWilliamsR`, `computeADX`, `computeKeltnerChannels`, `computeIchimoku`, `computeKagi`, `computePointAndFigure` and `computeErrorBars`, next to the existing `computeRSI`, `computeMACD`, `computeOBV`, `computeRenkoBricks` and others. Each returns plain arrays with `null` while an average is still filling.
