@@ -112,6 +112,50 @@ Time is not shown on these styles, so volume, overlays and drawings are off. The
 
 `@design7/react-native` draws both types too, from the same `ohlcData`.
 
+## Compare symbols
+
+Pass other symbols as `compare` and `FinancialChart` shows a **Compare** button. Switched on, the price pane becomes one line per symbol, each as the percent change from the first close in the chosen range, so symbols with very different prices can be read together. Each symbol is lined up on the main symbol's labels; a day a comparison lacks keeps its last value. It works in React, Angular and React Native.
+
+| Prop / Input | Type | Description |
+| --- | --- | --- |
+| `compare` | `{ name: string; data: { label: string; close: number }[] }[]` | Symbols to compare with the main one. The button shows only when this is not empty |
+
+```tsx
+<FinancialChart
+  symbol="D7UI"
+  data={bars}
+  compare={[{ name: 'NORTH', data: northBars }]}
+/>
+```
+
+```html
+<d7-financial-chart symbol="D7UI" [data]="bars" [compare]="[{ name: 'NORTH', data: northBars }]" />
+```
+
+`buildCompareSeries(mainName, mainBars, others)` in `@design7/core` does the maths without a chart and returns `{ categories, series }` ready for a line `Chart`.
+
+## Live data
+
+Feed a chart without rebuilding the array by hand. Each helper in `@design7/core` returns a **new** array, so it drops straight into state or a signal.
+
+| Helper | Use |
+| --- | --- |
+| `updateLastOhlcTick(bars, price, volumeDelta?)` | A quote arrives: move the open bar's close, widen its high or low, add volume |
+| `appendOhlcTick(bars, bar, maxPoints?)` | A bar closes: start the next one, keeping only the newest `maxPoints` |
+| `updateLastDatumPoint(data, value)` | Replace the latest value of a line, bar or area |
+| `appendDatumPoint(data, point, maxPoints?)` | Add a point and keep a sliding window |
+
+```tsx
+import { appendOhlcTick, updateLastOhlcTick } from '@design7/core';
+
+setBars((b) => updateLastOhlcTick(b, price, volume)); // each quote
+setBars((b) => appendOhlcTick(b, nextBar, 60)); // each new bar
+
+<Chart type="candlestick" ohlcData={bars} liveTick />
+```
+
+`liveTick` marks the latest point with a pulse. The React live example on the Candlestick page runs a simulated feed with these helpers.
+
 ## Calculation functions in `@design7/core`
 
 The maths is available without a chart: `computeWilliamsR`, `computeADX`, `computeKeltnerChannels`, `computeIchimoku`, `computeKagi`, `computePointAndFigure` and `computeErrorBars`, next to the existing `computeRSI`, `computeMACD`, `computeOBV`, `computeRenkoBricks` and others. Each returns plain arrays with `null` while an average is still filling.
