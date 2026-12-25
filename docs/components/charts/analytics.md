@@ -57,3 +57,24 @@ import { Chart } from '@design7/react';
 - **`syncId`**: Links hover crosshairs and inspection tooltips across multiple charts sharing the same `syncId` via `@design7/core` `publishChartSync` / `subscribeChartSync`.
 
 Live demos: [React Heatmap & Stats](https://d7ui.com/playground?doc=chart-analytics) · [Angular Heatmap & Stats](https://d7ui.com/angular/playground/chart-analytics)
+
+## Error bars
+
+`errorBars` draws a stem and two caps for every value of line, area and grouped bar series. It is not drawn on stacked charts. The same prop works in `@design7/react` `<Chart>`, `@design7/angular` `<d7-chart [errorBars]>` and `@design7/react-native` `<Chart>`.
+
+```tsx
+<Chart
+  type="line"
+  categories={months}
+  series={[{ name: 'North', data: [310, 335, 352] }]}
+  errorBars={{ mode: 'percent', amount: 5 }}
+/>
+```
+
+| `mode` | Size of each bar |
+| --- | --- |
+| `'fixed'` (default) | The value plus and minus `amount` |
+| `'percent'` | The value plus and minus `amount` percent of the value |
+| `'stddev'` | The value plus and minus `amount` sample standard deviations of the whole series |
+
+`computeErrorBars` and `buildErrorBarSegments` in `@design7/core` give the same bars as plain data.
