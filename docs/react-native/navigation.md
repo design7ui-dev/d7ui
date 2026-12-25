@@ -70,3 +70,15 @@ The same destinations as a bottom bar on a phone, a rail on a tablet and a drawe
 **Accessibility**
 
 - The navigation keeps one accessible name in every layout.
+
+## Bars, Drawers, Tabs & Breadcrumbs (`0.11.0`)
+
+- **`NavigationBar` & `BottomToolbar` / `ToolbarButton`:** Adaptive iOS/Android header (`variant?: 'large' | 'medium' | 'inline' | 'inline-start'`, `onBack?`, `actions?`) and floating bottom action bar.
+- **`NavigationDrawer` & `Tabs`:** Active-pill drawer menu (`items`, `value`, `onChange`) and badge-capable horizontal tab strip.
+- **`Breadcrumb`:** Path trail with automatic ellipsis collapse when `maxItems` is exceeded (`items`, `maxItems?`).
+
+## SideNav, ScreenHeader and tab bar looks (`0.11.0`)
+
+- **`SideNav`:** the app sidebar. A large title, an optional `banner`, `sections` of rows (icon, chevron or trailing node, unread dot), folding section headers and a floating `footer` bar with the account, a search field and a create button. It draws the list and reports presses; sliding it over the screen is up to your navigation. `value` marks the current row.
+- **`ScreenHeader`:** a large title under round buttons: `leading` (for example the menu that opens a sidebar) and `actions` joined in one capsule. It draws no bar background, so use it over a list or board that scrolls beneath.
+- **`TabBar` `variant`:** `'bar'` (default) is a flat full-width bar with a hairline on iOS; `'floating'` keeps the glass pill, which is also used when the bar has an `action`. `showLabels={false}` makes an icon-only bar; each tab keeps its accessible name.

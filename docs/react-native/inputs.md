@@ -39,7 +39,7 @@ Type in the fields; the email error clears when the address is valid.
 
 ```tsx
 <TextInput label="Company" required value={company} onChangeText={setCompany}
-  placeholder="Northwind Traders" helperText="As it appears on invoices" />
+  placeholder="Harborline Traders" helperText="As it appears on invoices" />
 <TextInput label="Email" value={email} onChangeText={setEmail}
   keyboardType="email-address" autoCapitalize="none" error={emailError} />
 <TextInput label="Customer ID" value="CUS-10442" disabled />
@@ -267,4 +267,12 @@ Initials in three sizes, and as a list item leading element.
 **Accessibility**
 
 - Announced as an image named after the person.
+
+## Additional Form, Dropdown & Picker Controls (`0.11.0`)
+
+- **`Form` & `useFormContext`:** Shared validation context (`errors?`, `errorSummary?`, `layout?`, `disabled?`, `onSubmit?` with busy spinner state).
+- **`TextBox`, `MaskedTextBox`, `NumericTextBox`, `OtpInput`, `TagInput` & `CheckboxGroup`:** Rich inputs with prefix/suffix/clear (`TextBox`), pattern masking (`MaskedTextBox`), clamped steppers (`NumericTextBox`), single-field SMS/paste OTP entry (`OtpInput`), validated tag pills (`TagInput`), and ordered checkbox lists (`CheckboxGroup`).
+- **`DropdownList`, `ComboBox`, `MultiSelect`, `AutoComplete`, `TreeSelect` & `ListBox`:** Bottom-sheet pickers with search, creatable entries, multi-selection, typeahead filtering (`filterOptions`), hierarchical tree selection, and dual-list transfer (`ListBox`).
+- **`SelectButton`, `SegmentedControl`, `Stepper`, `DropdownButton`, `SplitButton` & `FloatingActionButton`:** Choice bars, compact incrementers, action menu buttons, and corner FABs (`extended?`, `position?`, `size?`).
+- **`DatePicker`, `TimePicker`, `DateRangePicker`, `DateTimePicker` & `ColorPicker`:** Sheet-based calendar, 12h/24h time, date-range, datetime, and hex swatch/slider pickers.
 

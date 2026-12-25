@@ -86,14 +86,14 @@ The iOS look keeps WCAG 2.2 AA contrast. Text and button fills use darker shades
 `ListSection` and `ListRow` build grouped lists. `ListSection` takes `title`, `footer` and `inset` (default `true`; `false` gives plain full-width rows, as in an indexed list). `ListRow` takes `title`, `subtitle`, `detail`, `leading`, `trailing`, `accessory` (`'chevron'`), `action` (a centred accent-coloured row), `destructive`, `onPress` and `swipeActions`. Swipe actions show round coloured buttons and are also exposed as screen reader actions on the row.
 
 ```tsx
-<ListSection title="Northwind Traders">
+<ListSection title="Harborline Traders">
   <ListRow title="Owner" detail="Priya Nair" accessory="chevron" onPress={openOwner} />
   <ListRow title="Renewal" trailing={<ValuePill label="June 2026" onPress={pickDate} />} />
   <ListRow title="Seats" trailing={<Stepper label="Seats" value={seats} onChange={setSeats} min={1} />} />
   <ListRow action title="Log a call" onPress={logCall} />
 </ListSection>
 
-<ListRow title="Northwind renewal" subtitle="Due this month"
+<ListRow title="Harborline renewal" subtitle="Due this month"
   swipeActions={[{ key: 'drop', label: 'Drop', color: 'danger', icon: <Icon name="close" />, onPress: drop }]} />
 ```
 
@@ -116,7 +116,7 @@ Controls that sit at the end of a row:
   <TextInput label="Title" value={title} onChangeText={setTitle} />
 </Sheet>
 
-<Menu visible={menuOpen} onClose={closeMenu} title="Northwind renewal"
+<Menu visible={menuOpen} onClose={closeMenu} title="Harborline renewal"
   items={[
     { key: 'edit', label: 'Edit deal', onPress: edit },
     { key: 'delete', label: 'Delete deal', destructive: true, onPress: askDelete },
@@ -138,7 +138,7 @@ Controls that sit at the end of a row:
 `ContextMenu` is a floating menu for one item: a row of up to four icon `quickActions`, then `items` with dividers (`separatorBefore`), `disabled` and `destructive` items, and submenus (an item with its own `items`). Choosing an action closes the menu and then runs it. `anchor` (`{ x, y }`) sets where it opens. It is announced as a menu; a submenu item carries a hint.
 
 ```tsx
-<ContextMenu visible={open} onClose={close} label="Northwind renewal"
+<ContextMenu visible={open} onClose={close} label="Harborline renewal"
   quickActions={[{ key: 'attach', label: 'Attach', icon: clipIcon, onPress: attach }]}
   items={[
     { key: 'edit', label: 'Edit deal', onPress: edit },
@@ -185,3 +185,7 @@ The keyboard itself is the system keyboard; `FindBar` and `KeyboardToolbar` draw
 - Stepper buttons announce "Increase" and "Decrease" with their label; the time wheels are adjustable controls.
 - Floating bars use translucent fills with a hairline edge; text keeps AA contrast on the fill in both modes.
 - The look needs no extra dependency. Blur behind floating bars is not part of the package; the bars use a flat translucent fill.
+
+## Shapes and the tab bar (`0.11.0`)
+
+Grouped lists, cards and `StatCard` use a 14 pt radius and sheets a 16 pt radius on the iOS look; `Accordion` rows are separated by hairlines. The `TabBar` is a flat bar by default (see [Navigation](./navigation)); pass `variant="floating"` for the glass pill.

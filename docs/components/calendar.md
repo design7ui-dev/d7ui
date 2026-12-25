@@ -20,7 +20,7 @@ import { Calendar } from '@design7/react';
 | `min` / `max` | `string` (ISO) | Selectable bounds |
 | `showFooter` | `boolean` | Footer with a Today shortcut (default `true`) |
 
-Day buttons are labelled with the full date (for example "Thursday, December 10, 2026"). Select a day in tests with its `data-iso` attribute.
+In `'range'` mode, hovering days highlights the live range preview between start and end caps. Day buttons are labelled with the full date (for example "Thursday, December 10, 2026"). Select a day in tests with its `data-iso` attribute.
 
 ## Keyboard
 

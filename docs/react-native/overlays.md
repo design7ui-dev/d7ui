@@ -17,7 +17,7 @@ Tap "Edit deal" to open the sheet inside the phone.
 ```tsx
 <Sheet visible={open} onClose={() => setOpen(false)} title="Edit deal"
   footer={<Button block onPress={save}>Save</Button>}>
-  <TextInput label="Deal name" defaultValue="Northwind renewal" />
+  <TextInput label="Deal name" defaultValue="Harborline renewal" />
 </Sheet>
 ```
 
@@ -130,4 +130,11 @@ const id = toast.show({ message: 'Contact archived', duration: 0,
 
 - Announced as an alert without moving focus.
 - Actions and the dismiss button stay reachable.
+
+## Contextual Overlays & Command Palette (`0.11.0`)
+
+- **`Popconfirm` & `Popover`:** Trigger-anchored confirmation prompt (`title`, `description?`, `tone?: 'default' | 'danger'`, `onConfirm?`) and rich sheet popover (`content`, `title?`, `label?`).
+- **`Tooltip`:** Long-press hint bubble paired with `accessibilityHint` (`content`, `placement?: 'top' | 'bottom'`, `duration?`).
+- **`CommandPalette`:** Searchable bottom-sheet launcher with grouped items, nested children drill-down, async `onSearch?`, and live result announcements (`items`, `open`, `onOpenChange`, `onSelect?`).
+- **`ContextMenu` & `FaceIdPrompt`:** Nested row action menu with `quickActions?` and biometric verification status overlay (`visible`, `status`, `label`).
 

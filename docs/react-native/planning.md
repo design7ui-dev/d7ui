@@ -116,3 +116,17 @@ Events in order, each with a status mark and word, a time and a detail.
 **Accessibility**
 
 - Status is a mark and a word, never colour alone.
+
+## Dashboards, Spreadsheets & Inline Charts (`0.11.0`)
+
+- **`DashboardLayout` & `DashboardGrid`:** Responsive 12-column card dashboard with fold, expand-to-sheet, loading/error/empty states, and Move up/down reordering (`panels`, `editable?`, `onOrderChange?`).
+- **`Spreadsheet`:** Multi-sheet formula grid (`rows?`, `cols?`, `value?`, `defaultValue?`, `sheets?`, `formats?`) powered by `@design7/core`.
+- **`Sparkline` & `Gauge` (`@design7/react-native/charts`):** Inline `line` / `area` / `bar` / `winloss` sparklines and `radial` / `bullet` / `linear` gauges with target markers.
+
+## Kanban on the platform looks (`0.11.0`)
+
+On the iOS and Android looks, cards follow the platform shape and each card has a visible more button.
+
+- **Drag:** press and hold a card to lift it, then drag it to another column or position. `onCardMove(cardId, toColumnKey)` and `onCardReorder(cardId, columnKey, newIndex)` report the drop. Columns also page by swiping, and the column switcher stays available. Screen readers announce lifting and the drop position.
+- **Card menu:** `onCardEdit` adds an Edit row and `onCardDelete` adds a Delete row in the danger colour. Ask for confirmation in your delete handler.
+- `onCardPress` opens your own detail view; `onAddCard`, `showFilterBar` and `maxCardsPerColumn` work as before.

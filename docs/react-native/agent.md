@@ -73,3 +73,21 @@ The orb, what the agent is doing now, a step progress bar, elapsed time and Try 
 
 - Progress is read as "Step 1 of 3".
 - Changes of state are announced, not every tick of the timer.
+
+## VoiceScreen (`0.11.0`)
+
+A full-screen voice conversation: a large `AgentOrb` in the middle, round buttons in the header and a bottom bar with an optional text field, a mute button and a close button. The screen only shows the state; your app owns the speech engine.
+
+```tsx
+<VoiceScreen
+  state="listening" level={micLevel}
+  status={{ title: 'Listening', subtitle: 'Go ahead, I am here' }}
+  muted={muted} onMutedChange={setMuted}
+  settings={[{ key: 'voice', label: 'Voice', value: 'Warm' }]}
+  onSubmitText={send} onClose={close}
+/>
+```
+
+- `status` shows a heading above the orb, and `micBlocked` shows a notice when the microphone is not allowed.
+- `level` (0 to 1) swells the orb while listening. `onMenu` adds a menu button; `settings` adds a settings button that opens a sheet.
+- Every control is at least 44 pt, the state is announced, and `reduceMotion` stills the orb.

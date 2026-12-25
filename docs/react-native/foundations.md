@@ -49,7 +49,7 @@ Themed text with four typography presets. Every React Native Text prop passes th
 Title, body, muted and caption text, plus a truncated line.
 
 ```tsx
-<Text variant="title" accessibilityRole="header">Northwind renewal</Text>
+<Text variant="title" accessibilityRole="header">Harborline renewal</Text>
 <Text>The customer asked for a two-year term.</Text>
 <Text variant="muted">Last contacted 3 days ago</Text>
 <Text variant="caption">Updated 09:41</Text>
@@ -104,7 +104,7 @@ A raised surface with an optional title and subtitle.
 The four elevation steps.
 
 ```tsx
-<Card title="Northwind renewal" subtitle="Due Friday · $48,000" elevation="md">
+<Card title="Harborline renewal" subtitle="Due Friday · $48,000" elevation="md">
   <Text variant="muted">Negotiation</Text>
 </Card>
 ```
@@ -209,4 +209,14 @@ import { Icon } from '@design7/react-native/icon';
 **Accessibility**
 
 - Decorative and hidden from screen readers unless accessibilityLabel is set.
+
+## Extended Primitives (`0.11.0`)
+
+- **`Accordion`:** Expandable sections (`items`, `multiple?`, `expandedIds?`, `defaultExpandedIds?`, `onChange?`) with 44pt disclosure headers.
+- **`Alert`:** Severity banner (`severity?: 'info' | 'success' | 'warning' | 'danger'`, `title?`, `action?`, `onClose?`).
+- **`AvatarGroup` & `ChipList`:** Overflow avatar stack (`items`, `max?`, `size?`) and multi-chip filter/tag bar (`items`, `selectedKeys?`, `onSelect?`, `onRemove?`, `scroll?`).
+- **`CodeBlock` & `CopyButton`:** Syntax/line-numbered code panel (`code`, `language?`, `title?`, `showLineNumbers?`, `onCopy?`) and standalone copy trigger (`value`, `onCopy?`, `label?`, `copiedLabel?`).
+- **`EmptyState` & `StatCard`:** Zero-data prompt (`title`, `description?`, `icon?`, `action?`) and KPI metric card (`label`, `value`, `trend?`, `trendDirection?`, `trendSentiment?`, `loading?`).
+- **`LayoutGrid`, `ResponsiveContainer` & `Splitter`:** Multi-column layout (`columns?`, `minChildWidth?`, `gap?`), size reporter (`aspectRatio?`, `height?`, `children`), and adjustable split view (`first`, `second`, `orientation?`, `defaultSplit?`).
+- **`ProgressBar`, `Spinner`, `Skeleton` & `Rating`:** Determinate/indeterminate progress (`value?`, `max?`, `showValue?`, `variant?`), activity spinner (`size?`, `label?`), reduce-motion-aware placeholders (`variant?`, `lines?`), and 5-star rating (`value?`, `allowClear?`, `onChange?`).
 

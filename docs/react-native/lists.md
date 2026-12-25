@@ -15,7 +15,7 @@ A list row with a title, subtitle and leading and trailing elements.
 Selectable, disabled and read-only rows.
 
 ```tsx
-<ListItem title="Priya Nair" subtitle="Northwind · Negotiation"
+<ListItem title="Priya Nair" subtitle="Harborline · Negotiation"
   leading={<Avatar name="Priya Nair" size="sm" />}
   trailing={<Badge label="Hot" variant="danger" />}
   selected={selected === 'a'} onPress={() => setSelected('a')} />
@@ -118,4 +118,12 @@ const [doc, setDoc] = useState(createGridDoc('id', columns, rows));
 
 - Header cells report their sort state; resize and reorder have button alternatives to dragging.
 - Row selection and the result count are announced.
+
+## Structured Data, Filtering & Reading (`0.11.0`)
+
+- **`TreeView` & `TreeGrid`:** Expandable hierarchy list and hierarchical table with 44pt disclosure toggles and row depth announcements.
+- **`PivotTable`:** Cross-tab summary (`rowField`, `colField`, `valueField`, `aggregate?: 'sum' | 'count' | 'avg' | 'min' | 'max'`, `formatValue?`) with frozen row headers.
+- **`QueryBuilder`:** Touch `AND`/`OR` rule builder outputting `@design7/core` `FilterGroup` ASTs.
+- **`Carousel`, `Pager`, `Toolbar`, `ToolbarGroup` & `ToolbarSpacer`:** Paged slide deck with Previous/Next 44pt buttons, range/page-size pagination bar, and wrapping/scrollable action bar.
+- **`MarkdownViewer`:** Safe AST Markdown renderer (`content`, `onLinkPress?`, `onCopyCode?`, `hideImages?`).
 

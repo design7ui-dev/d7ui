@@ -39,8 +39,8 @@ All components below are zero-dependency React components exported from `@design
 
 ## Command, Query & Workflow Primitives
 
-- **`CommandPalette`:** Global `Cmd+K` / `Ctrl+K` command modal (`items: CommandItem[]`, `open?`, `defaultOpen?`, `onOpenChange?`, `onSearch?` for async search, `onSelect?`, `enableShortcut?`, nested `children` scopes; `@design7/angular` includes stacked `Escape` handling and reduced-motion exit transitions).
+- **`CommandPalette`:** Global `Cmd+K` / `Ctrl+K` command modal (`items: CommandItem[]`, `open?`, `defaultOpen?`, `onOpenChange?`, `onSearch?` for async search, `onSelect?`, `enableShortcut?`, nested `children` scopes; includes stacked `Escape` handling and reduced-motion exit transitions in `@design7/react` and `@design7/angular`).
 - **`QueryBuilder`:** Visual recursive `AND`/`OR` rule builder (`fields: QueryBuilderField[]`, `value?`, `defaultValue?`, `onChange?`, `maxDepth?`) outputting `@design7/core` `FilterGroup` trees compatible with `filterByGroup` and `applyFilter`.
 - **`EmptyState`:** Standardized zero-data / search-miss container (`title`, `description?`, `icon?`, `actions?`, `compact?`, `variant?: 'default' | 'bordered'`).
-- **`Timeline`:** Chronological audit log or milestone stream (`items: TimelineItem[]`, `orientation?: 'vertical' | 'horizontal'`, plus `interactive?` / `itemClick` with arrow-key navigation in `@design7/angular`).
+- **`Timeline`:** Chronological audit log or milestone stream (`items: TimelineItem[]`, `orientation?: 'vertical' | 'horizontal'`, `interactive?`, and `onItemClick?` / Angular `(itemClick)` with arrow/`Home`/`End` roving keyboard navigation).
 - **`CodeBlock` & `CopyButton`:** Code snippet display with optional line numbers, language badge, and clipboard `<CopyButton>` (`code`, `language?`, `title?`, `showCopy?`, `showLineNumbers?`).
