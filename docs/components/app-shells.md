@@ -20,6 +20,22 @@ import { AdminShell } from '@design7/react';
 
 Helpers: `useSizeClass()` and `SizeClassProvider` read or force the size class; `useDataset(options)` returns `{ dataset, state }` so grid, board and timeline views share one set of records.
 
+## Settings page
+
+`SettingsShell` (`<d7-settings-shell>`) is a title, one tab per section and a single form column, with an optional side panel that moves below on narrow screens.
+
+```tsx
+<SettingsShell
+  title="Settings"
+  sections={[
+    { id: 'profile', label: 'Profile', content: <TextBox label="Full name" />, aside: <Card title="Danger zone">…</Card> },
+    { id: 'notifications', label: 'Notifications', content: <NotificationFields /> },
+  ]}
+/>
+```
+
+In Angular each section takes `contentTemplate` and `asideTemplate`.
+
 ## Keyboard
 
 | Keys | Action |

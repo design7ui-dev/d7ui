@@ -64,3 +64,14 @@ import { SelectButton } from '@design7/react';
 />
 ```
 
+## `SelectionBar`
+
+Bulk actions for the rows or items selected in a grid or list. It is hidden while `count` is 0 and announces the count.
+
+```tsx
+<SelectionBar count={keys.size} onClear={clear}>
+  <Button size="sm" variant="outline" onClick={archive}>Archive</Button>
+</SelectionBar>
+```
+
+Angular: `<d7-selection-bar [count]="count" (clear)="clear()">` with the buttons as content.

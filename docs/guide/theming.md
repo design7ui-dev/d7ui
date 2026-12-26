@@ -48,6 +48,21 @@ Override any `--d7-*` variable in your own stylesheet after importing `@design7/
 }
 ```
 
+## Optional Modern Look
+
+From `0.14.0` a second look ships beside the current one: new neutrals, stronger control borders, one focus ring, pill badges and two densities. Nothing changes until you opt in.
+
+```tsx
+import '@design7/themes/base.css';
+import '@design7/themes/light.css';
+import '@design7/themes/dark.css';
+import '@design7/themes/modern.css';
+
+<div data-d7-look="modern" data-d7-theme="light">{app}</div>
+```
+
+Add `data-d7-density="compact"` or `"comfortable"` to tighten or open up controls and rows. To go back, remove `data-d7-look`.
+
 ## Programmatic Design Tokens (`@design7/tokens`, `0.4.0`)
 
 Need token values in TypeScript or JavaScript (for example to style canvas/SVG charts or generate custom stylesheets)? Install [`@design7/tokens`](/api/tokens):

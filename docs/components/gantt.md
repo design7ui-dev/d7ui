@@ -287,6 +287,10 @@ The project summary row and empty rows are skipped. Constraints the Gantt does n
 - **Resize grid columns** by dragging the right edge of a column header. When the columns are wider than the grid panel, the grid scrolls horizontally; drag the divider to change the panel width. The divider has a visible grip and is keyboard operable: focus it and press Left or Right.
 - **Drag feedback:** while you drag a bar, a badge above it shows its length and, without a working calendar, its start date.
 
+## Moving a task without dragging
+
+Select a task, then use **Move task** in the toolbar: Move earlier, Move later, Shorter or Longer. Alt+Arrow keys do the same from a focused bar.
+
 ## Accessibility
 
 The task list is exposed as an ARIA `grid` (`aria-label="Task list"`) with `row`, `columnheader` and `gridcell` roles, and the Gantt itself is a labelled region: pass `aria-label` to name it. It is keyboard operable (see Interactions), shows a visible focus ring, and meets WCAG 2.2 AA contrast in the Light and Dark themes.

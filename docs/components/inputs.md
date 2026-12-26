@@ -31,6 +31,8 @@ import { SearchIcon, TextBox } from '@design7/react';
 | `appearance` | `'outlined' \| 'filled' \| 'underlined'` | `'outlined'` | Field visual style |
 | `disabled` / `readOnly` / `required` | `boolean` | `false` | Input flags |
 
+For a password field use `type="password"` with `showPasswordToggle`; the Show button is reachable with Tab.
+
 ## `TextArea`
 
 | Prop | Type | Default | Description |

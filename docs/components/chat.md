@@ -85,6 +85,20 @@ import { ChatProvider, MessageList, Composer, RunControls } from '@design7/react
 </ChatProvider>
 ```
 
+## Model and tools menu
+
+`ModelMenu` (`<d7-model-menu>`) picks one model and switches tools on or off. It opens above the composer; toggling a tool keeps it open.
+
+```tsx
+<ModelMenu
+  models={[{ id: 'standard', label: 'Standard model' }, { id: 'fast', label: 'Fast model' }]}
+  value={model}
+  onChange={setModel}
+  tools={[{ id: 'search', label: 'Search sources', checked: search }]}
+  onToolToggle={(id, on) => setSearch(on)}
+/>
+```
+
 ## Agent parts
 
 These render the structured parts an agent streams back. They take plain data, so you can also use them outside `Chat`.
