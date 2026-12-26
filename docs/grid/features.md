@@ -89,6 +89,19 @@ A change shows at once and is written in row order. A refused value is rolled ba
 
 The column menu (right-click a header, or Shift+F10) has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
 
+## Database View
+
+`DatabaseView` (Angular: `d7-database-view`) is a table people can shape. It combines saved views, a grid with inline editing, columns that can be added, renamed, retyped and deleted, and rows that open as a side panel or a full page.
+
+```tsx
+const { dataset } = useDataset({ properties, rows });
+
+<DatabaseView aria-label="Jobs" dataset={dataset} views={views} onViewsChange={setViews}
+  activeViewId={active} onActiveViewChange={setActive} editableColumns editableViews />
+```
+
+Both `editableColumns` and `editableViews` are off unless you set them. Column types are text, number, money, date, date range, select, multi-select, status, person, checkbox, link and email. Changing a type converts the values and says how many will be cleared; `dataset.undo()` brings them back. `RowPage` (Angular: `d7-row-page`) is the row panel on its own.
+
 ## Saved Views
 
 `ViewBar` (Angular: `d7-view-bar`) sits above a grid and shows view tabs, filter and sort chips, grouping, search and an optional **New** button. Give it the same `state` you give the grid.
