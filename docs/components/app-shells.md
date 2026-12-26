@@ -20,4 +20,15 @@ import { AdminShell } from '@design7/react';
 
 Helpers: `useSizeClass()` and `SizeClassProvider` read or force the size class; `useDataset(options)` returns `{ dataset, state }` so grid, board and timeline views share one set of records.
 
+## Keyboard
+
+| Keys | Action |
+| --- | --- |
+| Ctrl or Cmd + B | Show or hide the sidebar. |
+| Arrow keys, Home, End on a separator | Resize the panes on either side. |
+| Enter on a separator | Collapse or restore a collapsible pane. |
+| Escape | Close a drawer or sheet and return focus to where it was opened. |
+
+The chat, document and team layouts put their main area in a `main` landmark, so use one of them per page.
+
 Try them in the [React demo](https://d7ui.com/components/react/app-shell).
