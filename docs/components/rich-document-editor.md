@@ -129,3 +129,7 @@ Angular uses the same names as inputs; it emits `valueChange` (a `RichDoc`), `va
 - **Typing aids:** the default placeholder in Angular hints at `/` for commands, `@` for mentions and `#` for a heading.
 - **Shared format:** the document is plain JSON (`RichDoc` or `RichDocV2`), so you can save it, send it to a server, and open it in any of the three editors.
 - **Not documented here:** the full block and mark schema, the `DocumentAiAdapter` request and response shapes and the version snapshot shape; see the type definitions shipped with the packages.
+
+## `DocumentEditor` toolbar buttons
+
+`toolbarItems` lists the buttons to show: `undo`, `redo`, `paragraph`, `heading1`, `heading2`, `heading3`, `bold`, `italic`, `underline`, `strikethrough`, `code`, `bulletList`, `numberList`, `blockquote`, `codeBlock`, `divider`, `link`, `image`, `table`, `mention`, `alignLeft`, `alignCenter`, `alignRight`, `clearFormatting`.

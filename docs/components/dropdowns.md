@@ -108,3 +108,15 @@ Multi-value chip selector with built-in popup search filter.
 | `itemTemplate` | `OptionRenderer` | — | Custom option renderer |
 | `label` / `helperText` / `error` | `string` | — | Field metadata |
 | `disabled` / `required` | `boolean` | `false` | Field flags |
+
+## Records and value types
+
+The dropdowns accept your own records: name the fields with `labelField` and `valueField`, and the value keeps its type (number, `Date` or object). Use `compareWith` when values are objects.
+
+```tsx
+<DropdownList<number> label="Team" options={teams} labelField="team" valueField="id" value={teamId} onChange={setTeamId} />
+```
+
+## `TreeSelect` choices and search
+
+`multiple` or `showCheckbox` choose several nodes, with `values`, `defaultValues` and `onValuesChange` (Angular `valuesChange`). Checking a branch checks its children. `searchable` adds a filter box; `filterType` and `onFilterChange` adjust it. A node's `value` can be any type.

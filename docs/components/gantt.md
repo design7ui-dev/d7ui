@@ -294,3 +294,15 @@ Select a task, then use **Move task** in the toolbar: Move earlier, Move later, 
 ## Accessibility
 
 The task list is exposed as an ARIA `grid` (`aria-label="Task list"`) with `row`, `columnheader` and `gridcell` roles, and the Gantt itself is a labelled region: pass `aria-label` to name it. It is keyboard operable (see Interactions), shows a visible focus ring, and meets WCAG 2.2 AA contrast in the Light and Dark themes.
+
+## Columns, templates and methods
+
+`columns` chooses the grid columns (`field`, `header`, `width`, `visible`, `render`). `renderTaskbar`, `renderLabel`, `renderTooltip` and `taskbarClass` change the bars; Angular uses the `d7GanttCell`, `d7GanttTaskbar`, `d7GanttLabel` and `d7GanttTooltip` templates.
+
+```html
+<d7-gantt [tasks]="tasks" [columns]="columns">
+  <ng-template d7GanttTaskbar let-task>{{ task.progress }}%</ng-template>
+</d7-gantt>
+```
+
+React takes an `apiRef`; Angular exposes the same methods on the component: `expandAll`, `collapseAll`, `scrollToDate`, `nextTimeSpan`, `previousTimeSpan`, `refresh`, `clearSelection`, `getExportData`, `csvExport` and `pdfExport`. `getExportData` returns the columns and rows to pass to `@design7/excel-export` for an `.xlsx` file.

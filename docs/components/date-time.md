@@ -50,3 +50,6 @@ Since 0.14.0, `DatePicker` and `DateRangePicker` take `weekStartsOn?: 0 | 1` (Su
 - **`DateRangePicker`:** Popover range selector (`value?: [string | null, string | null]`, `defaultValue?`, `onChange?`, `min?`, `max?`, `showClearButton?`, `size?`, `label?`). Supports `ArrowDown` open, fit-content popup sizing (`matchAnchorWidth`), calendar arrow navigation, and `Escape` close with trigger focus return.
 - **`DateTimePicker`:** Combined calendar + time-slot picker (`value?: string | null` `YYYY-MM-DDTHH:mm`, `displayFormat?` for the date part such as `DD/MM/YYYY`, `defaultValue?`, `onChange?`, `min?`, `max?`, `step?`, `showClearButton?`, `size?`, `label?`). Supports `Tab` between calendar and time list, `ArrowUp`/`ArrowDown`/`Home`/`End`/`Enter` on time slots, and `Escape` close.
 
+## Date input mask
+
+`<DatePicker mask displayFormat="DD/MM/YYYY" />` adds the separators while digits are typed (Angular `[mask]="true"`).

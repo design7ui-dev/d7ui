@@ -84,3 +84,7 @@ import { Chart } from '@design7/react';
 With `onPointClick` (or `interactive`) enabled: `Tab` focuses chart points, arrow keys navigate between points, `Home` / `End` jump to the first / last point, `Enter` or `Space` activates the focused point, and `Escape` clears a pinned tooltip.
 
 Live demos: [React Charts Overview](https://d7ui.com/playground?doc=chart) · [Angular Charts Overview](https://d7ui.com/angular/playground/chart)
+
+## Fixed axis limits
+
+`yAxisMin`, `yAxisMax` and `yAxisInterval` set the value axis; marks outside the limits are cut off. The canvas renderer does not cut them.

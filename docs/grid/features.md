@@ -203,3 +203,25 @@ For large datasets or wide tables, **Virtual Grid** (`<Grid virtualizeRows />` /
 
 - Set `showExport` on `<Grid>` for built-in CSV export of the current view or all filtered rows (or intercept with `onExportCsv`).
 - For native `.xlsx` spreadsheets, pair `<Grid>` or `GridState` with [`@design7/excel-export`](/api/excel-export).
+
+## Grid Methods
+
+React takes an `apiRef`; Angular exposes the same methods on the component.
+
+```tsx
+const api = useRef<GridHandle<Order>>(null);
+<Grid apiRef={api} data={orders} columns={columns} rowKey={(o) => o.id} onDataChange={setOrders} />;
+api.current?.addRecord(order, 0);
+```
+
+The methods are `refresh`, `goToPage`, `search`, `getSelectedRows`, `clearSelection`, `selectRow`, `showColumns`, `hideColumns`, `getColumns`, `getVisibleRows`, `openColumnChooser`, `addRecord`, `deleteRecord`, `setCellValue`, `setRowData`, `closeEdit` and `pdfExport`. `onDataChange` (Angular `dataChange`) reports the rows after a change made this way.
+
+`beforeSort`, `beforeFilter`, `beforePage`, `beforeEdit` and `beforeSave` can stop a change by returning `false`. Angular adds the `d7GridHeader` and `d7GridEdit` templates for header cells and cell editors.
+
+## PDF Export
+
+`pdfExport({ title, fileName, scope, pageSize, orientation })` downloads the visible columns as a PDF file. `scope` is `'all'` (rows matching the filters, the default) or `'view'` (the current page). `buildPdfTable(rows, columns, options)` from `@design7/core` returns the same file as bytes. The file uses the built-in Helvetica fonts, which cover Western European text; other characters appear as `?`.
+
+## TreeGrid Sorting, Resizing & Paging
+
+`sortable` sorts each level on its own; a column can turn it off with `sortable: false` or compare with `comparer`. `sort` and `onSortChange` (Angular `sortChange`) control it. `resizable` lets columns be resized, and `pageSize` with `page` and `onPageChange` pages by top-level branches.

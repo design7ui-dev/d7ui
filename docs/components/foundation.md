@@ -69,3 +69,6 @@ Hierarchical tree (`nodes: TreeNode[]`, `expandedIds?`, `defaultExpandedIds?`, `
 
 Collapsible panel list (`items: AccordionItem[]`, `multiple?: boolean`, `expandedIds?`, `defaultExpandedIds?`, `onChange?`).
 
+### Checkboxes in `TreeView`
+
+`showCheckbox` with `checkedIds`, `defaultCheckedIds` and `onCheckedChange` (Angular `checkedChange`) checks nodes; a partly checked branch shows a dash. `selectedIds` highlights several rows.

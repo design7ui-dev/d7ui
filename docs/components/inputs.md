@@ -296,3 +296,19 @@ Supports both legacy `files` / `onFilesChange` (`UploadedFileItem[]`) mode and q
 | `label` / `dropzoneText` / `buttonLabel` | `string` | — | Custom labels |
 
 **Standalone Attachment Exports (`@design7/react`):** `useAttachments`, `FileDropzone`, `AttachmentThumb`, `UploadProgress`, `AttachmentList`, `AttachmentPreview`.
+
+## `Mention`
+
+Adds `@` mentions to the `input`, `textarea` or `contenteditable` element inside it.
+
+```tsx
+<Mention candidates={people}>
+  <TextArea label="Note" />
+</Mention>
+```
+
+```html
+<d7-mention [candidates]="people"><d7-text-area label="Note" /></d7-mention>
+```
+
+Each candidate has an `id` and a `name`. Use `onSearch` (Angular `search`) to fetch suggestions, `trigger` for another character and `onSelect` (Angular `candidateSelected`) to record who was mentioned. Arrow keys move, Enter or Tab inserts and Escape closes.
