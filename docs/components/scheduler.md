@@ -38,6 +38,8 @@ const events: SchedulerEvent[] = [
 | `allowEventResize` / `eventResize` | `boolean` / handler | Resize event duration in 15-minute increments |
 | `resources` | `SchedulerResource[]` | Resource columns in Day/Week views and rows in Timeline view |
 
+An event may carry `status?: string`; the agenda view shows it and reads it out (0.14.0).
+
 ## Recurring events
 
 The `recurrence` field (`{ type: 'daily' | 'weekly' | 'monthly', interval?, count? }`) repeats an event in the Scheduler.

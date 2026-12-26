@@ -19,6 +19,8 @@ import { Calendar } from '@design7/react';
 | `rangeValue` / `defaultRangeValue` / `onRangeChange` | `DateRangeValue` | Range mode |
 | `min` / `max` | `string` (ISO) | Selectable bounds |
 | `showFooter` | `boolean` | Footer with a Today shortcut (default `true`) |
+| `weekStartsOn` | `0 \| 1` | Week starts on Sunday (default) or Monday (0.14.0) |
+| `markedDates` | `readonly string[]` | ISO days shown with a dot (0.14.0) |
 
 In `'range'` mode, hovering days highlights the live range preview between start and end caps. Day buttons are labelled with the full date (for example "Thursday, December 10, 2026"). Select a day in tests with its `data-iso` attribute.
 

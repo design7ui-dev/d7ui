@@ -46,6 +46,7 @@ const [cards, setCards] = useState<KanbanCard[]>([
 | `virtualize` | `boolean` | Windowed column card rendering on large scrollable boards |
 | `showFilterBar` | `boolean` | Search cards by title |
 | `detailPanel` | `boolean` | Open a card in a side panel |
+| `moveMenu` | `boolean` | A menu on each card (move to a column, up, down) instead of arrow buttons (0.14.0) |
 
 ## Card layout
 
@@ -55,6 +56,7 @@ Cards are compact so a whole board stays readable:
 - The first line shows `reference` (for example `ERP-104`) and a `points` pill.
 - Below the title and optional description, one row of chips shows `blocked`, `tag` and `labels`; `assignee` and due-date details sit in the footer.
 - A column whose card count exceeds `wipLimit` turns its header red.
+- A column over its limit also says "over limit" in words (0.14.0).
 
 With `swimlanes` the board scrolls horizontally as one unit, so the column headers stay aligned with every lane.
 

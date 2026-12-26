@@ -98,6 +98,8 @@ Multi-value chip selector with built-in popup search filter.
 | `options` | `readonly DropdownOption[]` | **required** | Available options |
 | `value` / `defaultValue` | `readonly string[]` | `[]` | Selected option values |
 | `onChange` | `(values: string[], options: DropdownOption[]) => void` | — | Change handler |
+| `showSelectAll` | `boolean` | `false` | Footer that selects or clears every option shown (0.14.0) |
+| `maxChips` | `number` | — | Chips past this number collapse into "+N" (0.14.0) |
 | `searchable` | `boolean` | `true` | Show search filter input inside popup |
 | `placeholder` | `string` | `'Select items…'` | Placeholder when empty |
 | `showClearButton` | `boolean` | `true` | Show clear-all button |

@@ -27,6 +27,8 @@ import { DatePicker } from '@design7/react';
 | `disabled` / `readOnly` / `required` | `boolean` | `false` | Input flags |
 
 
+Since 0.14.0, `DatePicker` and `DateRangePicker` take `weekStartsOn?: 0 | 1` (Sunday or Monday) and `markedDates?: readonly string[]` (a dot on days with events). `DateRangePicker` also takes `presets?: { label, range }[]`, shown above the calendar.
+
 ## `TimePicker`
 
 24-hour (`HH:mm`) time input with manual parsing (`24h` and `12h`), min/max bounds, and a portaled slot dropdown.
