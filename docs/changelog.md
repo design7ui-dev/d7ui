@@ -1,5 +1,77 @@
 # Changelog
 
+## `0.12.0` — 2026-12-26
+
+Published versions: `@design7/angular` 0.9.0, `@design7/core` 0.12.0, `@design7/excel-export` 0.4.8, `@design7/react` 0.12.0, `@design7/react-native` 0.6.0, `@design7/themes` 0.11.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.11.0: `@design7/tokens`.
+
+### `@design7/angular` 0.9.0
+
+#### Minor changes
+
+- - fix(angular,themes): org chart boxes keep their position under the slice animation; 24 px hit areas for small controls on touch screens (b0f8570)
+  - fix(react,angular): Kanban roving tab stop with arrow keys; Angular grid column index with virtualized columns (9ae000e)
+  - feat(core,react,angular,react-native): compare symbols on FinancialChart, live feed demo (d721df2)
+  - feat(core,react,angular,react-native): equi-volume, volume profile, quadrant and org charts (96a66d5)
+  - feat(core,react,angular,react-native): error bars on line, area and grouped bar charts (d1df927)
+  - fix(react,angular): Dialog initialFocus, Angular Home key on virtualized columns, Shift+Alt guard and Kanban move focus; wider Query Builder results columns (3a01d07)
+  - fix(core,react,angular): start the Williams %R and ADX panes flat instead of at a made-up value (2f56bed)
+  - feat(core,react,angular,react-native): Ichimoku, Keltner, Williams %R, ADX, Kagi, point and figure and error bar maths (5a4e4b7)
+  - fix(demo): Dark theme logo, PaneGroup sample and version, sitemap, lint (e6e7305)
+  - feat(react,angular,themes): readOnly on Checkbox, CheckboxGroup, RadioButton, RadioGroup, Switch and ColorPicker (722edd1)
+  - feat(react,angular): OBV and volume MA panes, Renko and line-break price styles on FinancialChart (f1041c6)
+
+#### Patch changes
+
+### `@design7/core` 0.12.0
+
+#### Minor changes
+
+- - feat(core,react,angular,react-native): compare symbols on FinancialChart, live feed demo (d721df2)
+  - fix(core): org chart icon inside the live area; regenerate sitemap (97a36c7)
+  - feat(core,react,angular,react-native): equi-volume, volume profile, quadrant and org charts (96a66d5)
+  - feat(core,react,angular,react-native): error bars on line, area and grouped bar charts (d1df927)
+  - fix(core,react,angular): start the Williams %R and ADX panes flat instead of at a made-up value (2f56bed)
+  - feat(core,react,angular,react-native): Ichimoku, Keltner, Williams %R, ADX, Kagi, point and figure and error bar maths (5a4e4b7)
+
+### `@design7/react` 0.12.0
+
+#### Minor changes
+
+- - fix(react,angular): Kanban roving tab stop with arrow keys; Angular grid column index with virtualized columns (9ae000e)
+  - feat(core,react,angular,react-native): compare symbols on FinancialChart, live feed demo (d721df2)
+  - feat(core,react,angular,react-native): equi-volume, volume profile, quadrant and org charts (96a66d5)
+  - feat(core,react,angular,react-native): error bars on line, area and grouped bar charts (d1df927)
+  - fix(react,angular): Dialog initialFocus, Angular Home key on virtualized columns, Shift+Alt guard and Kanban move focus; wider Query Builder results columns (3a01d07)
+  - fix(core,react,angular): start the Williams %R and ADX panes flat instead of at a made-up value (2f56bed)
+  - feat(core,react,angular,react-native): Ichimoku, Keltner, Williams %R, ADX, Kagi, point and figure and error bar maths (5a4e4b7)
+  - feat(react,angular,themes): readOnly on Checkbox, CheckboxGroup, RadioButton, RadioGroup, Switch and ColorPicker (722edd1)
+  - fix(react,themes): Kanban move buttons, Grid Home key, Shift+Alt resize guard; demos for rrule, pinned rows and PaneGroup (40393f0)
+  - feat(react,angular): OBV and volume MA panes, Renko and line-break price styles on FinancialChart (f1041c6)
+
+#### Patch changes
+
+### `@design7/react-native` 0.6.0
+
+#### Minor changes
+
+- - feat(core,react,angular,react-native): compare symbols on FinancialChart, live feed demo (d721df2)
+  - feat(core,react,angular,react-native): equi-volume, volume profile, quadrant and org charts (96a66d5)
+  - feat(core,react,angular,react-native): error bars on line, area and grouped bar charts (d1df927)
+  - feat(react-native): FinancialChart with range, price style and indicator chips (ba24ab8)
+  - feat(core,react,angular,react-native): Ichimoku, Keltner, Williams %R, ADX, Kagi, point and figure and error bar maths (5a4e4b7)
+  - feat(react-native): Renko and line-break price steps on candlestick charts (e17afa0)
+
+#### Patch changes
+
+### `@design7/themes` 0.11.0
+
+#### Minor changes
+
+- - fix(angular,themes): org chart boxes keep their position under the slice animation; 24 px hit areas for small controls on touch screens (b0f8570)
+  - feat(react,angular,themes): readOnly on Checkbox, CheckboxGroup, RadioButton, RadioGroup, Switch and ColorPicker (722edd1)
+  - fix(react,themes): Kanban move buttons, Grid Home key, Shift+Alt resize guard; demos for rrule, pinned rows and PaneGroup (40393f0)
+
 ## `0.11.0` — 2026-12-25
 
 Published versions: `@design7/angular` 0.8.0, `@design7/core` 0.11.0, `@design7/excel-export` 0.4.7, `@design7/react` 0.11.0, `@design7/react-native` 0.5.0, `@design7/themes` 0.10.0, `@design7/tokens` 0.7.0.
