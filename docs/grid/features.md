@@ -102,6 +102,12 @@ const { dataset } = useDataset({ properties, rows });
 
 Both `editableColumns` and `editableViews` are off unless you set them. Column types are text, number, money, date, date range, select, multi-select, status, person, checkbox, link and email. Changing a type converts the values and says how many will be cleared; `dataset.undo()` brings them back. `RowPage` (Angular: `d7-row-page`) is the row panel on its own.
 
+People can add a view as a table, a board or a calendar. A board groups cards by a select or status column; a calendar places rows by the first date or date range column. Both show the same filtered and searched rows, and a card or event opens the row page. On a narrow screen the table becomes labelled cards, a **Columns** button opens the column actions in a bottom sheet, and rows open full screen.
+
+## Sheet Look
+
+A grid with `editMode="sheet"` shows gridlines, column letters and row numbers. Drag or hold Shift with the arrow keys to select a block; the line under the grid gives the range, the number of cells and the sum. Delete clears the block and Ctrl or Cmd+C copies it.
+
 ## Saved Views
 
 `ViewBar` (Angular: `d7-view-bar`) sits above a grid and shows view tabs, filter and sort chips, grouping, search and an optional **New** button. Give it the same `state` you give the grid.
