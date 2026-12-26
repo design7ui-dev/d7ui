@@ -89,6 +89,20 @@ A change shows at once and is written in row order. A refused value is rolled ba
 
 The column menu (right-click a header, or Shift+F10) has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
 
+## Saved Views
+
+`ViewBar` (Angular: `d7-view-bar`) sits above a grid and shows view tabs, filter and sort chips, grouping, search and an optional **New** button. Give it the same `state` you give the grid.
+
+```tsx
+const [state, setState] = useState(() => createInitialState(columns));
+
+<ViewBar views={views} onViewsChange={setViews} activeViewId={active} onActiveViewChange={setActive}
+  columns={columns} state={state} onStateChange={setState} editableViews />
+<Grid data={rows} columns={columns} rowKey={rowKey} state={state} onStateChange={setState} />
+```
+
+Your app stores the views; each is plain JSON with a `name` and a `state` (sort, filters, search, grouping and columns). Adding, renaming, moving, locking and deleting views is off unless you set `editableViews`. The helpers `captureView`, `applyView` and `isViewChanged` in `@design7/core` do the same work without the component.
+
 ## Cards on Narrow Screens
 
 `cardsBelow={640}` (`[cardsBelow]="640"` in Angular) shows each row as a card when the grid is narrower than that. The first column is the title, the second the subtitle and the rest sit at the side. Search, selection, row clicks and paging keep working; editing, grouping and column actions need the table. In Angular, set `[cardsOpenable]="true"` to make card titles emit `rowClick`.
