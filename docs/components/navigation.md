@@ -92,6 +92,8 @@ import { Tabs } from '@design7/react';
 
 With `scrollable`, an **All** menu lists every tab while they overflow.
 
+A closable tab also closes with the `Delete` key; focus moves to the neighbouring tab (0.14.0). The close cross is for pointer users, and screen readers get a "Close … tab" button for the selected tab after the tab list.
+
 ## `Sidebar`
 
 Collapsible application navigation rail (`<aside>` + `<nav>`) supporting grouped sections, nested collapsible sub-groups to any depth, collapsed icon-rail popover flyouts, active style variants, search filtering, dual-pane mode, floating appearance, and an optional footer account switcher.
