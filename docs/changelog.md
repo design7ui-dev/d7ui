@@ -1,5 +1,75 @@
 # Changelog
 
+## `0.13.0` — 2026-12-26
+
+Published versions: `@design7/angular` 0.10.0, `@design7/core` 0.13.0, `@design7/excel-export` 0.4.9, `@design7/react` 0.13.0, `@design7/react-native` 0.7.0, `@design7/themes` 0.12.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.12.0: `@design7/tokens`.
+
+### `@design7/angular` 0.10.0
+
+#### Minor changes
+
+- - feat: add currency and status column types to the grids (9040a1d)
+  - fix: tidy sheet draft typing in the Angular grid (2765d55)
+  - feat: add sheet editing to the grid with saving, rollback and undo (b5dca40)
+  - feat: sanitise editor HTML, add paste cleanup, grid row events and column formats (7154961)
+  - feat(demo): App shells page; fix pixel default pane sizes and the closed page tree (5aef1cb)
+  - fix: the Scheduler Timeline opens at the first event of the day, not at midnight (f685ae3)
+  - feat: the web demos use one demo data set; KanbanSwimlane is shared from core (62f6373)
+  - feat: chart drawings use one format and layout; Angular charts now draw them (37a93b8)
+  - feat: one data format for Kanban, Scheduler and chart series in all frameworks (975473d)
+
+#### Patch changes
+
+### `@design7/core` 0.13.0
+
+#### Minor changes
+
+- - fix: tidy server chat adapter option types (ec5b647)
+  - feat: add a chat adapter for servers that keep their own ids (fbb8c5e)
+  - feat: add currency and status column types to the grids (9040a1d)
+  - feat: add sheet editing to the grid with saving, rollback and undo (b5dca40)
+  - feat: sanitise editor HTML, add paste cleanup, grid row events and column formats (7154961)
+  - feat(demo): App shells page; fix pixel default pane sizes and the closed page tree (5aef1cb)
+  - fix: a collapsed pane's separator reports a value inside its range (ac3be91)
+  - feat: the web demos use one demo data set; KanbanSwimlane is shared from core (62f6373)
+  - feat: chart drawings use one format and layout; Angular charts now draw them (37a93b8)
+  - feat: one data format for Kanban, Scheduler and chart series in all frameworks (975473d)
+
+### `@design7/react` 0.13.0
+
+#### Minor changes
+
+- - feat: add currency and status column types to the grids (9040a1d)
+  - feat: add sheet editing to the grid with saving, rollback and undo (b5dca40)
+  - feat: sanitise editor HTML, add paste cleanup, grid row events and column formats (7154961)
+  - feat(react): useDataset (c884b7d)
+  - feat(react): ChatWorkspace, DocumentWorkspace, TeamsLayout and a resizable chat artifact panel (6321a98)
+  - feat(react): AdminShell (f26e18a)
+  - feat(react): AppShell, SizeClassProvider and useSizeClass (33aa9c7)
+  - fix: the Scheduler Timeline opens at the first event of the day, not at midnight (f685ae3)
+  - fix(react): Home reaches the first grid column when rows can be dragged (c8778b7)
+  - feat: the web demos use one demo data set; KanbanSwimlane is shared from core (62f6373)
+  - feat: chart drawings use one format and layout; Angular charts now draw them (37a93b8)
+  - feat: one data format for Kanban, Scheduler and chart series in all frameworks (975473d)
+
+#### Patch changes
+
+### `@design7/react-native` 0.7.0
+
+#### Minor changes
+
+- - feat: one data format for Kanban, Scheduler and chart series in all frameworks (975473d)
+
+#### Patch changes
+
+### `@design7/themes` 0.12.0
+
+#### Minor changes
+
+- - feat: add sheet editing to the grid with saving, rollback and undo (b5dca40)
+  - fix(themes): Gantt bars take a tap over 24px on touch screens (dbf1659)
+
 ## `0.12.0` — 2026-12-26
 
 Published versions: `@design7/angular` 0.9.0, `@design7/core` 0.12.0, `@design7/excel-export` 0.4.8, `@design7/react` 0.12.0, `@design7/react-native` 0.6.0, `@design7/themes` 0.11.0, `@design7/tokens` 0.7.0.
