@@ -102,7 +102,15 @@ const { dataset } = useDataset({ properties, rows });
 
 Both `editableColumns` and `editableViews` are off unless you set them. Column types are text, number, money, date, date range, select, multi-select, status, person, checkbox, link and email. Changing a type converts the values and says how many will be cleared; `dataset.undo()` brings them back. `RowPage` (Angular: `d7-row-page`) is the row panel on its own.
 
-People can add a view as a table, a board or a calendar. A board groups cards by a select or status column; a calendar places rows by the first date or date range column. Both show the same filtered and searched rows, and a card or event opens the row page. On a narrow screen the table becomes labelled cards, a **Columns** button opens the column actions in a bottom sheet, and rows open full screen.
+People can add a view as a table, a board, a calendar or a gallery. A board groups cards by a select or status column; a calendar places rows by the first date or date range column. Both show the same filtered and searched rows, and a card or event opens the row page. On a narrow screen the table becomes labelled cards, a **Columns** button opens the column actions in a bottom sheet, and rows open full screen.
+
+A gallery shows rows as cards. Its **Cards** button sets the picture column, the card size and which columns appear, and the choice is saved on the view as `gallery`:
+
+```ts
+{ id: 'proofs', name: 'Proofs', type: 'gallery', state: {}, gallery: { picture: 'proof', size: 'medium', fields: ['status', 'due'] } }
+```
+
+Pictures come from a link column. Web addresses, `data:image/` values and paths on your own site are loaded; anything else shows **No picture**. There is no file upload.
 
 ## Sheet Look
 
