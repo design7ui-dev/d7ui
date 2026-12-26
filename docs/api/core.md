@@ -291,3 +291,13 @@ const load = computeProjectLoad(planned, { assignments, resources, calendar, buc
 - **Narrow screens**: `navDrillView(nodes, trail)` returns the items to list, the header title and whether a back button is needed.
 - **Mega menu**: `navToMegaMenu` and `megaMenuToNav` convert between the tree and `MegaMenuItem[]`.
 - **`MOTION_DURATIONS` and `MOTION_EASINGS`**: The duration scale (100, 200, 300, 500 ms) and the standard, enter and exit curves behind the `--d7-duration-*` and `--d7-ease-*` tokens.
+
+## Sheet editing
+
+- `createEditSession({ adapter, onApply, beforeChange?, getVersion?, onRejected?, undoLimit? })`: `apply`, `undo`, `redo`, `retry`, `resolve`, `getState`, `subscribe`.
+- `createRestEditAdapter({ url, batch?, headers?, fetch? })`.
+
+## HTML cleaning
+
+- `sanitizeHtml(html)` removes scripts, event handlers, unsafe addresses and unknown markup.
+- `sanitizePastedHtml(html, options?)` also drops source styles, classes and `data-` attributes.

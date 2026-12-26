@@ -158,6 +158,10 @@ The `ref` of the React and React Native `Chat` exposes `scrollToBottom()`, `scro
 | `onReadAloud` | `(messageId: string, text: string) => void` | none | Read-aloud callback |
 | `onLinkClick` | `(href: string) => void` | none | Link click callback |
 
+## Servers with their own ids
+
+`createServerChatAdapter({ send, load, list, rename, remove })` from `@design7/core` keeps the map between the chat's ids and your server's. `send` receives `conversationId`, `messageId` and `replacesId` in server terms; call `saved({ conversationId, messageId, replyId })` with the ids your server creates. `load` returns `{ id, title, messages }`, and `parentId` on a message keeps other versions of a reply.
+
 ## Notes
 
 - **Live regions:** the chat has one polite status region and one assertive region (used for approvals). Streamed tokens are never announced, so screen readers are not flooded.

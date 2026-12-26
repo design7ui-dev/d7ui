@@ -45,6 +45,7 @@ import { SearchIcon, TextBox } from '@design7/react';
 | `status` | `'default' \| 'success' \| 'warning' \| 'error'` | `'default'` | Validation visual state with non-color icon (Angular) |
 | `selectOnFocus` | `boolean` | `false` | Select existing text on focus (Angular) |
 | `disabled` / `readOnly` / `required` | `boolean` | `false` | Input flags |
+| `onBlur` / `onKeyDown` | handlers | — | Focus left the field, or a key was pressed (Angular: `blurred`, `keyDown`) |
 
 ## `NumericTextBox`
 

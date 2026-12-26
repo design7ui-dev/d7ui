@@ -156,6 +156,7 @@ export default defineConfig({
           { text: 'Navigation', link: '/components/navigation' },
           { text: 'Layout & Display', link: '/components/foundation' },
           { text: 'PaneGroup', link: '/components/pane-group' },
+          { text: 'App Shells', link: '/components/app-shells' },
           { text: 'Overlays & Feedback', link: '/components/overlays' },
           { text: 'DashboardLayout', link: '/components/dashboard' },
         ],

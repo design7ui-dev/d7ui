@@ -59,6 +59,32 @@ Set `editMode="cell"` or `editMode="row"` alongside `editable: true` on editable
 />
 ```
 
+## Sheet Editing
+
+`editMode="sheet"` gives spreadsheet keys on editable cells: type to replace, `Enter` moves down, `Tab` moves across, `Delete` clears, `Escape` restores, and `Ctrl`/`Cmd`+`Z` undoes. Paste and the fill handle apply as one undo step. Available in React (`editSession`) and Angular (`[editSession]`).
+
+```tsx
+import { createEditSession, createRestEditAdapter } from '@design7/core';
+
+const session = createEditSession({
+  adapter: createRestEditAdapter({ url: '/api/items' }),
+  onApply: (values) => setRows((rows) => applyValues(rows, values)), // your code
+});
+
+<Grid data={rows} columns={columns} rowKey={(r) => r.id} editMode="sheet" editSession={session} />;
+```
+
+A change shows at once and is written in row order. A refused value is rolled back and marked with an icon and text; a conflict offers **Keep mine** or **Take theirs**. `beforeChange` can veto or shorten a batch.
+
+`createRestEditAdapter` sends `PATCH <url>/<rowKey>` with `{ field, value, version }` and expects `200 { version }`, `422 { errors: [{ field, message }] }` or `409 { value, version }`. With `batch: true` it sends one `PATCH <url>` with `{ changes }` and expects `{ results }`.
+
+## Row Events, Formats & Classes
+
+- `onRowClick` / `onRowDoubleClick` (Angular `rowClick` / `rowDblClick`) report `{ row, rowIndex, column, event }`. Clicks on controls inside a cell are ignored.
+- `ColumnDef.format` takes `Intl` number or date options, or a function. Sorting, editing and export keep the raw value.
+- `type: 'currency'` with `currency` and `locale` formats and right-aligns amounts. `type: 'status'` with `statusMap` shows a badge and edits as a list.
+- `rowClass(row, rowIndex)` and `cellClass(row, column)` add your own class names.
+
 ## Cell Range Selection, TSV Copy & Fill Handle
 
 - Drag across cells (or hold `Shift` + Arrow keys) to select a rectangular `CellRange`.

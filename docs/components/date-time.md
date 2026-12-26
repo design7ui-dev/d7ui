@@ -46,5 +46,5 @@ import { DatePicker } from '@design7/react';
 
 - **`Calendar`:** Inline single or range calendar (`mode?: 'single' | 'range'`, `value?`, `defaultValue?`, `onChange?`, `rangeValue?`, `defaultRangeValue?`, `onRangeChange?`, `min?`, `max?`, `showFooter?`).
 - **`DateRangePicker`:** Popover range selector (`value?: [string | null, string | null]`, `defaultValue?`, `onChange?`, `min?`, `max?`, `showClearButton?`, `size?`, `label?`). Supports `ArrowDown` open, fit-content popup sizing (`matchAnchorWidth`), calendar arrow navigation, and `Escape` close with trigger focus return.
-- **`DateTimePicker`:** Combined calendar + time-slot picker (`value?: string | null` `YYYY-MM-DDTHH:mm`, `defaultValue?`, `onChange?`, `min?`, `max?`, `step?`, `showClearButton?`, `size?`, `label?`). Supports `Tab` between calendar and time list, `ArrowUp`/`ArrowDown`/`Home`/`End`/`Enter` on time slots, and `Escape` close.
+- **`DateTimePicker`:** Combined calendar + time-slot picker (`value?: string | null` `YYYY-MM-DDTHH:mm`, `displayFormat?` for the date part such as `DD/MM/YYYY`, `defaultValue?`, `onChange?`, `min?`, `max?`, `step?`, `showClearButton?`, `size?`, `label?`). Supports `Tab` between calendar and time list, `ArrowUp`/`ArrowDown`/`Home`/`End`/`Enter` on time slots, and `Escape` close.
 
