@@ -87,7 +87,7 @@ A change shows at once and is written in row order. A refused value is rolled ba
 
 ## Reordering Without Dragging
 
-The column menu has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
+The column menu (right-click a header, or Shift+F10) has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
 
 ## Cards on Narrow Screens
 
