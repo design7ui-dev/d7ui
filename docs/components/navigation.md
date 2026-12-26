@@ -90,6 +90,8 @@ import { Tabs } from '@design7/react';
 | `aria-label` | `string` | `'Tabs'` | Accessible label for the tablist |
 
 
+With `scrollable`, an **All** menu lists every tab while they overflow.
+
 ## `Sidebar`
 
 Collapsible application navigation rail (`<aside>` + `<nav>`) supporting grouped sections, nested collapsible sub-groups to any depth, collapsed icon-rail popover flyouts, active style variants, search filtering, dual-pane mode, floating appearance, and an optional footer account switcher.

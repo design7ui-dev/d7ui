@@ -36,6 +36,8 @@ Helpers: `useSizeClass()` and `SizeClassProvider` read or force the size class; 
 
 In Angular each section takes `contentTemplate` and `asideTemplate`.
 
+`AppShell` starts with a "Skip to main content" link; change its text with `skipLabel`, or pass `null` if your page already has one.
+
 ## Keyboard
 
 | Keys | Action |

@@ -85,6 +85,10 @@ A change shows at once and is written in row order. A refused value is rolled ba
 - `type: 'currency'` with `currency` and `locale` formats and right-aligns amounts. `type: 'status'` with `statusMap` shows a badge and edits as a list.
 - `rowClass(row, rowIndex)` and `cellClass(row, column)` add your own class names.
 
+## Reordering Without Dragging
+
+The column menu has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
+
 ## Cards on Narrow Screens
 
 `cardsBelow={640}` (`[cardsBelow]="640"` in Angular) shows each row as a card when the grid is narrower than that. The first column is the title, the second the subtitle and the rest sit at the side. Search, selection, row clicks and paging keep working; editing, grouping and column actions need the table. In Angular, set `[cardsOpenable]="true"` to make card titles emit `rowClick`.

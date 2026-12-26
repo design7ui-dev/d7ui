@@ -87,6 +87,8 @@ import { Alert, Button } from '@design7/react';
 | `action` | `ReactNode` | — | Trailing action slot |
 
 
+A destructive `ConfirmDialog` (`confirmVariant="danger"`) focuses Cancel. Toasts pause while hovered or focused; set `pauseOnHover={false}` to turn that off.
+
 ## `ToastProvider` & `useToast()`
 
 Portal toast notification system. Wrap your app with `<ToastProvider>` and call `useToast()` anywhere inside.
