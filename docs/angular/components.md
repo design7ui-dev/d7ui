@@ -1,4 +1,4 @@
-# Angular Components (Alpha)
+# Angular Components
 
 All `@design7/angular` form controls implement `ControlValueAccessor` for both Reactive Forms (`FormControl`, `formControlName`) and Template-driven Forms (`[(ngModel)]`).
 
