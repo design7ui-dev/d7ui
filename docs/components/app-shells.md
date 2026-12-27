@@ -50,3 +50,7 @@ In Angular each section takes `contentTemplate` and `asideTemplate`.
 The chat, document and team layouts put their main area in a `main` landmark, so use one of them per page.
 
 Try them in the [React demo](https://d7ui.com/components/react/app-shell).
+
+## Bottom bar on phones
+
+`AdminShell` and `ChatWorkspace` take a bottom bar that shows only on a phone-width window: `bottomBar` in React, and content marked `d7AdminShellBottomBar` or `d7ChatBottomBar` in Angular.
