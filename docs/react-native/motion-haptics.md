@@ -2,7 +2,7 @@
 
 Every `@design7/react-native` component takes its motion from the same tokens as the web packages, and asks for haptics through a hook. Both are in `@design7/react-native`.
 
-::: warning Alpha
+::: info Version 0.x
 `@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 

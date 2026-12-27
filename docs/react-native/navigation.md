@@ -2,7 +2,7 @@
 
 Bottom tabs with More, drill-down menus and a scaffold that changes layout with the window width. Every component below is exported from `@design7/react-native`, and runs live in a phone frame in the [React Native demo](https://d7ui.com/react-native/components/react-native/navigation).
 
-::: warning Alpha
+::: info Version 0.x
 `@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 

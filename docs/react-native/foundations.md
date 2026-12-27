@@ -2,7 +2,7 @@
 
 Theme, typography, buttons, surfaces and icons. Every component below is exported from `@design7/react-native`, and runs live in a phone frame in the [React Native demo](https://d7ui.com/react-native/playground/foundations).
 
-::: warning Alpha
+::: info Version 0.x
 `@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 

@@ -73,7 +73,7 @@ export default defineConfig({
       {
         text: 'React Native',
         items: [
-          { text: 'Getting Started (Alpha)', link: '/react-native/getting-started' },
+          { text: 'Getting Started', link: '/react-native/getting-started' },
           { text: 'iOS look', link: '/react-native/ios-look' },
           { text: 'Android look', link: '/react-native/android-look' },
           { text: 'Foundations', link: '/react-native/foundations' },

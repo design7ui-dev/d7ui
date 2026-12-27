@@ -2,7 +2,7 @@
 
 `@design7/react-native` can draw its components in an iOS look: capsule buttons, grouped lists on a grey page, floating circular toolbar buttons, a floating tab bar, sheets with a round close button, and a native-style switch and slider. The look is a theme option, so the same components and props work in both looks, and you can switch per app or per screen. Every phone on this page runs the real components in the [React Native demo](https://d7ui.com/react-native/playground/ios-theme).
 
-::: warning Alpha
+::: info Version 0.x
 `@design7/react-native` is published on npm under the `latest` tag. It is still a 0.x package, so APIs may change between minor releases.
 :::
 
