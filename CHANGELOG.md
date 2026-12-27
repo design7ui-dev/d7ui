@@ -2,6 +2,356 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.14.0` — 2026-12-27
+
+Published versions: `@design7/angular` 0.11.0, `@design7/core` 0.14.0, `@design7/excel-export` 0.4.10, `@design7/react` 0.14.0, `@design7/react-native` 0.8.0, `@design7/themes` 0.13.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.13.0: `@design7/tokens`.
+
+### `@design7/angular` 0.11.0
+
+#### Minor changes
+
+- feat: charts take fixed value axis limits (`yAxisMin`, `yAxisMax`, `yAxisInterval`).
+
+  <!-- component chart: Value axis limits -->
+
+- feat: date picker input mask (`mask`): type digits and the separators of `displayFormat` are added.
+
+  <!-- component datepicker: Input mask -->
+
+- feat: date pickers and the calendar accept `Date` values, report changes as `Date`s (`onDateChange`, `dateChange`), and Angular forms can bind `Date`s with `valueType="date"`.
+
+  <!-- component datepicker: Date values -->
+  <!-- component daterangepicker: Date values -->
+  <!-- component datetimepicker: Date values -->
+  <!-- component calendar: Date values -->
+
+- Multi-select "Select all" and "+N"; date range presets, event dots and Monday week start; Kanban Move menu; pivot field chooser; errors in the query builder and spreadsheet; command palette key hints; agenda status words; closer match to the designs in the optional modern look.
+
+  <!-- component multiselect: Select all and "+N" -->
+  <!-- component daterangepicker: Presets, event dots, Monday start -->
+  <!-- component datepicker: Event dots, Monday start -->
+  <!-- component kanban: Move menu -->
+  <!-- component pivottable: Field chooser -->
+  <!-- component querybuilder: Missing-value errors -->
+  <!-- component spreadsheet: Error message -->
+  <!-- component commandpalette: Key hints -->
+  <!-- component scheduler: Status words -->
+  <!-- component carousel: Slide position -->
+  <!-- component fileupload: Drop state -->
+  <!-- component codeblock: Copy icon -->
+
+- feat: the document editor takes `toolbarItems` to choose its toolbar buttons.
+
+  <!-- component documenteditor: Choose toolbar buttons -->
+
+- feat: the Gantt chart takes your own columns, cell, taskbar, label and tooltip content and `taskbarClass`, and has methods to expand, collapse, scroll, clear the selection and export (`apiRef` in React, public methods in Angular).
+
+  <!-- component gantt: Columns, templates and methods -->
+
+- feat: the grid can cancel a sort, filter, page change, edit or save (`beforeSort`, `beforeFilter`, `beforePage`, `beforeEdit`, `beforeSave`), and column menus report opening (`onOpen`).
+
+  <!-- component grid: Cancellable events -->
+
+- feat: grid methods for paging, search, selection, columns and records (`apiRef` in React, public methods in Angular), with `onDataChange` / `dataChange`.
+
+  <!-- component grid: Grid methods -->
+
+- feat: the grid takes your own header and editor templates (`d7GridHeader`, `d7GridEdit`) and no longer ignores `headerTemplate` text.
+
+  <!-- component grid: Header and edit templates -->
+
+- feat: `@` mentions on a plain input, textarea or contenteditable element (`<Mention>`, `d7-mention`).
+
+  <!-- component textarea: Mentions -->
+
+- feat: the grid exports to PDF (`pdfExport`), and `buildPdfTable` writes a table as a PDF file with no other library.
+
+  <!-- component grid: PDF export -->
+
+- feat: dropdowns, combo boxes and multi-selects take values of any type, your own records (`labelField`, `valueField`) and `compareWith`.
+
+  <!-- component dropdownlist: Any value type -->
+  <!-- component combobox: Any value type -->
+  <!-- component multiselect: Any value type -->
+
+- feat: the Admin and Chat shells take a bottom bar that shows on a phone-width window.
+
+  <!-- component appshell: Bottom bar -->
+
+- feat: tree grid sorting (`sortable`, column `comparer`), column resizing (`resizable`) and paging by top-level row (`pageSize`).
+
+  <!-- component treegrid: Sorting, column resizing and paging -->
+
+- feat: tree select takes several values (`multiple`), checkboxes that cascade (`showCheckbox`), a search box (`searchable`, `filterType`) and nodes with their own `value`.
+
+  <!-- component treeselect: Multiple, checkboxes and search -->
+  <!-- component treeview: Checkboxes -->
+
+#### Patch changes
+
+- fix: closable tabs keep only tabs in the tab list and close with the Delete key; a vertical slider no longer puts an orientation on its track; icon-only select buttons in Angular have a name; empty grid column headers have hidden text.
+
+  <!-- component tabs: Delete closes a tab -->
+  <!-- component slider: Vertical accessibility -->
+  <!-- component selectbutton: Icon-only names -->
+  <!-- component grid: Header cell names -->
+
+- fix: the grouping panel, query builder and chat message list are groups instead of page landmarks, the message list is named "Messages" by default, a grid with a name labels its pager with it, and document footnotes are notes.
+
+  <!-- component grid: Landmarks -->
+  <!-- component querybuilder: Landmarks -->
+  <!-- component chat: Message list role -->
+
+- fix: a Gantt dependency line to a task that starts early goes between the rows and enters from the left, so it no longer crosses a milestone and takes its taps.
+
+  <!-- component gantt: Dependency lines -->
+
+- fix: the chat empty title and conversation group names no longer add headings to the page outline, and on a phone-width screen the Gantt task columns leave room for the timeline.
+
+  <!-- component chat: Page outline -->
+  <!-- component gantt: Phone width -->
+
+### `@design7/core` 0.14.0
+
+#### Minor changes
+
+- feat: charts take fixed value axis limits (`yAxisMin`, `yAxisMax`, `yAxisInterval`).
+
+  <!-- component chart: Value axis limits -->
+
+- feat: date picker input mask (`mask`): type digits and the separators of `displayFormat` are added.
+
+  <!-- component datepicker: Input mask -->
+
+- feat: date pickers and the calendar accept `Date` values, report changes as `Date`s (`onDateChange`, `dateChange`), and Angular forms can bind `Date`s with `valueType="date"`.
+
+  <!-- component datepicker: Date values -->
+  <!-- component daterangepicker: Date values -->
+  <!-- component datetimepicker: Date values -->
+  <!-- component calendar: Date values -->
+
+- Multi-select "Select all" and "+N"; date range presets, event dots and Monday week start; Kanban Move menu; pivot field chooser; errors in the query builder and spreadsheet; command palette key hints; agenda status words; closer match to the designs in the optional modern look.
+
+  <!-- component multiselect: Select all and "+N" -->
+  <!-- component daterangepicker: Presets, event dots, Monday start -->
+  <!-- component datepicker: Event dots, Monday start -->
+  <!-- component kanban: Move menu -->
+  <!-- component pivottable: Field chooser -->
+  <!-- component querybuilder: Missing-value errors -->
+  <!-- component spreadsheet: Error message -->
+  <!-- component commandpalette: Key hints -->
+  <!-- component scheduler: Status words -->
+  <!-- component carousel: Slide position -->
+  <!-- component fileupload: Drop state -->
+  <!-- component codeblock: Copy icon -->
+
+- feat: the grid can cancel a sort, filter, page change, edit or save (`beforeSort`, `beforeFilter`, `beforePage`, `beforeEdit`, `beforeSave`), and column menus report opening (`onOpen`).
+
+  <!-- component grid: Cancellable events -->
+
+- feat: grid methods for paging, search, selection, columns and records (`apiRef` in React, public methods in Angular), with `onDataChange` / `dataChange`.
+
+  <!-- component grid: Grid methods -->
+
+- feat: `@` mentions on a plain input, textarea or contenteditable element (`<Mention>`, `d7-mention`).
+
+  <!-- component textarea: Mentions -->
+
+- feat: the grid exports to PDF (`pdfExport`), and `buildPdfTable` writes a table as a PDF file with no other library.
+
+  <!-- component grid: PDF export -->
+
+- feat: dropdowns, combo boxes and multi-selects take values of any type, your own records (`labelField`, `valueField`) and `compareWith`.
+
+  <!-- component dropdownlist: Any value type -->
+  <!-- component combobox: Any value type -->
+  <!-- component multiselect: Any value type -->
+
+- feat: tree grid sorting (`sortable`, column `comparer`), column resizing (`resizable`) and paging by top-level row (`pageSize`).
+
+  <!-- component treegrid: Sorting, column resizing and paging -->
+
+- feat: tree select takes several values (`multiple`), checkboxes that cascade (`showCheckbox`), a search box (`searchable`, `filterType`) and nodes with their own `value`.
+
+  <!-- component treeselect: Multiple, checkboxes and search -->
+  <!-- component treeview: Checkboxes -->
+
+#### Patch changes
+
+- fix: icons are centred in the sheet close button and in icon-only Angular buttons, and database view columns are wide enough for their headings.
+
+  <!-- component sheet: Close icon centred -->
+  <!-- component grid: Database view headings fit -->
+
+### `@design7/react` 0.14.0
+
+#### Minor changes
+
+- feat: charts take fixed value axis limits (`yAxisMin`, `yAxisMax`, `yAxisInterval`).
+
+  <!-- component chart: Value axis limits -->
+
+- feat: date picker input mask (`mask`): type digits and the separators of `displayFormat` are added.
+
+  <!-- component datepicker: Input mask -->
+
+- feat: date pickers and the calendar accept `Date` values, report changes as `Date`s (`onDateChange`, `dateChange`), and Angular forms can bind `Date`s with `valueType="date"`.
+
+  <!-- component datepicker: Date values -->
+  <!-- component daterangepicker: Date values -->
+  <!-- component datetimepicker: Date values -->
+  <!-- component calendar: Date values -->
+
+- Multi-select "Select all" and "+N"; date range presets, event dots and Monday week start; Kanban Move menu; pivot field chooser; errors in the query builder and spreadsheet; command palette key hints; agenda status words; closer match to the designs in the optional modern look.
+
+  <!-- component multiselect: Select all and "+N" -->
+  <!-- component daterangepicker: Presets, event dots, Monday start -->
+  <!-- component datepicker: Event dots, Monday start -->
+  <!-- component kanban: Move menu -->
+  <!-- component pivottable: Field chooser -->
+  <!-- component querybuilder: Missing-value errors -->
+  <!-- component spreadsheet: Error message -->
+  <!-- component commandpalette: Key hints -->
+  <!-- component scheduler: Status words -->
+  <!-- component carousel: Slide position -->
+  <!-- component fileupload: Drop state -->
+  <!-- component codeblock: Copy icon -->
+
+- feat: the document editor takes `toolbarItems` to choose its toolbar buttons.
+
+  <!-- component documenteditor: Choose toolbar buttons -->
+
+- feat: the Gantt chart takes your own columns, cell, taskbar, label and tooltip content and `taskbarClass`, and has methods to expand, collapse, scroll, clear the selection and export (`apiRef` in React, public methods in Angular).
+
+  <!-- component gantt: Columns, templates and methods -->
+
+- feat: the grid can cancel a sort, filter, page change, edit or save (`beforeSort`, `beforeFilter`, `beforePage`, `beforeEdit`, `beforeSave`), and column menus report opening (`onOpen`).
+
+  <!-- component grid: Cancellable events -->
+
+- feat: grid methods for paging, search, selection, columns and records (`apiRef` in React, public methods in Angular), with `onDataChange` / `dataChange`.
+
+  <!-- component grid: Grid methods -->
+
+- feat: `@` mentions on a plain input, textarea or contenteditable element (`<Mention>`, `d7-mention`).
+
+  <!-- component textarea: Mentions -->
+
+- feat: the grid exports to PDF (`pdfExport`), and `buildPdfTable` writes a table as a PDF file with no other library.
+
+  <!-- component grid: PDF export -->
+
+- feat: dropdowns, combo boxes and multi-selects take values of any type, your own records (`labelField`, `valueField`) and `compareWith`.
+
+  <!-- component dropdownlist: Any value type -->
+  <!-- component combobox: Any value type -->
+  <!-- component multiselect: Any value type -->
+
+- feat: the Admin and Chat shells take a bottom bar that shows on a phone-width window.
+
+  <!-- component appshell: Bottom bar -->
+
+- feat: tree grid sorting (`sortable`, column `comparer`), column resizing (`resizable`) and paging by top-level row (`pageSize`).
+
+  <!-- component treegrid: Sorting, column resizing and paging -->
+
+- feat: tree select takes several values (`multiple`), checkboxes that cascade (`showCheckbox`), a search box (`searchable`, `filterType`) and nodes with their own `value`.
+
+  <!-- component treeselect: Multiple, checkboxes and search -->
+  <!-- component treeview: Checkboxes -->
+
+#### Patch changes
+
+- fix: closable tabs keep only tabs in the tab list and close with the Delete key; a vertical slider no longer puts an orientation on its track; icon-only select buttons in Angular have a name; empty grid column headers have hidden text.
+
+  <!-- component tabs: Delete closes a tab -->
+  <!-- component slider: Vertical accessibility -->
+  <!-- component selectbutton: Icon-only names -->
+  <!-- component grid: Header cell names -->
+
+- fix: the grouping panel, query builder and chat message list are groups instead of page landmarks, the message list is named "Messages" by default, a grid with a name labels its pager with it, and document footnotes are notes.
+
+  <!-- component grid: Landmarks -->
+  <!-- component querybuilder: Landmarks -->
+  <!-- component chat: Message list role -->
+
+- fix: a Gantt dependency line to a task that starts early goes between the rows and enters from the left, so it no longer crosses a milestone and takes its taps.
+
+  <!-- component gantt: Dependency lines -->
+
+- fix: the chat empty title and conversation group names no longer add headings to the page outline, and on a phone-width screen the Gantt task columns leave room for the timeline.
+
+  <!-- component chat: Page outline -->
+  <!-- component gantt: Phone width -->
+
+### `@design7/react-native` 0.8.0
+
+#### Minor changes
+
+- feat: Kanban cards show description, labels, cover and a single assignee; charts take a second value axis, a curve and fill per series, and drawings; the Scheduler has a timeline view. Five-part segmented controls no longer cut off their labels.
+
+  <!-- component kanban: Card description, labels and cover -->
+  <!-- component scheduler: Timeline view -->
+  <!-- component chart: Second axis and drawings -->
+
+#### Patch changes
+
+### `@design7/themes` 0.13.0
+
+#### Minor changes
+
+- Multi-select "Select all" and "+N"; date range presets, event dots and Monday week start; Kanban Move menu; pivot field chooser; errors in the query builder and spreadsheet; command palette key hints; agenda status words; closer match to the designs in the optional modern look.
+
+  <!-- component multiselect: Select all and "+N" -->
+  <!-- component daterangepicker: Presets, event dots, Monday start -->
+  <!-- component datepicker: Event dots, Monday start -->
+  <!-- component kanban: Move menu -->
+  <!-- component pivottable: Field chooser -->
+  <!-- component querybuilder: Missing-value errors -->
+  <!-- component spreadsheet: Error message -->
+  <!-- component commandpalette: Key hints -->
+  <!-- component scheduler: Status words -->
+  <!-- component carousel: Slide position -->
+  <!-- component fileupload: Drop state -->
+  <!-- component codeblock: Copy icon -->
+
+- feat: the document editor takes `toolbarItems` to choose its toolbar buttons.
+
+  <!-- component documenteditor: Choose toolbar buttons -->
+
+- feat: the Gantt chart takes your own columns, cell, taskbar, label and tooltip content and `taskbarClass`, and has methods to expand, collapse, scroll, clear the selection and export (`apiRef` in React, public methods in Angular).
+
+  <!-- component gantt: Columns, templates and methods -->
+
+- feat: `@` mentions on a plain input, textarea or contenteditable element (`<Mention>`, `d7-mention`).
+
+  <!-- component textarea: Mentions -->
+
+- feat: tree grid sorting (`sortable`, column `comparer`), column resizing (`resizable`) and paging by top-level row (`pageSize`).
+
+  <!-- component treegrid: Sorting, column resizing and paging -->
+
+- feat: tree select takes several values (`multiple`), checkboxes that cascade (`showCheckbox`), a search box (`searchable`, `filterType`) and nodes with their own `value`.
+
+  <!-- component treeselect: Multiple, checkboxes and search -->
+  <!-- component treeview: Checkboxes -->
+
+#### Patch changes
+
+- fix: Angular icons are vertically centred in the grid pager and other icon buttons.
+
+  <!-- component grid: Pager icons centred -->
+
+- fix: admin and app frames no longer show a second, window-level scrollbar on long pages.
+
+  <!-- component adminlayout: Double scrollbar -->
+
+- fix: icons are centred in the sheet close button and in icon-only Angular buttons, and database view columns are wide enough for their headings.
+
+  <!-- component sheet: Close icon centred -->
+  <!-- component grid: Database view headings fit -->
+
 ## `0.13.0` — 2026-12-26
 
 Published versions: `@design7/angular` 0.10.0, `@design7/core` 0.13.0, `@design7/excel-export` 0.4.9, `@design7/react` 0.13.0, `@design7/react-native` 0.7.0, `@design7/themes` 0.12.0, `@design7/tokens` 0.7.0.

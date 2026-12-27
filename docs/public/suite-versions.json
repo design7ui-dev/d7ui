@@ -147,6 +147,20 @@
         "@design7/themes": "0.12.0",
         "@design7/tokens": "0.7.0"
       }
+    },
+    {
+      "suite": "0.14.0",
+      "status": "released",
+      "date": "2026-12-27",
+      "packages": {
+        "@design7/angular": "0.11.0",
+        "@design7/core": "0.14.0",
+        "@design7/excel-export": "0.4.10",
+        "@design7/react": "0.14.0",
+        "@design7/react-native": "0.8.0",
+        "@design7/themes": "0.13.0",
+        "@design7/tokens": "0.7.0"
+      }
     }
   ]
 }
