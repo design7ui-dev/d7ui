@@ -24,7 +24,7 @@ A board of columns and cards. Each card has a Move button that opens a sheet of 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `columns` | `KanbanColumn[]` | — | Column key, title and optional `wipLimit`. |
-| `cards / defaultCards` | `KanbanCard[]` | — | Each card has `columnKey`, `title` and optional `priority`, `dueDate`, `assignees`, `checklist`, `blocked`. |
+| `cards / defaultCards` | `KanbanCard[]` | — | Each card has `columnKey`, `title` and optional `description`, `labels`, `cover` (image address), `priority`, `dueDate`, `assignees` or `assignee`, `checklist`, `blocked`. |
 | `onCardMove / onCardReorder` | `function` | — | Called from the Move sheet and the screen reader actions. |
 | `onCardPress / onAddCard` | `function` | — | Open your own detail view, or add a card. |
 | `showFilterBar` | `boolean` | `false` | Search field above the board. |
@@ -38,7 +38,7 @@ A board of columns and cards. Each card has a Move button that opens a sheet of 
 
 ## Scheduler
 
-Day, week, month and agenda views, recurring events and resources. Events move with Earlier and Later buttons.
+Day, week, month, timeline and agenda views, recurring events and resources. Events move with Earlier and Later buttons.
 
 ```tsx
 <Scheduler events={events} defaultView="week" defaultDate="2026-03-10"
@@ -48,7 +48,7 @@ Day, week, month and agenda views, recurring events and resources. Events move w
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `events` | `SchedulerEvent[]` | — | Title, date, optional `startTime`, `endTime`, `endDate`, `resourceId` and `recurrence`. |
-| `view / defaultView / onViewChange` | `SchedulerView` | `week` | Day, week, month or agenda. |
+| `view / defaultView / onViewChange` | `SchedulerView` | `agenda` | `'agenda'`, `'day'`, `'week'`, `'month'` or `'timeline'` (one row per resource, time runs sideways). |
 | `date / defaultDate / onDateChange` | `string` | today | Shown day as `YYYY-MM-DD`. |
 | `onEventPress / onSlotPress` | `function` | — | An event or a day was pressed. |
 | `onEventMove` | `(id, date, start?, details?) => void` | — | Adds Move, Earlier and Later to events. |

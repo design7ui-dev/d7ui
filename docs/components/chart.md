@@ -88,3 +88,5 @@ Live demos: [React Charts Overview](https://d7ui.com/playground?doc=chart) · [A
 ## Fixed axis limits
 
 `yAxisMin`, `yAxisMax` and `yAxisInterval` set the value axis; marks outside the limits are cut off. The canvas renderer does not cut them.
+
+In React Native a `combo` chart draws series with `yAxis: 'right'` on a second axis, each series can set `curve` and `fillOpacity`, and `drawings` adds price levels, trend lines, Fibonacci bands and boxes over line, bar, area and candlestick charts.
