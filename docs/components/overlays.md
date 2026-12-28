@@ -54,7 +54,7 @@ Slide-in drawer/sheet anchored to the left, right, or bottom viewport edge with 
 
 ## `Tooltip`, `Popover`, `Popconfirm` & `ConfirmDialog`
 
-- **`Tooltip`:** Hover/focus or always-visible hint (`content`, `placement?: 'top' | 'bottom' | 'left' | 'right'`, `open?`, `defaultOpen?`, `disabled?`, `children`) with `Escape` dismissal (Angular) and fade exit transition.
+- **`Tooltip`:** Hover/focus or always-visible hint (`content`, `placement?: 'top' | 'bottom' | 'left' | 'right'`, `open?`, `defaultOpen?`, `trigger?`, `offset?`, `disabled?`, `children`) with `Escape` dismissal and fade exit transition. Since 0.15.0, `target="[data-tooltip]"` lets one tooltip serve every matching element, showing its `data-tooltip` text.
 - **`Popover`:** Portaled or inline-anchored directional overlay (`content`, `title?`, `placement?: 'top' | 'right' | 'bottom' | 'left'`, `panelWidth?`, `label?`, `triggerVariant?`, `triggerSize?`, `renderTrigger?`, `open?`, `defaultOpen?`, `inline?`, `onOpenChange?`) with stacked `Escape` handling and trigger focus return.
 - **`Popconfirm`:** Confirmation popover anchored to a trigger (`title`, `description?`, `tone?: 'default' | 'danger'`, `confirmLabel?`, `cancelLabel?`, `loading?`, `placement?`, `open?`, `defaultOpen?`, `onConfirm?`, `onCancel?`, `onOpenChange?`), moving initial focus to Cancel.
 - **`ConfirmDialog`:** Confirmation modal composing `Dialog` + `Button` (`open`, `onConfirm`, `onCancel`, `title?`, `message`, `confirmLabel?`, `cancelLabel?`, `confirmVariant?: 'primary' | 'danger'`, `loading?`, `size?`, `inline?`).

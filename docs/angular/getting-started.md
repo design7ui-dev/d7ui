@@ -1,6 +1,6 @@
 # Angular Getting Started
 
-`@design7/angular` provides zero-dependency Angular (`19+`) components powered by `@design7/core` and styled with `@design7/themes`.
+`@design7/angular` provides zero-dependency Angular (`17.3+`) components powered by `@design7/core` and styled with `@design7/themes`.
 
 > This is a 0.x package: APIs may change between minor releases.
 

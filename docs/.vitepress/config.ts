@@ -159,6 +159,7 @@ export default defineConfig({
           { text: 'App Shells', link: '/components/app-shells' },
           { text: 'Overlays & Feedback', link: '/components/overlays' },
           { text: 'DashboardLayout', link: '/components/dashboard' },
+          { text: 'Diagram, PDF, Image & Print', link: '/components/documents-print' },
         ],
       },
       {
