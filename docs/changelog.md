@@ -1,5 +1,458 @@
 # Changelog
 
+## `0.15.0` — 2026-12-29
+
+Published versions: `@design7/angular` 0.12.0, `@design7/core` 0.15.0, `@design7/excel-export` 0.4.11, `@design7/react` 0.15.0, `@design7/react-native` 0.9.0, `@design7/themes` 0.14.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.14.0: `@design7/tokens`.
+
+### `@design7/angular` 0.12.0
+
+#### Minor changes
+
+- feat: works on Angular 17.3 and later (was 19).
+
+  <!-- component none -->
+
+- <!-- component barcode: new Code 128, EAN-13 and QR component -->
+  <!-- component printlayout: new print pages, receipts and labels -->
+  Barcode: Code 128, EAN-13 and QR codes as SVG, with a clear message for a value that cannot be encoded. Print layout: A4, A5, 80 mm roll and label sheets with repeating table headings, carried forward totals, page numbers, and printing or saving as PDF from the browser.
+- feat: kanban takes a card template and shows a loading state; scheduler takes event templates and reports its visible range; stepper can require steps in order and put labels underneath; progress can be a ring.
+
+  <!-- component kanban: card template and loading state -->
+  <!-- component scheduler: event templates and visible range -->
+  <!-- component stepper: linear steps and label position -->
+  <!-- component progressbar: ring shape -->
+
+- feat: text cells can be formatted (`formattedField`), with a formatting bar on the selected text; the plain value stays what sorting, paste, fill and CSV use.
+
+  <!-- component grid: formatting bar in text cells -->
+
+- feat: charts take a legend position, horizontal bars, your own tooltip, data label and category formatters, a point colour hook and axis label styles.
+
+  <!-- component chart: legend position, horizontal bars, formatters and axis style -->
+
+- Chat workspace parts: sidebar rows can have their own menu (rename, pin, delete), a Changed files card with Undo and Review, and the side panel shows several documents as tabs with a Changes view. New file icon.
+- feat: `focus()`, `open()` and `close()` on selects, tree select and date and time pickers, and `focus()` on text fields (`apiRef` in React, methods on the component in Angular).
+
+  <!-- component dropdownlist: focus, open and close methods -->
+  <!-- component datepicker: focus, open and close methods -->
+
+- feat: selects take a popup width and height and an empty-list template; dropdown list can filter and combo box can complete typed text; selection and removal can be refused; tree select takes a node template and flat records through `treeFromFlat`; date and time pickers can open on focus and keep rejected text; file upload has `clear()`; document editor and tree grid have methods.
+
+  <!-- component dropdownlist: filtering, popup size and refusing a choice -->
+  <!-- component combobox: completes typed text -->
+  <!-- component datepicker: open on focus and a strict mode setting -->
+  <!-- component treegrid: expand and collapse from code -->
+  <!-- component fileupload: clear() -->
+
+- feat: new Diagram component for flowcharts and org charts: shapes, connectors with labels, tidy layout, move, resize, copy, undo, pan, zoom, minimap, list view, keyboard editing, a phone layout, and SVG, PNG, JSON and print output.
+
+  <!-- component diagram: new flowchart and org chart editor -->
+
+- feat: `editMode="dialog"` edits a whole row in a dialog, full screen on a phone. Save checks every editable column; `editForm` supplies your own form.
+
+  <!-- component grid: dialog editing -->
+
+- feat: dialogs take a width, height and position and can be moved and resized; tooltips take a trigger and an offset. In Angular, dialog headings and tooltip content can be templates.
+
+  <!-- component dialog: Size, position, move and resize -->
+  <!-- component tooltip: Trigger, offset and rich content -->
+
+- feat: a table can be a block in the rich document editor. Pass your tables as `databases`, insert one from the slash or insert menu, move it with its block handle and edit it in place. Read-only documents show it as a grid. React Native shows the table's name.
+
+  <!-- component richdocumenteditor: tables as blocks -->
+
+- feat: document editor counts characters and takes a limit, runs commands and inserts HTML from code, reports actions, blur and key presses, and limits image size, type and width.
+
+  <!-- component documenteditor: character limit, commands, events and image settings -->
+
+- feat: Gantt reads your own records, needs no `start` or `duration` for dated tasks, sorts by a column, takes chosen timeline tiers, shows a loading state and saves to Excel with `excelExport(downloadXlsx)`.
+
+  <!-- component gantt: own records, sorting, timeline tiers, loading and Excel export -->
+
+- feat: grid saves to Excel with `excelExport(downloadXlsx)`, with a `fetchAll` hook for server data, and has `wrapText`, `gridLines` and a per-column `clip` setting.
+
+  <!-- component grid: Excel export, text wrap and grid lines -->
+
+- <!-- component imageeditor: new picture editor -->
+  Image editor: crop with preset shapes, turn, flip and straighten, brightness, contrast and saturation, filters, drawing, text and shapes, undo and redo, compare, and save as PNG, JPEG or WebP. New icons: crop, rotate, droplet and text.
+- feat: world map takes a centre and zoom level and reports marker hover; dialog can be non-modal.
+
+  <!-- component chart: map centre, zoom level and marker hover -->
+  <!-- component dialog: non-modal mode -->
+
+- feat: the PDF viewer takes page data (`documentData`) and adds thumbnails, outline, search, highlight, notes with replies, drawing, form fields, printing and a phone layout. It does not read PDF files itself.
+
+  <!-- component pdfviewer: search, mark up and fill in from page data -->
+
+- feat: rows shown as cards can be edited: tap a field and its picker or editor opens as a bottom sheet. `cardActions` puts controls on each card; the database view uses it for its row menu.
+
+  <!-- component grid: editing on phone cards -->
+
+- Tooltip: a `target` selector lets one tooltip serve many elements, showing each one's `data-tooltip` text.
+- feat: a date cell in an editable sheet has a calendar beside the text box, opened by its button or Alt+Down; typing works as before.
+
+  <!-- component grid: calendar in sheet date cells -->
+
+- feat: pick-list cell editors — add a choice from a cell, searchable person picker, relation picker, link and email checks.
+
+  <!-- component grid: person, relation, link and email cell editors -->
+  <!-- component multiselect: create a new choice -->
+
+- feat: table rows have a menu to open, insert, duplicate, move and delete; the column menu can filter; date range cells offer ready-made ranges.
+
+  <!-- component grid: database row menu and date range presets in cells -->
+
+- feat: tree grid has a search box, takes a flat list with parent ids, shows a loading state and exports its rows to CSV.
+
+  <!-- component treegrid: search, flat records, loading and CSV export -->
+
+#### Patch changes
+
+- fix: the package README no longer calls the package alpha.
+
+  <!-- component none -->
+
+- fix: list, person, tag and range editors take focus when a cell opens; formatting a run keeps its text colour.
+
+  <!-- component grid: cell editors take focus -->
+
+- fix: database view table cells can be edited again in React; on phone cards the row title no longer contains other buttons (`plainCardTitle`). `DatabaseView` takes `cardsBelow`.
+
+  <!-- component grid: database view cell editing and phone cards -->
+
+- fix: the date picker keeps a date typed in `displayFormat`, no longer drops digits typed after a change, and its error message shows that format.
+
+  <!-- component datepicker: Typed dates in your format -->
+
+- fix: a date range keeps keyboard focus after a range is picked from its calendar.
+
+  <!-- component daterangepicker: keeps focus after a choice -->
+
+- fix: tree grid resize handles report a width with a minimum and a maximum.
+
+  <!-- component treegrid: Resize handles -->
+
+### `@design7/core` 0.15.0
+
+#### Minor changes
+
+- <!-- component barcode: new Code 128, EAN-13 and QR component -->
+  <!-- component printlayout: new print pages, receipts and labels -->
+  Barcode: Code 128, EAN-13 and QR codes as SVG, with a clear message for a value that cannot be encoded. Print layout: A4, A5, 80 mm roll and label sheets with repeating table headings, carried forward totals, page numbers, and printing or saving as PDF from the browser.
+- feat: text cells can be formatted (`formattedField`), with a formatting bar on the selected text; the plain value stays what sorting, paste, fill and CSV use.
+
+  <!-- component grid: formatting bar in text cells -->
+
+- Chat workspace parts: sidebar rows can have their own menu (rename, pin, delete), a Changed files card with Undo and Review, and the side panel shows several documents as tabs with a Changes view. New file icon.
+- feat: `focus()`, `open()` and `close()` on selects, tree select and date and time pickers, and `focus()` on text fields (`apiRef` in React, methods on the component in Angular).
+
+  <!-- component dropdownlist: focus, open and close methods -->
+  <!-- component datepicker: focus, open and close methods -->
+
+- feat: selects take a popup width and height and an empty-list template; dropdown list can filter and combo box can complete typed text; selection and removal can be refused; tree select takes a node template and flat records through `treeFromFlat`; date and time pickers can open on focus and keep rejected text; file upload has `clear()`; document editor and tree grid have methods.
+
+  <!-- component dropdownlist: filtering, popup size and refusing a choice -->
+  <!-- component combobox: completes typed text -->
+  <!-- component datepicker: open on focus and a strict mode setting -->
+  <!-- component treegrid: expand and collapse from code -->
+  <!-- component fileupload: clear() -->
+
+- feat: new Diagram component for flowcharts and org charts: shapes, connectors with labels, tidy layout, move, resize, copy, undo, pan, zoom, minimap, list view, keyboard editing, a phone layout, and SVG, PNG, JSON and print output.
+
+  <!-- component diagram: new flowchart and org chart editor -->
+
+- feat: `editMode="dialog"` edits a whole row in a dialog, full screen on a phone. Save checks every editable column; `editForm` supplies your own form.
+
+  <!-- component grid: dialog editing -->
+
+- feat: a table can be a block in the rich document editor. Pass your tables as `databases`, insert one from the slash or insert menu, move it with its block handle and edit it in place. Read-only documents show it as a grid. React Native shows the table's name.
+
+  <!-- component richdocumenteditor: tables as blocks -->
+
+- feat: document editor counts characters and takes a limit, runs commands and inserts HTML from code, reports actions, blur and key presses, and limits image size, type and width.
+
+  <!-- component documenteditor: character limit, commands, events and image settings -->
+
+- feat: Gantt reads your own records, needs no `start` or `duration` for dated tasks, sorts by a column, takes chosen timeline tiers, shows a loading state and saves to Excel with `excelExport(downloadXlsx)`.
+
+  <!-- component gantt: own records, sorting, timeline tiers, loading and Excel export -->
+
+- feat: grid saves to Excel with `excelExport(downloadXlsx)`, with a `fetchAll` hook for server data, and has `wrapText`, `gridLines` and a per-column `clip` setting.
+
+  <!-- component grid: Excel export, text wrap and grid lines -->
+
+- <!-- component imageeditor: new picture editor -->
+  Image editor: crop with preset shapes, turn, flip and straighten, brightness, contrast and saturation, filters, drawing, text and shapes, undo and redo, compare, and save as PNG, JPEG or WebP. New icons: crop, rotate, droplet and text.
+- feat: the PDF viewer takes page data (`documentData`) and adds thumbnails, outline, search, highlight, notes with replies, drawing, form fields, printing and a phone layout. It does not read PDF files itself.
+
+  <!-- component pdfviewer: search, mark up and fill in from page data -->
+
+- feat: pick-list cell editors — add a choice from a cell, searchable person picker, relation picker, link and email checks.
+
+  <!-- component grid: person, relation, link and email cell editors -->
+  <!-- component multiselect: create a new choice -->
+
+- feat: datasets add choices and duplicate rows; person and relation columns take a list from your app.
+- feat: table rows have a menu to open, insert, duplicate, move and delete; the column menu can filter; date range cells offer ready-made ranges.
+
+  <!-- component grid: database row menu and date range presets in cells -->
+
+- feat: tree grid has a search box, takes a flat list with parent ids, shows a loading state and exports its rows to CSV.
+
+  <!-- component treegrid: search, flat records, loading and CSV export -->
+
+#### Patch changes
+
+- fix: list, person, tag and range editors take focus when a cell opens; formatting a run keeps its text colour.
+
+  <!-- component grid: cell editors take focus -->
+
+- fix: database view table cells can be edited again in React; on phone cards the row title no longer contains other buttons (`plainCardTitle`). `DatabaseView` takes `cardsBelow`.
+
+  <!-- component grid: database view cell editing and phone cards -->
+
+- feat: rows shown as cards can be edited: tap a field and its picker or editor opens as a bottom sheet. `cardActions` puts controls on each card; the database view uses it for its row menu.
+
+  <!-- component grid: editing on phone cards -->
+
+### `@design7/react` 0.15.0
+
+#### Minor changes
+
+- <!-- component barcode: new Code 128, EAN-13 and QR component -->
+  <!-- component printlayout: new print pages, receipts and labels -->
+  Barcode: Code 128, EAN-13 and QR codes as SVG, with a clear message for a value that cannot be encoded. Print layout: A4, A5, 80 mm roll and label sheets with repeating table headings, carried forward totals, page numbers, and printing or saving as PDF from the browser.
+- feat: kanban takes a card template and shows a loading state; scheduler takes event templates and reports its visible range; stepper can require steps in order and put labels underneath; progress can be a ring.
+
+  <!-- component kanban: card template and loading state -->
+  <!-- component scheduler: event templates and visible range -->
+  <!-- component stepper: linear steps and label position -->
+  <!-- component progressbar: ring shape -->
+
+- feat: text cells can be formatted (`formattedField`), with a formatting bar on the selected text; the plain value stays what sorting, paste, fill and CSV use.
+
+  <!-- component grid: formatting bar in text cells -->
+
+- feat: charts take a legend position, horizontal bars, your own tooltip, data label and category formatters, a point colour hook and axis label styles.
+
+  <!-- component chart: legend position, horizontal bars, formatters and axis style -->
+
+- Chat workspace parts: sidebar rows can have their own menu (rename, pin, delete), a Changed files card with Undo and Review, and the side panel shows several documents as tabs with a Changes view. New file icon.
+- feat: `focus()`, `open()` and `close()` on selects, tree select and date and time pickers, and `focus()` on text fields (`apiRef` in React, methods on the component in Angular).
+
+  <!-- component dropdownlist: focus, open and close methods -->
+  <!-- component datepicker: focus, open and close methods -->
+
+- feat: selects take a popup width and height and an empty-list template; dropdown list can filter and combo box can complete typed text; selection and removal can be refused; tree select takes a node template and flat records through `treeFromFlat`; date and time pickers can open on focus and keep rejected text; file upload has `clear()`; document editor and tree grid have methods.
+
+  <!-- component dropdownlist: filtering, popup size and refusing a choice -->
+  <!-- component combobox: completes typed text -->
+  <!-- component datepicker: open on focus and a strict mode setting -->
+  <!-- component treegrid: expand and collapse from code -->
+  <!-- component fileupload: clear() -->
+
+- feat: new Diagram component for flowcharts and org charts: shapes, connectors with labels, tidy layout, move, resize, copy, undo, pan, zoom, minimap, list view, keyboard editing, a phone layout, and SVG, PNG, JSON and print output.
+
+  <!-- component diagram: new flowchart and org chart editor -->
+
+- feat: `editMode="dialog"` edits a whole row in a dialog, full screen on a phone. Save checks every editable column; `editForm` supplies your own form.
+
+  <!-- component grid: dialog editing -->
+
+- feat: dialogs take a width, height and position and can be moved and resized; tooltips take a trigger and an offset. In Angular, dialog headings and tooltip content can be templates.
+
+  <!-- component dialog: Size, position, move and resize -->
+  <!-- component tooltip: Trigger, offset and rich content -->
+
+- feat: a table can be a block in the rich document editor. Pass your tables as `databases`, insert one from the slash or insert menu, move it with its block handle and edit it in place. Read-only documents show it as a grid. React Native shows the table's name.
+
+  <!-- component richdocumenteditor: tables as blocks -->
+
+- feat: document editor counts characters and takes a limit, runs commands and inserts HTML from code, reports actions, blur and key presses, and limits image size, type and width.
+
+  <!-- component documenteditor: character limit, commands, events and image settings -->
+
+- feat: Gantt reads your own records, needs no `start` or `duration` for dated tasks, sorts by a column, takes chosen timeline tiers, shows a loading state and saves to Excel with `excelExport(downloadXlsx)`.
+
+  <!-- component gantt: own records, sorting, timeline tiers, loading and Excel export -->
+
+- feat: grid saves to Excel with `excelExport(downloadXlsx)`, with a `fetchAll` hook for server data, and has `wrapText`, `gridLines` and a per-column `clip` setting.
+
+  <!-- component grid: Excel export, text wrap and grid lines -->
+
+- <!-- component imageeditor: new picture editor -->
+  Image editor: crop with preset shapes, turn, flip and straighten, brightness, contrast and saturation, filters, drawing, text and shapes, undo and redo, compare, and save as PNG, JPEG or WebP. New icons: crop, rotate, droplet and text.
+- feat: world map takes a centre and zoom level and reports marker hover; dialog can be non-modal.
+
+  <!-- component chart: map centre, zoom level and marker hover -->
+  <!-- component dialog: non-modal mode -->
+
+- feat: the PDF viewer takes page data (`documentData`) and adds thumbnails, outline, search, highlight, notes with replies, drawing, form fields, printing and a phone layout. It does not read PDF files itself.
+
+  <!-- component pdfviewer: search, mark up and fill in from page data -->
+
+- feat: rows shown as cards can be edited: tap a field and its picker or editor opens as a bottom sheet. `cardActions` puts controls on each card; the database view uses it for its row menu.
+
+  <!-- component grid: editing on phone cards -->
+
+- Tooltip: a `target` selector lets one tooltip serve many elements, showing each one's `data-tooltip` text.
+- feat: a date cell in an editable sheet has a calendar beside the text box, opened by its button or Alt+Down; typing works as before.
+
+  <!-- component grid: calendar in sheet date cells -->
+
+- feat: pick-list cell editors — add a choice from a cell, searchable person picker, relation picker, link and email checks.
+
+  <!-- component grid: person, relation, link and email cell editors -->
+  <!-- component multiselect: create a new choice -->
+
+- feat: table rows have a menu to open, insert, duplicate, move and delete; the column menu can filter; date range cells offer ready-made ranges.
+
+  <!-- component grid: database row menu and date range presets in cells -->
+
+- feat: tree grid has a search box, takes a flat list with parent ids, shows a loading state and exports its rows to CSV.
+
+  <!-- component treegrid: search, flat records, loading and CSV export -->
+
+#### Patch changes
+
+- fix: list, person, tag and range editors take focus when a cell opens; formatting a run keeps its text colour.
+
+  <!-- component grid: cell editors take focus -->
+
+- fix: database view table cells can be edited again in React; on phone cards the row title no longer contains other buttons (`plainCardTitle`). `DatabaseView` takes `cardsBelow`.
+
+  <!-- component grid: database view cell editing and phone cards -->
+
+- fix: the date picker keeps a date typed in `displayFormat`, no longer drops digits typed after a change, and its error message shows that format.
+
+  <!-- component datepicker: Typed dates in your format -->
+
+- fix: a date range keeps keyboard focus after a range is picked from its calendar.
+
+  <!-- component daterangepicker: keeps focus after a choice -->
+
+- fix: tree grid resize handles report a width with a minimum and a maximum.
+
+  <!-- component treegrid: Resize handles -->
+
+### `@design7/react-native` 0.9.0
+
+#### Minor changes
+
+- feat: a table can be a block in the rich document editor. Pass your tables as `databases`, insert one from the slash or insert menu, move it with its block handle and edit it in place. Read-only documents show it as a grid. React Native shows the table's name.
+
+  <!-- component richdocumenteditor: tables as blocks -->
+
+#### Patch changes
+
+### `@design7/themes` 0.14.0
+
+#### Minor changes
+
+- <!-- component barcode: new Code 128, EAN-13 and QR component -->
+  <!-- component printlayout: new print pages, receipts and labels -->
+  Barcode: Code 128, EAN-13 and QR codes as SVG, with a clear message for a value that cannot be encoded. Print layout: A4, A5, 80 mm roll and label sheets with repeating table headings, carried forward totals, page numbers, and printing or saving as PDF from the browser.
+- feat: kanban takes a card template and shows a loading state; scheduler takes event templates and reports its visible range; stepper can require steps in order and put labels underneath; progress can be a ring.
+
+  <!-- component kanban: card template and loading state -->
+  <!-- component scheduler: event templates and visible range -->
+  <!-- component stepper: linear steps and label position -->
+  <!-- component progressbar: ring shape -->
+
+- feat: text cells can be formatted (`formattedField`), with a formatting bar on the selected text; the plain value stays what sorting, paste, fill and CSV use.
+
+  <!-- component grid: formatting bar in text cells -->
+
+- feat: charts take a legend position, horizontal bars, your own tooltip, data label and category formatters, a point colour hook and axis label styles.
+
+  <!-- component chart: legend position, horizontal bars, formatters and axis style -->
+
+- Chat workspace parts: sidebar rows can have their own menu (rename, pin, delete), a Changed files card with Undo and Review, and the side panel shows several documents as tabs with a Changes view. New file icon.
+- feat: new Diagram component for flowcharts and org charts: shapes, connectors with labels, tidy layout, move, resize, copy, undo, pan, zoom, minimap, list view, keyboard editing, a phone layout, and SVG, PNG, JSON and print output.
+
+  <!-- component diagram: new flowchart and org chart editor -->
+
+- feat: `editMode="dialog"` edits a whole row in a dialog, full screen on a phone. Save checks every editable column; `editForm` supplies your own form.
+
+  <!-- component grid: dialog editing -->
+
+- feat: dialogs take a width, height and position and can be moved and resized; tooltips take a trigger and an offset. In Angular, dialog headings and tooltip content can be templates.
+
+  <!-- component dialog: Size, position, move and resize -->
+  <!-- component tooltip: Trigger, offset and rich content -->
+
+- feat: a table can be a block in the rich document editor. Pass your tables as `databases`, insert one from the slash or insert menu, move it with its block handle and edit it in place. Read-only documents show it as a grid. React Native shows the table's name.
+
+  <!-- component richdocumenteditor: tables as blocks -->
+
+- feat: document editor counts characters and takes a limit, runs commands and inserts HTML from code, reports actions, blur and key presses, and limits image size, type and width.
+
+  <!-- component documenteditor: character limit, commands, events and image settings -->
+
+- feat: Gantt reads your own records, needs no `start` or `duration` for dated tasks, sorts by a column, takes chosen timeline tiers, shows a loading state and saves to Excel with `excelExport(downloadXlsx)`.
+
+  <!-- component gantt: own records, sorting, timeline tiers, loading and Excel export -->
+
+- feat: grid saves to Excel with `excelExport(downloadXlsx)`, with a `fetchAll` hook for server data, and has `wrapText`, `gridLines` and a per-column `clip` setting.
+
+  <!-- component grid: Excel export, text wrap and grid lines -->
+
+- <!-- component imageeditor: new picture editor -->
+  Image editor: crop with preset shapes, turn, flip and straighten, brightness, contrast and saturation, filters, drawing, text and shapes, undo and redo, compare, and save as PNG, JPEG or WebP. New icons: crop, rotate, droplet and text.
+- feat: world map takes a centre and zoom level and reports marker hover; dialog can be non-modal.
+
+  <!-- component chart: map centre, zoom level and marker hover -->
+  <!-- component dialog: non-modal mode -->
+
+- feat: the PDF viewer takes page data (`documentData`) and adds thumbnails, outline, search, highlight, notes with replies, drawing, form fields, printing and a phone layout. It does not read PDF files itself.
+
+  <!-- component pdfviewer: search, mark up and fill in from page data -->
+
+- feat: rows shown as cards can be edited: tap a field and its picker or editor opens as a bottom sheet. `cardActions` puts controls on each card; the database view uses it for its row menu.
+
+  <!-- component grid: editing on phone cards -->
+
+- Tooltip: a `target` selector lets one tooltip serve many elements, showing each one's `data-tooltip` text.
+- feat: a date cell in an editable sheet has a calendar beside the text box, opened by its button or Alt+Down; typing works as before.
+
+  <!-- component grid: calendar in sheet date cells -->
+
+- feat: pick-list cell editors — add a choice from a cell, searchable person picker, relation picker, link and email checks.
+
+  <!-- component grid: person, relation, link and email cell editors -->
+  <!-- component multiselect: create a new choice -->
+
+- feat: table rows have a menu to open, insert, duplicate, move and delete; the column menu can filter; date range cells offer ready-made ranges.
+
+  <!-- component grid: database row menu and date range presets in cells -->
+
+- feat: tree grid has a search box, takes a flat list with parent ids, shows a loading state and exports its rows to CSV.
+
+  <!-- component treegrid: search, flat records, loading and CSV export -->
+
+#### Patch changes
+
+- fix: the checkbox on a grid card is 24px.
+
+  <!-- component grid: Card checkbox size -->
+
+- fix: a card header's trailing content moves below a long title instead of overlapping it.
+
+  <!-- component card: Long titles -->
+
+- fix: database view table cells can be edited again in React; on phone cards the row title no longer contains other buttons (`plainCardTitle`). `DatabaseView` takes `cardsBelow`.
+
+  <!-- component grid: database view cell editing and phone cards -->
+
+- fix: a full screen dialog reaches the edges of the screen.
+
+  <!-- component dialog: full screen reaches the edges -->
+
+- fix: a wide mega menu panel stays inside the window.
+
+  <!-- component megamenu: wide panels stay inside the window -->
+
 ## `0.14.0` — 2026-12-27
 
 Published versions: `@design7/angular` 0.11.0, `@design7/core` 0.14.0, `@design7/excel-export` 0.4.10, `@design7/react` 0.14.0, `@design7/react-native` 0.8.0, `@design7/themes` 0.13.0, `@design7/tokens` 0.7.0.
