@@ -89,6 +89,36 @@ A change shows at once and is written in row order. A refused value is rolled ba
 
 The column menu (right-click a header, or Shift+F10) has **Move column left** and **Move column right**. Clicking a row's drag handle opens **Move up** and **Move down**; Alt+Up and Alt+Down still work.
 
+## Keyboard Entry, Lookup Cells and Saving Together
+
+Added in React and core 0.16.0.
+
+- **Keyboard entry:** on a sheet grid, `enterKey="next"` makes Tab and Enter save and open the next editable cell, and Escape leaves. `onAddRow` runs after the last cell of the last row; add a row to `data` there. Angular: `enterKey="next"` and `(addRow)`.
+- **Lookup cells:** a column with `editorType: 'lookup'` and `lookup.search(text)` searches as you type and stores the picked result. `lookup.fill(result)` sets other cells of the row.
+- **Save together:** `saveMode="batch"` (with `editMode="sheet"` and `rowKey`) holds changes until the user presses Save all. `onSaveAll` returns the refused ones, which stay marked. Angular: `saveMode="batch"` and `[saveAll]`.
+
+```tsx
+const columns: ColumnDef<Line>[] = [
+  {
+    field: 'item',
+    editorType: 'lookup',
+    lookup: {
+      search: async (text) => (await findItems(text)).map((i) => ({ value: i.id, label: i.name, detail: i.batch })),
+      fill: (result) => ({ rate: priceOf(result.value) }),
+    },
+  },
+  { field: 'quantity', type: 'number' },
+];
+```
+
+## Importing Rows from CSV
+
+`GridImport` (Angular `<d7-grid-import>`) takes the user from choosing a file through matching columns to checking rows, and offers the refused rows as a file to correct. It takes `open`, `columns` and `onImport(rows)` (Angular `[importRows]` and `(closed)`); column `type` and `validator` check every row.
+
+```tsx
+<GridImport open={open} onClose={() => setOpen(false)} columns={columns} onImport={saveRows} />
+```
+
 ## Database View
 
 `DatabaseView` (Angular: `d7-database-view`) is a table people can shape. It combines saved views, a grid with inline editing, columns that can be added, renamed, retyped and deleted, and rows that open as a side panel or a full page.

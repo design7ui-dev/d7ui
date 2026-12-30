@@ -306,3 +306,7 @@ The task list is exposed as an ARIA `grid` (`aria-label="Task list"`) with `row`
 ```
 
 React takes an `apiRef`; Angular exposes the same methods on the component: `expandAll`, `collapseAll`, `scrollToDate`, `nextTimeSpan`, `previousTimeSpan`, `refresh`, `clearSelection`, `getExportData`, `csvExport` and `pdfExport`. `getExportData` returns the columns and rows to pass to `@design7/excel-export` for an `.xlsx` file.
+
+## Checking changes and fixed columns
+
+`beforeEdit` runs before the user starts to edit a task or drag its bar, and `beforeSave` before a change is reported. Return `false` to stop it. A column with `resizable: false` keeps its width.

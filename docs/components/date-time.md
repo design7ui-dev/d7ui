@@ -53,3 +53,7 @@ Since 0.14.0, `DatePicker` and `DateRangePicker` take `weekStartsOn?: 0 | 1` (Su
 ## Date input mask
 
 `<DatePicker mask displayFormat="DD/MM/YYYY" />` adds the separators while digits are typed (Angular `[mask]="true"`).
+
+## Typing date and time
+
+`mask` on `DateTimePicker` and `DateRangePicker` lets the value be typed, adding the separators as the digits go in. `openOnFocus` opens the panel when focus reaches the field.

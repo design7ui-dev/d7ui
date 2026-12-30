@@ -10,7 +10,7 @@ A flowchart and org chart editor: add and connect shapes, label connectors, lay 
 <Diagram title="Order flow" defaultValue={data} onChange={setData} />
 ```
 
-Props: `value?`, `defaultValue?`, `onChange?`, `title?`, `height?`, `readOnly?`. The value is `DiagramData`: `{ version: 1, nodes, edges }`. Shapes are `step`, `terminator`, `decision`, `data`, `round` and `text`; connectors are elbow, straight or curved.
+Props: `value?`, `defaultValue?`, `onChange?`, `title?`, `height?`, `readOnly?`. The value is `DiagramData`: `{ version: 1, nodes, edges }`. Shapes are `step`, `terminator`, `decision`, `data`, `round` and `text`; connectors are elbow, straight or curved. From core 0.16.0 an elbow connector goes around shapes it would otherwise cross.
 
 ## `PdfViewer` with page data
 
@@ -31,6 +31,8 @@ Crop, turn, adjust, filter, draw, and add text and shapes. The original picture 
 ```
 
 Props: `src`, `fileName?` (its ending chooses PNG, JPEG or WebP), `value?`, `defaultValue?`, `onChange?`, `onSave?`, `onCancel?`, `height?`. A picture from another site must allow cross-origin use, or it cannot be saved.
+
+From 0.16.0 a mark can be resized after it is added, by its handles or with the arrow keys, and the crop takes a custom ratio.
 
 ## `Barcode` / `<d7-barcode>`
 
