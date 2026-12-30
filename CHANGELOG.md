@@ -2,6 +2,298 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.16.0` — 2026-12-30
+
+Published versions: `@design7/angular` 0.13.0, `@design7/core` 0.16.0, `@design7/excel-export` 0.4.12, `@design7/react` 0.16.0, `@design7/react-native` 0.9.1, `@design7/themes` 0.15.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.15.0: `@design7/tokens`.
+
+### `@design7/angular` 0.13.0
+
+#### Minor changes
+
+- Gantt `beforeEdit` and `beforeSave`: stop an edit before it starts, or drop a change before it is reported.
+
+  <!-- component gantt: Check a change before it is made -->
+
+- A Gantt column can be kept at a fixed width with `resizable: false`.
+
+  <!-- component gantt: Fixed-width columns -->
+
+- Save many rows together: `saveMode="batch"` holds sheet changes, shows them tinted, and sends them when the user presses Save all. Refused cells stay marked.
+
+  <!-- component grid: Save many rows together -->
+
+- Import rows from a CSV file: `GridImport` (`d7-grid-import`) takes the user from choosing the file through matching columns to checking rows, and offers the refused rows as a file to correct.
+
+  <!-- component grid: Import rows from a file -->
+
+- Keyboard entry for sheet grids: with `enterKey="next"`, Tab and Enter save and open the next editable cell, Up and Down change row, the last cell can add a row, and Escape leaves.
+
+  <!-- component grid: Keyboard entry -->
+
+- Lookup cells: a column with `editorType: 'lookup'` searches as you type, stores the picked result and can fill other cells of the row.
+
+  <!-- component grid: Lookup cells -->
+
+- Marks in the image editor can be resized by their handles or with the arrow keys, and the crop takes a custom ratio. Right-angled diagram connectors go around shapes they would otherwise cross.
+
+  <!-- component imageeditor: Resizing marks and custom crop ratios -->
+  <!-- component diagram: Connectors go around shapes -->
+
+- `mask` on the date-time and date range pickers: the value can be typed, with separators added as the digits go in.
+
+  <!-- component datetimepicker: Typed date and time -->
+  <!-- component daterangepicker: Typed date range -->
+
+- `openOnFocus` on the date-time and date range pickers opens the panel when focus reaches the field.
+
+  <!-- component datetimepicker: Open on focus -->
+  <!-- component daterangepicker: Open on focus -->
+
+#### Patch changes
+
+- Fixes found while building business screens:
+
+  - Angular: a button with `href` shows its label; grid phone cards give cell templates the row; the date picker keeps `displayFormat` while focused; the OTP input no longer loses digits typed quickly.
+  - `Stack` and `LayoutGrid` accept `gap="xs" | "sm" | "md" | "lg" | "xl"`.
+  - AutoComplete remembers an Enter pressed before the results arrive and picks the first one.
+  - Header search moves through results with the arrow keys, and `filterSuggestions={false}` shows server results as given.
+  - Menu badges take `badgeVariant`.
+  - File upload without an uploader no longer shows a picked file as queued.
+  - Themes: one clear button in search boxes, no gap under empty tab panels, a smaller notification count, scrolling for long select button rows, and the whole phone card opens its row.
+
+  <!-- component button: link buttons show their label -->
+  <!-- component grid: phone cards open from anywhere; cell templates get the row -->
+  <!-- component datepicker: keeps the display format while focused -->
+  <!-- component otpinput: keeps digits typed quickly -->
+  <!-- component stack: named gap sizes -->
+  <!-- component layoutgrid: named gap sizes -->
+  <!-- component autocomplete: keeps an early Enter -->
+  <!-- component adminlayout: arrow keys in search; menu badge colours -->
+  <!-- component fileupload: pick-only files are not shown as queued -->
+  <!-- component textbox: one clear button in search boxes -->
+  <!-- component tabs: no gap under empty panels -->
+  <!-- component selectbutton: long rows scroll -->
+
+- The first drag on the Gantt Task column no longer jumps ahead of the pointer.
+
+  <!-- component gantt: Task column resize -->
+
+- The diagram editor announces deleting, undoing, redoing and arrow-key moves to screen readers.
+
+  <!-- component diagram: Screen-reader announcements for edits -->
+
+- Editing a row in a dialog keeps the form open and says what is wrong when a number cannot be read, and links each message to its field. An Angular tree grid lets you collapse every row that was open by default.
+
+  <!-- component grid: Editing errors in the row dialog -->
+  <!-- component treegrid: Collapsing default-open rows in Angular -->
+
+### `@design7/core` 0.16.0
+
+#### Minor changes
+
+- 54 new icons for menus and screens of trade, pharma and consumer goods software: home, receipt, truck, rupee, store, users, cart, factory, pill, box, bank, settings, mapPin, logOut, printer, barcode, qrCode, phone, upload, warehouse, user, lock and more.
+
+  <!-- component none -->
+
+- Gantt `beforeEdit` and `beforeSave`: stop an edit before it starts, or drop a change before it is reported.
+
+  <!-- component gantt: Check a change before it is made -->
+
+- Save many rows together: `saveMode="batch"` holds sheet changes, shows them tinted, and sends them when the user presses Save all. Refused cells stay marked.
+
+  <!-- component grid: Save many rows together -->
+
+- Import rows from a CSV file: `GridImport` (`d7-grid-import`) takes the user from choosing the file through matching columns to checking rows, and offers the refused rows as a file to correct.
+
+  <!-- component grid: Import rows from a file -->
+
+- Keyboard entry for sheet grids: with `enterKey="next"`, Tab and Enter save and open the next editable cell, Up and Down change row, the last cell can add a row, and Escape leaves.
+
+  <!-- component grid: Keyboard entry -->
+
+- Lookup cells: a column with `editorType: 'lookup'` searches as you type, stores the picked result and can fill other cells of the row.
+
+  <!-- component grid: Lookup cells -->
+
+- Marks in the image editor can be resized by their handles or with the arrow keys, and the crop takes a custom ratio. Right-angled diagram connectors go around shapes they would otherwise cross.
+
+  <!-- component imageeditor: Resizing marks and custom crop ratios -->
+  <!-- component diagram: Connectors go around shapes -->
+
+- `mask` on the date-time and date range pickers: the value can be typed, with separators added as the digits go in.
+
+  <!-- component datetimepicker: Typed date and time -->
+  <!-- component daterangepicker: Typed date range -->
+
+#### Patch changes
+
+- Fixes found while building business screens:
+
+  - Angular: a button with `href` shows its label; grid phone cards give cell templates the row; the date picker keeps `displayFormat` while focused; the OTP input no longer loses digits typed quickly.
+  - `Stack` and `LayoutGrid` accept `gap="xs" | "sm" | "md" | "lg" | "xl"`.
+  - AutoComplete remembers an Enter pressed before the results arrive and picks the first one.
+  - Header search moves through results with the arrow keys, and `filterSuggestions={false}` shows server results as given.
+  - Menu badges take `badgeVariant`.
+  - File upload without an uploader no longer shows a picked file as queued.
+  - Themes: one clear button in search boxes, no gap under empty tab panels, a smaller notification count, scrolling for long select button rows, and the whole phone card opens its row.
+
+  <!-- component button: link buttons show their label -->
+  <!-- component grid: phone cards open from anywhere; cell templates get the row -->
+  <!-- component datepicker: keeps the display format while focused -->
+  <!-- component otpinput: keeps digits typed quickly -->
+  <!-- component stack: named gap sizes -->
+  <!-- component layoutgrid: named gap sizes -->
+  <!-- component autocomplete: keeps an early Enter -->
+  <!-- component adminlayout: arrow keys in search; menu badge colours -->
+  <!-- component fileupload: pick-only files are not shown as queued -->
+  <!-- component textbox: one clear button in search boxes -->
+  <!-- component tabs: no gap under empty panels -->
+  <!-- component selectbutton: long rows scroll -->
+
+- The diagram editor announces deleting, undoing, redoing and arrow-key moves to screen readers.
+
+  <!-- component diagram: Screen-reader announcements for edits -->
+
+### `@design7/react` 0.16.0
+
+#### Minor changes
+
+- Gantt `beforeEdit` and `beforeSave`: stop an edit before it starts, or drop a change before it is reported.
+
+  <!-- component gantt: Check a change before it is made -->
+
+- A Gantt column can be kept at a fixed width with `resizable: false`.
+
+  <!-- component gantt: Fixed-width columns -->
+
+- Save many rows together: `saveMode="batch"` holds sheet changes, shows them tinted, and sends them when the user presses Save all. Refused cells stay marked.
+
+  <!-- component grid: Save many rows together -->
+
+- Import rows from a CSV file: `GridImport` (`d7-grid-import`) takes the user from choosing the file through matching columns to checking rows, and offers the refused rows as a file to correct.
+
+  <!-- component grid: Import rows from a file -->
+
+- Keyboard entry for sheet grids: with `enterKey="next"`, Tab and Enter save and open the next editable cell, Up and Down change row, the last cell can add a row, and Escape leaves.
+
+  <!-- component grid: Keyboard entry -->
+
+- Lookup cells: a column with `editorType: 'lookup'` searches as you type, stores the picked result and can fill other cells of the row.
+
+  <!-- component grid: Lookup cells -->
+
+- Marks in the image editor can be resized by their handles or with the arrow keys, and the crop takes a custom ratio. Right-angled diagram connectors go around shapes they would otherwise cross.
+
+  <!-- component imageeditor: Resizing marks and custom crop ratios -->
+  <!-- component diagram: Connectors go around shapes -->
+
+- `mask` on the date-time and date range pickers: the value can be typed, with separators added as the digits go in.
+
+  <!-- component datetimepicker: Typed date and time -->
+  <!-- component daterangepicker: Typed date range -->
+
+- `openOnFocus` on the date-time and date range pickers opens the panel when focus reaches the field.
+
+  <!-- component datetimepicker: Open on focus -->
+  <!-- component daterangepicker: Open on focus -->
+
+#### Patch changes
+
+- The column menu's `onOpen` is described in the Grid's API reference.
+
+  <!-- component none -->
+
+- Fixes found while building business screens:
+
+  - Angular: a button with `href` shows its label; grid phone cards give cell templates the row; the date picker keeps `displayFormat` while focused; the OTP input no longer loses digits typed quickly.
+  - `Stack` and `LayoutGrid` accept `gap="xs" | "sm" | "md" | "lg" | "xl"`.
+  - AutoComplete remembers an Enter pressed before the results arrive and picks the first one.
+  - Header search moves through results with the arrow keys, and `filterSuggestions={false}` shows server results as given.
+  - Menu badges take `badgeVariant`.
+  - File upload without an uploader no longer shows a picked file as queued.
+  - Themes: one clear button in search boxes, no gap under empty tab panels, a smaller notification count, scrolling for long select button rows, and the whole phone card opens its row.
+
+  <!-- component button: link buttons show their label -->
+  <!-- component grid: phone cards open from anywhere; cell templates get the row -->
+  <!-- component datepicker: keeps the display format while focused -->
+  <!-- component otpinput: keeps digits typed quickly -->
+  <!-- component stack: named gap sizes -->
+  <!-- component layoutgrid: named gap sizes -->
+  <!-- component autocomplete: keeps an early Enter -->
+  <!-- component adminlayout: arrow keys in search; menu badge colours -->
+  <!-- component fileupload: pick-only files are not shown as queued -->
+  <!-- component textbox: one clear button in search boxes -->
+  <!-- component tabs: no gap under empty panels -->
+  <!-- component selectbutton: long rows scroll -->
+
+- The first drag on the Gantt Task column no longer jumps ahead of the pointer.
+
+  <!-- component gantt: Task column resize -->
+
+- The diagram editor announces deleting, undoing, redoing and arrow-key moves to screen readers.
+
+  <!-- component diagram: Screen-reader announcements for edits -->
+
+- Editing a row in a dialog keeps the form open and says what is wrong when a number cannot be read, and links each message to its field. An Angular tree grid lets you collapse every row that was open by default.
+
+  <!-- component grid: Editing errors in the row dialog -->
+  <!-- component treegrid: Collapsing default-open rows in Angular -->
+
+### `@design7/themes` 0.15.0
+
+#### Minor changes
+
+- Save many rows together: `saveMode="batch"` holds sheet changes, shows them tinted, and sends them when the user presses Save all. Refused cells stay marked.
+
+  <!-- component grid: Save many rows together -->
+
+- Import rows from a CSV file: `GridImport` (`d7-grid-import`) takes the user from choosing the file through matching columns to checking rows, and offers the refused rows as a file to correct.
+
+  <!-- component grid: Import rows from a file -->
+
+- Lookup cells: a column with `editorType: 'lookup'` searches as you type, stores the picked result and can fill other cells of the row.
+
+  <!-- component grid: Lookup cells -->
+
+#### Patch changes
+
+- Fixes found while building business screens:
+
+  - Angular: a button with `href` shows its label; grid phone cards give cell templates the row; the date picker keeps `displayFormat` while focused; the OTP input no longer loses digits typed quickly.
+  - `Stack` and `LayoutGrid` accept `gap="xs" | "sm" | "md" | "lg" | "xl"`.
+  - AutoComplete remembers an Enter pressed before the results arrive and picks the first one.
+  - Header search moves through results with the arrow keys, and `filterSuggestions={false}` shows server results as given.
+  - Menu badges take `badgeVariant`.
+  - File upload without an uploader no longer shows a picked file as queued.
+  - Themes: one clear button in search boxes, no gap under empty tab panels, a smaller notification count, scrolling for long select button rows, and the whole phone card opens its row.
+
+  <!-- component button: link buttons show their label -->
+  <!-- component grid: phone cards open from anywhere; cell templates get the row -->
+  <!-- component datepicker: keeps the display format while focused -->
+  <!-- component otpinput: keeps digits typed quickly -->
+  <!-- component stack: named gap sizes -->
+  <!-- component layoutgrid: named gap sizes -->
+  <!-- component autocomplete: keeps an early Enter -->
+  <!-- component adminlayout: arrow keys in search; menu badge colours -->
+  <!-- component fileupload: pick-only files are not shown as queued -->
+  <!-- component textbox: one clear button in search boxes -->
+  <!-- component tabs: no gap under empty panels -->
+  <!-- component selectbutton: long rows scroll -->
+
+- Marks in the image editor can be resized by their handles or with the arrow keys, and the crop takes a custom ratio. Right-angled diagram connectors go around shapes they would otherwise cross.
+
+  <!-- component imageeditor: Resizing marks and custom crop ratios -->
+  <!-- component diagram: Connectors go around shapes -->
+
+- Grid group and detail toggles and chip buttons, including the image editor's crop choices, are at least 24 px tall and wide.
+
+  <!-- component none -->
+
+- Small controls have a clickable area of at least 24 by 24 pixels with a mouse as well as on touch screens. Tapping a value on a phone card opens its editor again.
+
+  <!-- component none -->
+
 ## `0.15.0` — 2026-12-29
 
 Published versions: `@design7/angular` 0.12.0, `@design7/core` 0.15.0, `@design7/excel-export` 0.4.11, `@design7/react` 0.15.0, `@design7/react-native` 0.9.0, `@design7/themes` 0.14.0, `@design7/tokens` 0.7.0.
