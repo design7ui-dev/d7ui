@@ -2,6 +2,167 @@
 
 All notable changes to Design7 UI (`@design7/core`, `@design7/react`, `@design7/angular`, `@design7/themes`, `@design7/tokens`, `@design7/excel-export`) are documented here.
 
+## `0.17.0` — 2026-12-31
+
+Published versions: `@design7/angular` 0.14.0, `@design7/core` 0.16.1, `@design7/excel-export` 0.4.12, `@design7/react` 0.17.0, `@design7/react-native` 0.9.2, `@design7/themes` 0.16.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.16.0: `@design7/excel-export`, `@design7/tokens`.
+
+### `@design7/angular` 0.14.0
+
+#### Minor changes
+
+- Admin screens: `Avatar` can open its picture large with a Download link (`preview`); `StatCard` can be pressed to filter a list (`onPress`/`pressed`, Angular `pressed`/`pressedChange`) and can colour its hint (`hintTone`); `AdminPage` gains `fill` and `meta`; `EmptyState` gains `fill`; `AdminLayout` gains `density="compact"`. A grid column shows its sort arrow only when sorted, hovered or focused, on the same line as the heading.
+
+  <!-- component avatar: Large picture preview -->
+  <!-- component emptystate: Fill the space -->
+  <!-- component adminlayout: Admin screen options -->
+
+#### Patch changes
+
+- Closing a tab, removing a chip, deleting a comment and undoing changes are now announced to screen readers. `announce(message)` in core says a message of your own.
+
+  <!-- component none -->
+
+- A value is printed inside a bar only when the whole of it fits; narrow bars no longer show clipped numbers.
+
+  <!-- component none -->
+
+- A chart with no title is named by its type and its series, so charts on one page can be told apart.
+
+  <!-- component none -->
+
+- Chart legend buttons report "pressed" for a series that is shown, and are at least 24 pixels high. Radar charts show values on hover.
+
+  <!-- component chart: Legend state and radar values -->
+
+- A filled one-time code can be typed over. A long row of select buttons stays inside its container in Angular. Angular AutoComplete takes `popupWidth`, and grid lookup cells show a list wide enough to read.
+
+  <!-- component none -->
+
+- A submitted form moves focus to the first field marked invalid.
+
+  <!-- component none -->
+
+- Security: a link in chat text or a source that hid a tab or line break inside `javascript:` is now refused. CSV exports keep a cell that starts like a formula as text, so a spreadsheet does not run it.
+
+  <!-- component none -->
+
+- Treemap labels are shortened with an ellipsis, or left out, instead of running past a small tile.
+
+  <!-- component none -->
+
+### `@design7/core` 0.16.1
+
+#### Patch changes
+
+- Closing a tab, removing a chip, deleting a comment and undoing changes are now announced to screen readers. `announce(message)` in core says a message of your own.
+
+  <!-- component none -->
+
+- A chart with no title is named by its type and its series, so charts on one page can be told apart.
+
+  <!-- component none -->
+
+- A saved grid view (`serializeState`) carries `version: 1`. Views saved without it still load as they did.
+
+  <!-- component none -->
+
+- Security: a link in chat text or a source that hid a tab or line break inside `javascript:` is now refused. CSV exports keep a cell that starts like a formula as text, so a spreadsheet does not run it.
+
+  <!-- component none -->
+
+- Treemap labels are shortened with an ellipsis, or left out, instead of running past a small tile.
+
+  <!-- component none -->
+
+### `@design7/react` 0.17.0
+
+#### Minor changes
+
+- Admin screens: `Avatar` can open its picture large with a Download link (`preview`); `StatCard` can be pressed to filter a list (`onPress`/`pressed`, Angular `pressed`/`pressedChange`) and can colour its hint (`hintTone`); `AdminPage` gains `fill` and `meta`; `EmptyState` gains `fill`; `AdminLayout` gains `density="compact"`. A grid column shows its sort arrow only when sorted, hovered or focused, on the same line as the heading.
+
+  <!-- component avatar: Large picture preview -->
+  <!-- component emptystate: Fill the space -->
+  <!-- component adminlayout: Admin screen options -->
+
+#### Patch changes
+
+- Closing a tab, removing a chip, deleting a comment and undoing changes are now announced to screen readers. `announce(message)` in core says a message of your own.
+
+  <!-- component none -->
+
+- The documentation lists the props, inputs and outputs of every exported component.
+
+  <!-- component none -->
+
+- A value is printed inside a bar only when the whole of it fits; narrow bars no longer show clipped numbers.
+
+  <!-- component none -->
+
+- A chart with no title is named by its type and its series, so charts on one page can be told apart.
+
+  <!-- component none -->
+
+- Chart legend buttons report "pressed" for a series that is shown, and are at least 24 pixels high. Radar charts show values on hover.
+
+  <!-- component chart: Legend state and radar values -->
+
+- Closing a dialog puts focus back where it was, also when a field in the dialog had focused itself. This covers the grid's edit-row dialog.
+
+  <!-- component dialog: Focus returns after closing -->
+
+- A filled one-time code can be typed over. A long row of select buttons stays inside its container in Angular. Angular AutoComplete takes `popupWidth`, and grid lookup cells show a list wide enough to read.
+
+  <!-- component none -->
+
+- A submitted form moves focus to the first field marked invalid.
+
+  <!-- component none -->
+
+- Security: a link in chat text or a source that hid a tab or line break inside `javascript:` is now refused. CSV exports keep a cell that starts like a formula as text, so a spreadsheet does not run it.
+
+  <!-- component none -->
+
+- Treemap labels are shortened with an ellipsis, or left out, instead of running past a small tile.
+
+  <!-- component none -->
+
+### `@design7/react-native` 0.9.2
+
+#### Patch changes
+
+- A validation message in a narrow grid cell wraps instead of being cut off, and the saved mark has more room. React Native charts drop the picked value when the chart type changes, and round the prices in the volume profile label.
+
+  <!-- component none -->
+
+- On the web, a Select tells assistive technology that its list opens as a dialog.
+
+  <!-- component none -->
+
+### `@design7/themes` 0.16.0
+
+#### Minor changes
+
+- Admin screens: `Avatar` can open its picture large with a Download link (`preview`); `StatCard` can be pressed to filter a list (`onPress`/`pressed`, Angular `pressed`/`pressedChange`) and can colour its hint (`hintTone`); `AdminPage` gains `fill` and `meta`; `EmptyState` gains `fill`; `AdminLayout` gains `density="compact"`. A grid column shows its sort arrow only when sorted, hovered or focused, on the same line as the heading.
+
+  <!-- component avatar: Large picture preview -->
+  <!-- component emptystate: Fill the space -->
+  <!-- component adminlayout: Admin screen options -->
+
+#### Patch changes
+
+- Chart legend buttons report "pressed" for a series that is shown, and are at least 24 pixels high. Radar charts show values on hover.
+
+  <!-- component chart: Legend state and radar values -->
+
+- A validation message in a narrow grid cell wraps instead of being cut off, and the saved mark has more room. React Native charts drop the picked value when the chart type changes, and round the prices in the volume profile label.
+
+  <!-- component none -->
+
+- A filled one-time code can be typed over. A long row of select buttons stays inside its container in Angular. Angular AutoComplete takes `popupWidth`, and grid lookup cells show a list wide enough to read.
+
+  <!-- component none -->
+
 ## `0.16.0` — 2026-12-30
 
 Published versions: `@design7/angular` 0.13.0, `@design7/core` 0.16.0, `@design7/excel-export` 0.4.12, `@design7/react` 0.16.0, `@design7/react-native` 0.9.1, `@design7/themes` 0.15.0, `@design7/tokens` 0.7.0.
