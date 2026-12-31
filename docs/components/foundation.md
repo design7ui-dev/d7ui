@@ -11,7 +11,7 @@ All core design primitives share identical `.d7-*` classes and `--d7-*` tokens a
 
 ## `Stack` & `LayoutGrid`
 
-Tokenized flex and CSS grid layout primitives (`SpaceScale`: `1 | 2 | 3 | 4 | 6 | 8 | string`).
+Tokenized flex and CSS grid layout primitives (`SpaceScale`: `1 | 2 | 3 | 4 | 6 | 8 | string`). `gap` also takes the names `xs`, `sm`, `md`, `lg` and `xl`.
 
 ```tsx
 import { Card, LayoutGrid, Stack } from '@design7/react';

@@ -16,6 +16,8 @@ Dropdown action menu (`role="menu"`) with keyboard arrow navigation, nested sub-
 
 A top-level item can be checkable with `type: 'radio' | 'checkbox'` and `checked`, and `heading: true` titles a group. `placement` also takes `'top-start'` and `'top-end'`.
 
+Admin layout menu items take `badge` and `badgeVariant`, the same variants as `Badge`.
+
 ## `MegaMenu`
 
 Site navigation bar whose top-level items open panels of grouped links. Available in `@design7/react` (`MegaMenu`) and `@design7/angular` (`<d7-mega-menu>`); the menu model and the keyboard and focus rules live in `@design7/core`, so both behave the same.
