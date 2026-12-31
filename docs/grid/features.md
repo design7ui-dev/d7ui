@@ -255,3 +255,7 @@ The methods are `refresh`, `goToPage`, `search`, `getSelectedRows`, `clearSelect
 ## TreeGrid Sorting, Resizing & Paging
 
 `sortable` sorts each level on its own; a column can turn it off with `sortable: false` or compare with `comparer`. `sort` and `onSortChange` (Angular `sortChange`) control it. `resizable` lets columns be resized, and `pageSize` with `page` and `onPageChange` pages by top-level branches.
+
+## Sort arrow in narrow columns
+
+The arrow is shown on the sorted column, and on hover or keyboard focus of any sortable column. It stays on the same line as the heading.

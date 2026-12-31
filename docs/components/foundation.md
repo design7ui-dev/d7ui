@@ -59,6 +59,20 @@ Accessible data list supporting `'none' | 'single' | 'multiple'` selection, keyb
 
 User or entity avatar (`src?`, `name?`, `alt?`, `initials?`, `fallback?`, `size?: 'sm' | 'md' | 'lg'`, `shape?: 'circle' | 'rounded'`, `status?: 'online' | 'offline' | 'busy' | 'away'`).
 
+Add `preview` to open a saved picture large in a dialog with a Download link. It applies only when a picture is shown.
+
+```tsx
+<Avatar src={photoUrl} name="Glass jars" shape="rounded" preview />
+```
+
+```html
+<d7-avatar [src]="photoUrl" name="Glass jars" shape="rounded" [preview]="true" />
+```
+
+## `EmptyState`
+
+A placeholder for no data or no search results: `title`, `description?`, `icon?`, `actions?`, `compact?`, `variant?: 'default' | 'bordered'`. Set `fill` to take the full height of its parent and centre the message.
+
 
 ## `TreeView`
 

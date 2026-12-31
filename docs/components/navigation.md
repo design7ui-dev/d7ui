@@ -227,6 +227,22 @@ import type { NavNode } from '@design7/core';
 | `focusOnNavigate` | `boolean` | `true` | Move focus to the content when the active item changes |
 | `onNavigate` / `(navigate)` | `NavNode` | — | An item was chosen |
 
-`AdminPage` accepts `breadcrumbs`, `maxWidth` (`'narrow' | 'default' | 'wide' | 'full'`), and `actions` (`d7PageActions`). `StatCard` accepts `icon`, `loading`, `trendSentiment` (`'positive' | 'negative' | 'neutral'`), and child content (such as `<Sparkline>`). Slots (`d7AdminBanner`, `d7AdminBrand`, `d7AdminHeaderStart`, `d7AdminSearch`, `d7AdminHeaderEnd`, `d7AdminInspector`, `d7AdminFooter` in Angular; `banner`, `brand`, `headerStart`, `search`, `headerEnd`, `inspector`, `footer`, `sidebar` in React) are optional and omitted when unused.
+`AdminPage` accepts `breadcrumbs`, `maxWidth` (`'narrow' | 'default' | 'wide' | 'full'`), and `actions` (`d7PageActions`). `StatCard` accepts `icon`, `loading`, `trendSentiment` (`'positive' | 'negative' | 'neutral'`), and child content (such as `<Sparkline>`).
+
+For long work screens:
+
+- `AdminLayout density="compact"` gives 30px menu rows with a mouse; touch screens keep 44px.
+- `AdminPage fill` takes the full height with a short head, and `meta` puts a small line beside the title.
+- `StatCard hintTone` (`'warning'` or `'danger'`) colours the hint and adds an icon.
+- A pressable `StatCard` can filter the list below it:
+
+```tsx
+<StatCard label="Overdue" value={3} hint="Oldest 12 days" hintTone="danger" pressed={only} onPress={() => setOnly(!only)} />
+```
+
+```html
+<d7-stat-card label="Overdue" [value]="3" hint="Oldest 12 days" hintTone="danger" [pressed]="only" (pressedChange)="only = $event" />
+```
+ Slots (`d7AdminBanner`, `d7AdminBrand`, `d7AdminHeaderStart`, `d7AdminSearch`, `d7AdminHeaderEnd`, `d7AdminInspector`, `d7AdminFooter` in Angular; `banner`, `brand`, `headerStart`, `search`, `headerEnd`, `inspector`, `footer`, `sidebar` in React) are optional and omitted when unused.
 
 **Accessibility:** a skip link, `header`, labelled `nav` and focusable `main` landmarks, `aria-current="page"` on the active link, a toggle button with `aria-expanded` and `aria-controls`, and a modal drawer (Escape closes it, Tab stays inside, focus returns to the toggle). In the icon rail every item keeps its accessible name and shows its label on hover and keyboard focus.
