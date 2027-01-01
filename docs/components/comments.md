@@ -99,3 +99,10 @@ export class DealCommentsComponent {
 - **`D7CommentBadgeComponent` (`<d7-comment-badge>`)**
 
 Live demos: [React Comments](https://d7ui.com/playground?doc=comments) · [Angular Comments](https://d7ui.com/angular/playground/comments)
+
+## Host options (0.18.0)
+
+- **Compact box:** `composerVariant="compact"` puts the avatar, text and send button in one row; `showComposerAvatar={false}` leaves the avatar out. `composerPlaceholder` sets the hint of the new-thread box. The box grows with the text up to eight lines.
+- **Permissions:** `canReply` (follows `canComment` when not given) and `canMute` (allowed when not given).
+- **Panel parts:** `filters` chooses the filter tabs and `showSort` adds sorting. `showFilters`, `showSearch`, `showFormatting`, `showTitle`, `showUnread`, `showHint` and `showReactions` switch parts off.
+- Page anchors take a `label`, and line breaks in a comment are shown.

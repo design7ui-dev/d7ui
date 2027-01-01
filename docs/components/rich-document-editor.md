@@ -133,3 +133,10 @@ Angular uses the same names as inputs; it emits `valueChange` (a `RichDoc`), `va
 ## `DocumentEditor` toolbar buttons
 
 `toolbarItems` lists the buttons to show: `undo`, `redo`, `paragraph`, `heading1`, `heading2`, `heading3`, `bold`, `italic`, `underline`, `strikethrough`, `code`, `bulletList`, `numberList`, `blockquote`, `codeBlock`, `divider`, `link`, `image`, `table`, `mention`, `alignLeft`, `alignCenter`, `alignRight`, `clearFormatting`.
+
+## Mentions and forms (0.18.0)
+
+- The mention and `/` lists open next to the cursor, also inside dialogs.
+- `mentionFormat` saves and reads mentions as your own text: `serialize({ id, name })` returns the saved text, and `pattern` is a global expression with the named groups `id` and `name`.
+- `d7-document-editor` works with Angular forms (`formControlName`, `formControl`, `ngModel`).
+- Pressing a format button again removes the format, and undo reverses it (inline code is not part of undo).

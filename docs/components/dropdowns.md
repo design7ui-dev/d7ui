@@ -120,3 +120,9 @@ The dropdowns accept your own records: name the fields with `labelField` and `va
 ## `TreeSelect` choices and search
 
 `multiple` or `showCheckbox` choose several nodes, with `values`, `defaultValues` and `onValuesChange` (Angular `valuesChange`). Checking a branch checks its children. `searchable` adds a filter box; `filterType` and `onFilterChange` adjust it. A node's `value` can be any type.
+
+## Keys and parts (0.18.0)
+
+`MultiSelect` picks options with the arrows, `Home`, `End`, first letters, `Enter` and `Space`. A dropdown list opened with `Enter` or `Space` starts on the current value. `chevron={false}` hides the arrow. Options built with `labelField` and `valueField` keep their record in `data`, so item templates can show more than the label.
+
+To turn a flat list with parent ids into `TreeSelect` nodes, use `treeFromFlat(rows, { idField, parentField, labelField })` from `@design7/core`.

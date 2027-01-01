@@ -172,6 +172,16 @@ The `ref` of the React and React Native `Chat` exposes `scrollToBottom()`, `scro
 | `onReadAloud` | `(messageId: string, text: string) => void` | none | Read-aloud callback |
 | `onLinkClick` | `(href: string) => void` | none | Link click callback |
 
+## Dictation, read aloud and maths
+
+Added in suite 0.18.0. Both voice features are off until your app turns them on.
+
+- Set `dictation` (and optionally `dictationLang`, for example `'en-IN'`) in the `composer` settings to add a microphone button.
+- `readAloud` adds a read-aloud action to replies.
+- Common maths written between `$$` marks is drawn as a formula.
+
+> **Privacy:** the browser does the listening and the speaking. Some browsers send the audio to their own online service. Tell your users, and leave dictation off where that is not acceptable. The buttons appear only where the browser supports them.
+
 ## Servers with their own ids
 
 `createServerChatAdapter({ send, load, list, rename, remove })` from `@design7/core` keeps the map between the chat's ids and your server's. `send` receives `conversationId`, `messageId` and `replacesId` in server terms; call `saved({ conversationId, messageId, replyId })` with the ids your server creates. `load` returns `{ id, title, messages }`, and `parentId` on a message keeps other versions of a reply.

@@ -60,6 +60,13 @@ Cards are compact so a whole board stays readable:
 
 With `swimlanes` the board scrolls horizontally as one unit, so the column headers stay aligned with every lane.
 
+## Headers, priorities and labels (0.18.0)
+
+- `renderColumnHeader={(column, { count, overWip }) => …}` (Angular: `[columnHeaderTemplate]`) draws your own column header.
+- `showPriorityStripe` and `showPriorityLabel` switch the priority marks on or off. `priorityOptions` sets the name, colour and icon of each priority, for example `{ urgent: { label: 'Critical', color: '#b91c1c' } }`.
+- Card labels take an icon, with or without text, and their own text and background colours.
+- The board and columns scroll while a card is dragged to an edge, and a marker shows where it will land.
+
 ## Keyboard
 
 | Keys | Behaviour |

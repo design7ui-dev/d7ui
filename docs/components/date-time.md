@@ -57,3 +57,7 @@ Since 0.14.0, `DatePicker` and `DateRangePicker` take `weekStartsOn?: 0 | 1` (Su
 ## Typing date and time
 
 `mask` on `DateTimePicker` and `DateRangePicker` lets the value be typed, adding the separators as the digits go in. `openOnFocus` opens the panel when focus reaches the field.
+
+## Month names and buttons (0.18.0)
+
+`displayFormat` understands `MMM` and `MMMM`, when showing and when typing. The date picker's `showCalendarButton`, `showTodayButton` and `showFooterClear` switch those parts off.

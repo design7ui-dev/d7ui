@@ -246,3 +246,9 @@ For long work screens:
  Slots (`d7AdminBanner`, `d7AdminBrand`, `d7AdminHeaderStart`, `d7AdminSearch`, `d7AdminHeaderEnd`, `d7AdminInspector`, `d7AdminFooter` in Angular; `banner`, `brand`, `headerStart`, `search`, `headerEnd`, `inspector`, `footer`, `sidebar` in React) are optional and omitted when unused.
 
 **Accessibility:** a skip link, `header`, labelled `nav` and focusable `main` landmarks, `aria-current="page"` on the active link, a toggle button with `aria-expanded` and `aria-controls`, and a modal drawer (Escape closes it, Tab stays inside, focus returns to the toggle). In the icon rail every item keeps its accessible name and shows its label on hover and keyboard focus.
+
+## Menu and pager options (0.18.0)
+
+- Menu items take `color` and `iconClass` (a colour alone draws a dot) and can be drawn by your own item renderer. Popup width can be set, opening and closing can be followed with `onOpenChange`, and `chevron={false}` removes the trigger arrow.
+- `SplitButton` takes `fullWidth`, `popupWidth` and custom menu items (`renderItem`; Angular `itemTemplate`, plus `labelTemplate` for the main label).
+- The pager takes `showFirstLast` and `showSummary`; the grid passes them through `pagerOptions`.

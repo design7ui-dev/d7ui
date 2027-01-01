@@ -15,7 +15,7 @@ All components below are zero-dependency React components exported from `@design
 - **`TreeSelect`:** Hierarchical tree dropdown (`nodes`, `value?`, `defaultValue?`, `onChange?`, `placeholder?`, `showClearButton?`, `label?`, `size?`).
 - **`ListBox`:** Single or dual-list transfer box (`items`, `transfer?`, `targetItems?`, `defaultTargetItems?`, `onTransferChange?`, `sourceTitle?`, `targetTitle?`).
 - **`Carousel`:** Slide deck (`items: CarouselItem[]`, `activeIndex?`, `defaultIndex?`, `onChange?`, `autoPlayMs?`, `loop?`, `showIndicators?`).
-- **`Splitter`:** Resizable split panes (`first`, `second`, `orientation?: 'horizontal' | 'vertical'`, `split?`, `defaultSplit?`, `minSplit?`, `maxSplit?`, `onSplitChange?`, `height?`).
+- **`Splitter`:** Resizable split panes (`first`, `second`, `orientation?: 'horizontal' | 'vertical'`, `split?`, `defaultSplit?`, `minSplit?`, `maxSplit?`, `onSplitChange?`, `height?`). From 0.18.0: `resizable?` (`false` fixes the divider), `collapsible?` with controlled `collapsed?` and `onCollapsedChange?`, your own `collapseFirstIcon?` and `collapseSecondIcon?`, and `fill?`, which with the `d7-fill` and `d7-fill__scroll` classes makes a split view scroll in one place.
 - **`DashboardLayout`:** 12-column responsive grid of `<Card>` panels (`panels: DashboardPanel[]`, `columns?`, `gap?`). See the [DashboardLayout guide](/components/dashboard).
 
 ## Advanced Data, Scheduling & Boards

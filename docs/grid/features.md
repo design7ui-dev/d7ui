@@ -78,6 +78,10 @@ A change shows at once and is written in row order. A refused value is rolled ba
 
 `createRestEditAdapter` sends `PATCH <url>/<rowKey>` with `{ field, value, version }` and expects `200 { version }`, `422 { errors: [{ field, message }] }` or `409 { value, version }`. With `batch: true` it sends one `PATCH <url>` with `{ changes }` and expects `{ results }`.
 
+### Clipboard and Tab in a sheet grid
+
+From suite 0.18.0, `Ctrl`/`Cmd`+`C` copies a single cell, `Ctrl`/`Cmd`+`X` cuts, and pasting one value fills the selected cells. In Angular, set `[tabToNextCell]="true"` to make `Tab` move from cell to cell. The [Sheet Grid demo page](https://d7ui.com/playground?doc=sheetgrid) shows cell editing, keyboard entry and batch save.
+
 ## Row Events, Formats & Classes
 
 - `onRowClick` / `onRowDoubleClick` (Angular `rowClick` / `rowDblClick`) report `{ row, rowIndex, column, event }`. Clicks on controls inside a cell are ignored.
@@ -259,3 +263,52 @@ The methods are `refresh`, `goToPage`, `search`, `getSelectedRows`, `clearSelect
 ## Sort arrow in narrow columns
 
 The arrow is shown on the sorted column, and on hover or keyboard focus of any sortable column. It stays on the same line as the heading.
+
+## Empty State
+
+From suite 0.18.0 a grid with no data shows only an icon and a line of text, without headers, search or toolbar. **This changes the earlier default.** A search or filter that matches nothing still keeps the headers and search.
+
+```tsx
+<Grid
+  data={[]}
+  columns={columns}
+  rowKey={(r) => r.id}
+  emptyState={{
+    title: 'No invoices yet',
+    description: 'Invoices you raise appear here.',
+    actions: <Button>New invoice</Button>,
+  }}
+/>
+```
+
+| `emptyState` field | Description |
+| --- | --- |
+| `icon` | Replaces the default icon (Angular: an icon name) |
+| `title` | Defaults to "Nothing to show here yet" |
+| `description` | A second line of text |
+| `actions` | Buttons under the text (React) |
+| `showHeader` | Keep the column headers, footer and pager while there is no data |
+| `showToolbar` | Keep the search, Columns and Download controls while there is no data |
+| `noMatchTitle` | Shown when a search or filter matches nothing. Defaults to "No matching records" |
+
+To replace the whole message, use `renderEmpty={({ noMatch }) => …}` in React, or `<ng-template d7GridEmpty let-noMatch="noMatch">` in Angular.
+
+## Your Own Toolbar Controls
+
+Put your own controls at the start of the grid toolbar with the `toolbar` prop (React) or a `d7GridToolbar` template (Angular).
+
+```tsx
+<Grid data={rows} columns={columns} rowKey={(r) => r.id} toolbar={<Button>New order</Button>} />
+```
+
+```html
+<d7-grid [columns]="columns" [data]="rows">
+  <ng-template d7GridToolbar><d7-button>New order</d7-button></ng-template>
+</d7-grid>
+```
+
+## Choice Looks and Long Text
+
+- A column with `expandOnFocus` shows the whole text of a focused cell without moving the rows.
+- `fillCell` colours the whole cell with the chosen value's `background` or `className`, instead of a pill.
+- In Angular, select options can carry an icon class, a class name, and text and background colours.

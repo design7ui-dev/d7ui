@@ -61,6 +61,8 @@ Give tasks `startDate` / `endDate` (ISO `YYYY-MM-DD`, end exclusive) for a real 
 | `group`, `assignee` | `string` | Phase label and owner |
 | `baselineStartDate`, `baselineEndDate` (or `baselineStart`, `baselineDuration`) | | Draws the baseline bar behind the task |
 
+A task marked `unscheduled`, or a record with neither `start` nor `startDate`, keeps its row but has no bar or dates and stays out of the timeline (0.18.0).
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -310,3 +312,9 @@ React takes an `apiRef`; Angular exposes the same methods on the component: `exp
 ## Checking changes and fixed columns
 
 `beforeEdit` runs before the user starts to edit a task or drag its bar, and `beforeSave` before a change is reported. Return `false` to stop it. A column with `resizable: false` keeps its width.
+
+## Editing, paging and row height (0.18.0)
+
+- The grid edits start, end, duration and progress. Changing the start date keeps the number of working days.
+- `pageSize` adds a pager that keeps sub-tasks with their parent. For server paging, pass `totalRows` and `page`, and follow `onPageChange` and `onPageSizeChange`.
+- `wrapText` lets task names take two lines, and `rowHeight` sets the row height.

@@ -312,3 +312,9 @@ Adds `@` mentions to the `input`, `textarea` or `contenteditable` element inside
 ```
 
 Each candidate has an `id` and a `name`. Use `onSearch` (Angular `search`) to fetch suggestions, `trigger` for another character and `onSelect` (Angular `candidateSelected`) to record who was mentioned. Arrow keys move, Enter or Tab inserts and Escape closes.
+
+## Added in 0.18.0
+
+- `TextArea` with `autoResize` takes `maxRows`, after which it scrolls.
+- `TextBox` takes `showSearchIcon` and `expandable` (a round icon that widens into the box). For another icon use `prefix` (Angular: an element marked `d7Prefix`).
+- `TextBox`, `TextArea`, `NumericTextBox`, `MaskedTextBox` and `FieldWrapper` show the enclosing `Form`'s error for their `name`. A field's own `error` wins.

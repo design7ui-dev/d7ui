@@ -85,6 +85,14 @@ With `onPointClick` (or `interactive`) enabled: `Tab` focuses chart points, arro
 
 Live demos: [React Charts Overview](https://d7ui.com/playground?doc=chart) · [Angular Charts Overview](https://d7ui.com/angular/playground/chart)
 
+## Reading charts from the keyboard
+
+From suite 0.18.0 every chart with points can be read from the keyboard, with or without `onPointClick`: one `Tab` stop, arrow keys move between points and series, `Home` and `End` jump, and `Escape` closes. A ring and the value tip follow the point, and screen readers hear the same text.
+
+## Bar value labels
+
+With `showDataLabels`, `dataLabelPosition="outside"` puts each bar's value above the bar, so small values and zero show too. Stacked bars ignore it.
+
 ## Fixed axis limits
 
 `yAxisMin`, `yAxisMax` and `yAxisInterval` set the value axis; marks outside the limits are cut off. The canvas renderer does not cut them.
