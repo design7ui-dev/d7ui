@@ -1,5 +1,321 @@
 # Changelog
 
+## `0.18.0` — 2027-01-01
+
+Published versions: `@design7/angular` 0.15.0, `@design7/core` 0.17.0, `@design7/excel-export` 0.4.13, `@design7/react` 0.18.0, `@design7/react-native` 0.9.3, `@design7/themes` 0.17.0, `@design7/tokens` 0.7.0.
+Unchanged since 0.17.0: `@design7/tokens`.
+
+### `@design7/angular` 0.15.0
+
+#### Minor changes
+
+- The minimum Angular version is now 18.1 (was 17.3).
+
+  <!-- component none -->
+
+- Auto-growing textareas measure again when shown or when their width changes, and take `maxRows`. The comment box now grows with the text up to eight lines; its drag handle is gone.
+- Charts: `dataLabelPosition="outside"` puts bar values above the bars. Bar charts shorten category names before leaving any out.
+
+  <!-- component chart-bar-line: Bar labels -->
+
+- Every chart with points can be read from the keyboard: one Tab stop, arrow keys move between points and series, Home and End jump, Escape closes. A ring and the value tip follow, and screen readers hear the same text.
+
+  <!-- component none -->
+
+- Chat: dictate a message and have replies read aloud, both off until the app turns them on; common maths written as `$$ … $$` is drawn. The browser does the listening, and some browsers send the audio to their own online service.
+
+  <!-- component none -->
+
+- Comments: a `compact` comment box (avatar, text and send button in one row) through `composerVariant`, with `showComposerAvatar` to leave the avatar out.
+  `composerPlaceholder` sets the hint text of the new-thread box.
+- Comments panel: `showFilters`, `showSearch` and `showFormatting` switch off the filter tabs, the search box and the formatting buttons of every comment box.
+- Gantt paging and wrapping: `pageSize` adds a pager that keeps sub-tasks with their parent, `totalRows` with `page` handles server paging, `wrapText` lets task names take two lines and `rowHeight` sets the row height. Angular rows are now 40px by default, matching the stylesheet.
+
+  The pager lists the page size in use even when it is not one of the preset sizes, and the Angular Gantt no longer stretches a grid layout.
+
+  <!-- component gantt: Paging and wrapped names -->
+
+- Gantt unscheduled tasks: a task marked `unscheduled`, or a record with neither `start` nor `startDate`, keeps its row but has no bar or dates and stays out of the timeline. Before, it was drawn as a one-day task at the start.
+
+  <!-- component gantt: Unscheduled tasks -->
+
+- Grid empty state: with no data the grid now shows only an icon and text, without headers, search or toolbar. Set `emptyState.showHeader` and `emptyState.showToolbar` to keep them, or replace the message with `renderEmpty` (React) or a `d7GridEmpty` template (Angular). A search or filter that matches nothing keeps the headers and search.
+
+  <!-- component grid: Empty state -->
+
+- Grid toolbar: put your own controls at the start of it with the `toolbar` prop (React) or a `d7GridToolbar` template (Angular).
+
+  <!-- component grid: Your own toolbar controls -->
+
+- Kanban: a custom column header through `columnHeaderTemplate` (Angular) or `renderColumnHeader` (React).
+- Kanban card labels take an icon (with or without text) and their own text and background colours.
+- Kanban: `showPriorityStripe` and `showPriorityLabel` switches, and `priorityOptions` for the name, colour and icon of each priority.
+- Menus: any icon can be used (icon-font classes, or a template of your own in Angular; React already takes any node). Items take `color` and `iconClass` (a colour alone draws a dot) and can be drawn by an item template; popup width and open/close can be set and followed; the trigger arrow can be removed (`chevron={false}`). The Angular dropdown button also takes `iconClass` and `triggerTemplate`.
+- Dropdown options built with `labelField` / `valueField` keep their record in `data`, so item templates can show more than the label.
+- More parts can be switched off: date picker `showCalendarButton`, `showTodayButton`, `showFooterClear`; dropdown list and multi-select `chevron`; pager `showFirstLast`, `showSummary`; grid `pagerOptions`; text box `expandable` (a round icon that widens into the box) and `showSearchIcon` (off by default), or any other icon through an element marked `d7Prefix` in Angular and `prefix` in React; comments panel `showTitle`, `showUnread`, `showHint`, `showReactions`.
+- Split button: `fullWidth`, `popupWidth`, custom menu items (`itemTemplate` / `renderItem`) and, in Angular, a custom main label (`labelTemplate`).
+- Splitter: `resizable`, `collapsible`, controlled `collapsed`, and your own collapse icons.
+
+  <!-- component splitter: Collapse and resize -->
+
+- Splitter: a `fill` option and the `d7-fill` and `d7-fill__scroll` classes, so a split view of any content length scrolls in one place without page styles.
+
+#### Patch changes
+
+- `openColumnChooser()` now works when the grid shows no chooser button of its own, and a splitter pane at 0 closes fully.
+
+  <!-- component grid: Column chooser from your own button -->
+
+- The published bundle is minified: about 2.9 MB (505 KB gzipped), down from 3.7 MB (614 KB).
+
+  <!-- component none -->
+
+- Chart and map labels that would be cut off at the sides on narrow screens are moved back inside the drawing (`keepChartLabelsInside` in core).
+
+  <!-- component none -->
+
+- Comments: new `canReply` and `canMute` permissions, `filters` and `showSort` on the panel, and a `label` on page anchors. Line breaks in a comment are now shown.
+- Date fields understand month names: `MMM` and `MMMM` in `displayFormat` (also written `dd` and `yyyy`), when showing and when typing.
+- Diagram: the export menu items that save a file now say "Download".
+
+  <!-- component diagram: Download labels -->
+
+- Diagram: a run of arrow-key moves is one undo step, and a shape stays selected after its text is saved.
+
+  <!-- component diagram: Diagram undo and selection -->
+
+- `d7-document-editor` works with Angular forms (`formControlName`, `formControl` and `ngModel`).
+- Document editor toolbar: pressing a format again now removes it, headings, lists and quotes cover the whole paragraph, and undo reverses formatting (inline code toggles but is not part of undo).
+- Document editor: the mention and slash-command lists now open next to the cursor, including inside dialogs. A new `mentionFormat` saves and reads mentions as your own text. Their rows are now plain full-width rows.
+- Fields show the enclosing `Form`'s error for their `name`: on React, `TextBox`, `TextArea`, `NumericTextBox`, `MaskedTextBox` and `FieldWrapper` (new `name` prop), as Angular already did; on Angular, `NumericTextBox` now does too. A field's own `error` still wins.
+
+  <!-- component none -->
+
+- `d7-gantt` edits start, end, duration and progress in the grid, and its task dialog shows the real duration with start and end dates.
+- Grid select options can carry an icon class, a class name, and text and background colours (Angular). A column with `expandOnFocus` shows the whole text of a focused cell without moving the rows. `fillCell` colours the whole cell with the choice.
+
+  <!-- component grid: Option cells -->
+
+- Grid: changing `[pageSize]` after the first load now takes effect.
+- Kanban: columns and the board scroll while a card is dragged to an edge; a drop marker shows the position, also in another column; long virtualized columns no longer show a blank area on tall screens; a page's heading style no longer changes the casing of card titles.
+- Multi-select: arrows, Home, End, first letters, Enter and Space pick options from the keyboard. In a sheet grid, moving to another cell saves the picked values.
+
+  Dropdown list: opening with Enter or Space starts on the current value.
+
+  <!-- component multiselect: Keyboard -->
+
+- Dropdown and date popups open above a dialog that is layered higher than the stylesheet expects.
+
+  Angular grid: arrows inside an open cell list no longer move the grid; focus returns to the cell when an editor closes; Escape clears a range selection without closing a surrounding dialog; arrows move between the column headers and the rows.
+
+  <!-- component grid: Popups and keyboard in dialogs -->
+
+- Sheet grid: Cmd/Ctrl+C copies a single cell, Cmd/Ctrl+X cuts, and pasting one value fills the selected cells. `tabToNextCell` makes Tab move from cell to cell.
+
+  <!-- component grid: Sheet clipboard -->
+
+- The tab close cross carries a name, so checkers that list hidden buttons no longer report it as unnamed.
+
+  <!-- component none -->
+
+### `@design7/core` 0.17.0
+
+#### Minor changes
+
+- Auto-growing textareas measure again when shown or when their width changes, and take `maxRows`. The comment box now grows with the text up to eight lines; its drag handle is gone.
+- Every chart with points can be read from the keyboard: one Tab stop, arrow keys move between points and series, Home and End jump, Escape closes. A ring and the value tip follow, and screen readers hear the same text.
+
+  <!-- component none -->
+
+- Chart and map labels that would be cut off at the sides on narrow screens are moved back inside the drawing (`keepChartLabelsInside` in core).
+
+  <!-- component none -->
+
+- Chat: dictate a message and have replies read aloud, both off until the app turns them on; common maths written as `$$ … $$` is drawn. The browser does the listening, and some browsers send the audio to their own online service.
+
+  <!-- component none -->
+
+- Date fields understand month names: `MMM` and `MMMM` in `displayFormat` (also written `dd` and `yyyy`), when showing and when typing.
+- Gantt paging and wrapping: `pageSize` adds a pager that keeps sub-tasks with their parent, `totalRows` with `page` handles server paging, `wrapText` lets task names take two lines and `rowHeight` sets the row height. Angular rows are now 40px by default, matching the stylesheet.
+
+  The pager lists the page size in use even when it is not one of the preset sizes, and the Angular Gantt no longer stretches a grid layout.
+
+  <!-- component gantt: Paging and wrapped names -->
+
+- Gantt unscheduled tasks: a task marked `unscheduled`, or a record with neither `start` nor `startDate`, keeps its row but has no bar or dates and stays out of the timeline. Before, it was drawn as a one-day task at the start.
+
+  <!-- component gantt: Unscheduled tasks -->
+
+- Kanban: columns and the board scroll while a card is dragged to an edge; a drop marker shows the position, also in another column; long virtualized columns no longer show a blank area on tall screens; a page's heading style no longer changes the casing of card titles.
+- Kanban card labels take an icon (with or without text) and their own text and background colours.
+- Kanban: `showPriorityStripe` and `showPriorityLabel` switches, and `priorityOptions` for the name, colour and icon of each priority.
+- Saved documents keep the fields this version does not know: rich documents (document and block level) and diagrams (document and shape level). A rich document block of an unknown type keeps what was saved and is read again once the type is known. A grid document without a version is read as version 1.
+
+  <!-- component none -->
+
+- Dropdown options built with `labelField` / `valueField` keep their record in `data`, so item templates can show more than the label.
+
+#### Patch changes
+
+- Comments: new `canReply` and `canMute` permissions, `filters` and `showSort` on the panel, and a `label` on page anchors. Line breaks in a comment are now shown.
+- Document editor toolbar: pressing a format again now removes it, headings, lists and quotes cover the whole paragraph, and undo reverses formatting (inline code toggles but is not part of undo).
+- Document editor: the mention and slash-command lists now open next to the cursor, including inside dialogs. A new `mentionFormat` saves and reads mentions as your own text. Their rows are now plain full-width rows.
+- New `externalLink` icon, for "open in a new tab".
+- Grid select options can carry an icon class, a class name, and text and background colours (Angular). A column with `expandOnFocus` shows the whole text of a focused cell without moving the rows. `fillCell` colours the whole cell with the choice.
+
+  <!-- component grid: Option cells -->
+
+- Dropdown and date popups open above a dialog that is layered higher than the stylesheet expects.
+
+  Angular grid: arrows inside an open cell list no longer move the grid; focus returns to the cell when an editor closes; Escape clears a range selection without closing a surrounding dialog; arrows move between the column headers and the rows.
+
+  <!-- component grid: Popups and keyboard in dialogs -->
+
+### `@design7/react` 0.18.0
+
+#### Minor changes
+
+- Auto-growing textareas measure again when shown or when their width changes, and take `maxRows`. The comment box now grows with the text up to eight lines; its drag handle is gone.
+- Charts: `dataLabelPosition="outside"` puts bar values above the bars. Bar charts shorten category names before leaving any out.
+
+  <!-- component chart-bar-line: Bar labels -->
+
+- Every chart with points can be read from the keyboard: one Tab stop, arrow keys move between points and series, Home and End jump, Escape closes. A ring and the value tip follow, and screen readers hear the same text.
+
+  <!-- component none -->
+
+- Chat: dictate a message and have replies read aloud, both off until the app turns them on; common maths written as `$$ … $$` is drawn. The browser does the listening, and some browsers send the audio to their own online service.
+
+  <!-- component none -->
+
+- Comments: a `compact` comment box (avatar, text and send button in one row) through `composerVariant`, with `showComposerAvatar` to leave the avatar out.
+  `composerPlaceholder` sets the hint text of the new-thread box.
+- Comments panel: `showFilters`, `showSearch` and `showFormatting` switch off the filter tabs, the search box and the formatting buttons of every comment box.
+- Gantt paging and wrapping: `pageSize` adds a pager that keeps sub-tasks with their parent, `totalRows` with `page` handles server paging, `wrapText` lets task names take two lines and `rowHeight` sets the row height. Angular rows are now 40px by default, matching the stylesheet.
+
+  The pager lists the page size in use even when it is not one of the preset sizes, and the Angular Gantt no longer stretches a grid layout.
+
+  <!-- component gantt: Paging and wrapped names -->
+
+- Gantt unscheduled tasks: a task marked `unscheduled`, or a record with neither `start` nor `startDate`, keeps its row but has no bar or dates and stays out of the timeline. Before, it was drawn as a one-day task at the start.
+
+  <!-- component gantt: Unscheduled tasks -->
+
+- Grid empty state: with no data the grid now shows only an icon and text, without headers, search or toolbar. Set `emptyState.showHeader` and `emptyState.showToolbar` to keep them, or replace the message with `renderEmpty` (React) or a `d7GridEmpty` template (Angular). A search or filter that matches nothing keeps the headers and search.
+
+  <!-- component grid: Empty state -->
+
+- Grid toolbar: put your own controls at the start of it with the `toolbar` prop (React) or a `d7GridToolbar` template (Angular).
+
+  <!-- component grid: Your own toolbar controls -->
+
+- Kanban: a custom column header through `columnHeaderTemplate` (Angular) or `renderColumnHeader` (React).
+- Kanban card labels take an icon (with or without text) and their own text and background colours.
+- Kanban: `showPriorityStripe` and `showPriorityLabel` switches, and `priorityOptions` for the name, colour and icon of each priority.
+- Menus: any icon can be used (icon-font classes, or a template of your own in Angular; React already takes any node). Items take `color` and `iconClass` (a colour alone draws a dot) and can be drawn by an item template; popup width and open/close can be set and followed; the trigger arrow can be removed (`chevron={false}`). The Angular dropdown button also takes `iconClass` and `triggerTemplate`.
+- Dropdown options built with `labelField` / `valueField` keep their record in `data`, so item templates can show more than the label.
+- More parts can be switched off: date picker `showCalendarButton`, `showTodayButton`, `showFooterClear`; dropdown list and multi-select `chevron`; pager `showFirstLast`, `showSummary`; grid `pagerOptions`; text box `expandable` (a round icon that widens into the box) and `showSearchIcon` (off by default), or any other icon through an element marked `d7Prefix` in Angular and `prefix` in React; comments panel `showTitle`, `showUnread`, `showHint`, `showReactions`.
+- Split button: `fullWidth`, `popupWidth`, custom menu items (`itemTemplate` / `renderItem`) and, in Angular, a custom main label (`labelTemplate`).
+- Splitter: `resizable`, `collapsible`, controlled `collapsed`, and your own collapse icons.
+
+  <!-- component splitter: Collapse and resize -->
+
+- Splitter: a `fill` option and the `d7-fill` and `d7-fill__scroll` classes, so a split view of any content length scrolls in one place without page styles.
+
+#### Patch changes
+
+- `openColumnChooser()` now works when the grid shows no chooser button of its own, and a splitter pane at 0 closes fully.
+
+  <!-- component grid: Column chooser from your own button -->
+
+- Chart and map labels that would be cut off at the sides on narrow screens are moved back inside the drawing (`keepChartLabelsInside` in core).
+
+  <!-- component none -->
+
+- Comments: new `canReply` and `canMute` permissions, `filters` and `showSort` on the panel, and a `label` on page anchors. Line breaks in a comment are now shown.
+- Date fields understand month names: `MMM` and `MMMM` in `displayFormat` (also written `dd` and `yyyy`), when showing and when typing.
+- Diagram: the export menu items that save a file now say "Download".
+
+  <!-- component diagram: Download labels -->
+
+- Diagram: a run of arrow-key moves is one undo step, and a shape stays selected after its text is saved.
+
+  <!-- component diagram: Diagram undo and selection -->
+
+- Document editor toolbar: pressing a format again now removes it, headings, lists and quotes cover the whole paragraph, and undo reverses formatting (inline code toggles but is not part of undo).
+- Document editor: the mention and slash-command lists now open next to the cursor, including inside dialogs. A new `mentionFormat` saves and reads mentions as your own text. Their rows are now plain full-width rows.
+- Fields show the enclosing `Form`'s error for their `name`: on React, `TextBox`, `TextArea`, `NumericTextBox`, `MaskedTextBox` and `FieldWrapper` (new `name` prop), as Angular already did; on Angular, `NumericTextBox` now does too. A field's own `error` still wins.
+
+  <!-- component none -->
+
+- `Gantt` edits end and progress in the grid, keeps the working days when a start date changes, and its task dialog shows the same End date as the grid.
+- Kanban: columns and the board scroll while a card is dragged to an edge; a drop marker shows the position, also in another column; long virtualized columns no longer show a blank area on tall screens; a page's heading style no longer changes the casing of card titles.
+- Dropdown and date popups open above a dialog that is layered higher than the stylesheet expects.
+
+  Angular grid: arrows inside an open cell list no longer move the grid; focus returns to the cell when an editor closes; Escape clears a range selection without closing a surrounding dialog; arrows move between the column headers and the rows.
+
+  <!-- component grid: Popups and keyboard in dialogs -->
+
+- The tab close cross carries a name, so checkers that list hidden buttons no longer report it as unnamed.
+
+  <!-- component none -->
+
+### `@design7/themes` 0.17.0
+
+#### Minor changes
+
+- Every chart with points can be read from the keyboard: one Tab stop, arrow keys move between points and series, Home and End jump, Escape closes. A ring and the value tip follow, and screen readers hear the same text.
+
+  <!-- component none -->
+
+- Chat: dictate a message and have replies read aloud, both off until the app turns them on; common maths written as `$$ … $$` is drawn. The browser does the listening, and some browsers send the audio to their own online service.
+
+  <!-- component none -->
+
+- Comments: a `compact` comment box (avatar, text and send button in one row) through `composerVariant`, with `showComposerAvatar` to leave the avatar out.
+  `composerPlaceholder` sets the hint text of the new-thread box.
+- Kanban card labels take an icon (with or without text) and their own text and background colours.
+- Kanban: `showPriorityStripe` and `showPriorityLabel` switches, and `priorityOptions` for the name, colour and icon of each priority.
+- Splitter: `resizable`, `collapsible`, controlled `collapsed`, and your own collapse icons.
+
+  <!-- component splitter: Collapse and resize -->
+
+#### Patch changes
+
+- `openColumnChooser()` now works when the grid shows no chooser button of its own, and a splitter pane at 0 closes fully.
+
+  <!-- component grid: Column chooser from your own button -->
+
+- Auto-growing textareas measure again when shown or when their width changes, and take `maxRows`. The comment box now grows with the text up to eight lines; its drag handle is gone.
+- Comments: new `canReply` and `canMute` permissions, `filters` and `showSort` on the panel, and a `label` on page anchors. Line breaks in a comment are now shown.
+- Document editor: the mention and slash-command lists now open next to the cursor, including inside dialogs. A new `mentionFormat` saves and reads mentions as your own text. Their rows are now plain full-width rows.
+- Splitter and Gantt dividers show a dotted grip.
+- The date field opened in a `d7-gantt` grid cell shows the whole date.
+- Gantt paging and wrapping: `pageSize` adds a pager that keeps sub-tasks with their parent, `totalRows` with `page` handles server paging, `wrapText` lets task names take two lines and `rowHeight` sets the row height. Angular rows are now 40px by default, matching the stylesheet.
+
+  The pager lists the page size in use even when it is not one of the preset sizes, and the Angular Gantt no longer stretches a grid layout.
+
+  <!-- component gantt: Paging and wrapped names -->
+
+- Grid empty state: with no data the grid now shows only an icon and text, without headers, search or toolbar. Set `emptyState.showHeader` and `emptyState.showToolbar` to keep them, or replace the message with `renderEmpty` (React) or a `d7GridEmpty` template (Angular). A search or filter that matches nothing keeps the headers and search.
+
+  <!-- component grid: Empty state -->
+
+- Grid select options can carry an icon class, a class name, and text and background colours (Angular). A column with `expandOnFocus` shows the whole text of a focused cell without moving the rows. `fillCell` colours the whole cell with the choice.
+
+  <!-- component grid: Option cells -->
+
+- Grid toolbar: put your own controls at the start of it with the `toolbar` prop (React) or a `d7GridToolbar` template (Angular).
+
+  <!-- component grid: Your own toolbar controls -->
+
+- Icon-only buttons are as tall as text buttons of the same size, so their borders line up in a button group or toolbar.
+- Kanban: columns and the board scroll while a card is dragged to an edge; a drop marker shows the position, also in another column; long virtualized columns no longer show a blank area on tall screens; a page's heading style no longer changes the casing of card titles.
+- Kanban: a column's scrollbar sits at the edge of the column.
+- Menus: any icon can be used (icon-font classes, or a template of your own in Angular; React already takes any node). Items take `color` and `iconClass` (a colour alone draws a dot) and can be drawn by an item template; popup width and open/close can be set and followed; the trigger arrow can be removed (`chevron={false}`). The Angular dropdown button also takes `iconClass` and `triggerTemplate`.
+- Splitter: a `fill` option and the `d7-fill` and `d7-fill__scroll` classes, so a split view of any content length scrolls in one place without page styles.
+- The splitter divider shows a grip, so it reads as something to drag.
+
 ## `0.17.0` — 2026-12-31
 
 Published versions: `@design7/angular` 0.14.0, `@design7/core` 0.16.1, `@design7/excel-export` 0.4.12, `@design7/react` 0.17.0, `@design7/react-native` 0.9.2, `@design7/themes` 0.16.0, `@design7/tokens` 0.7.0.
