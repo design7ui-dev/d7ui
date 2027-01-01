@@ -1,6 +1,6 @@
 # Angular Chart, FinancialChart, Sparkline & Gauge
 
-`@design7/angular` ships the same **Canvas 2D & SVG** chart suite as `@design7/react`: `<d7-chart>` (all 43 chart types), `<d7-financial-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
+`@design7/angular` ships the same **Canvas 2D & SVG** chart suite as `@design7/react`: `<d7-chart>` (all 43 chart types; with sparkline, gauge and world map that makes 46 charts), `<d7-financial-chart>`, `<d7-sparkline>` and `<d7-gauge>`. They are standalone components that use signal inputs, so you can bind signals or plain values. This page shows the Angular examples from the playground and lists every input and output.
 
 ```ts
 import {

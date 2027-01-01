@@ -1,6 +1,6 @@
 # Charts Overview
 
-Zero-dependency **Canvas 2D & SVG** visualizations (43 chart types + `FinancialChart`) available for both **`@design7/react`** (`<Chart>`, `<FinancialChart>`) and **`@design7/angular`** (`<d7-chart>`, `<d7-financial-chart>`) with shared `@design7/core` math/scene engines and `@design7/themes` tokens (`--d7-chart-1..8`).
+Zero-dependency **Canvas 2D & SVG** visualizations (46 charts: 43 chart types of `Chart`, plus sparkline, gauge and world map; `FinancialChart` adds stock tools) available for both **`@design7/react`** (`<Chart>`, `<FinancialChart>`) and **`@design7/angular`** (`<d7-chart>`, `<d7-financial-chart>`) with shared `@design7/core` math/scene engines and `@design7/themes` tokens (`--d7-chart-1..8`).
 
 Every chart includes HiDPI Canvas 2D or crisp SVG mark rendering (`renderer: 'auto' | 'canvas' | 'svg'`), Time/Log/Ordinal axes, interactive zoom & pan, comparison crosshair (with optional cross-chart `syncId` synchronization), pin-on-click floating tooltip card, legend toggling, optional Data Table view (`CSV` / `SVG` / `PNG` downloads), draggable overview brush navigator with presets, and an accessible fallback `<table>` (`aria-describedby`).
 

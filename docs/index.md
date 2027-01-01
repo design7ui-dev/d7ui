@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Design7 UI
   text: Multi-Framework Enterprise DataGrid & UI Suite
-  tagline: Zero-dependency React and Angular components built over a strict TypeScript core with 43 chart types (Canvas 2D and SVG), WCAG 2.2 AA accessibility, Light/Dark CSS tokens, and OpenXML Excel export.
+  tagline: Zero-dependency React and Angular components built over a strict TypeScript core with 46 charts (43 chart types, plus sparkline, gauge and world map) drawn with Canvas 2D and SVG, WCAG 2.2 AA accessibility, Light/Dark CSS tokens, and OpenXML Excel export.
   actions:
     - theme: brand
       text: Get Started
